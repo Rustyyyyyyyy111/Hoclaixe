@@ -1,0 +1,6 @@
+{
+  "name": "Giáo trình Học Lái Ô Tô Số Sàn – Toyota Vios",
+  "description": "Bộ giáo trình đào tạo lái xe ô tô số sàn 16 chương đầy đủ bằng tiếng Việt, tích hợp sơ đồ căn xe A–H, mô phỏng góc nhìn ghế lái, lộ trình 10 tuần, phụ lục tra cứu và xuất PDF chuẩn khổ A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

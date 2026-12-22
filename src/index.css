@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #091a2c;
+  --color-navy-900: #0f2942;
+  --color-navy-800: #173a5e;
+  --color-navy-700: #1f4e7e;
+  --color-navy-100: #e8eff6;
+  --color-navy-50: #f3f7fb;
+
+  --color-safety-700: #b84e00;
+  --color-safety-600: #d95f02;
+  --color-safety-100: #fef0e4;
+  --color-safety-50: #fff8f2;
+
+  --color-guide-700: #075985;
+  --color-guide-600: #0369a1;
+  --color-guide-50: #f0f9ff;
+
+  --color-pass-700: #065f46;
+  --color-pass-600: #047857;
+  --color-pass-50: #ecfdf5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0f2942;
+    background-color: #f8fafc;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  .prose-book {
+    font-family: var(--font-serif);
+    font-size: 1.03rem;
+    line-height: 1.75;
+    color: #1e293b;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Giao diện bản in chỉ hiển thị khi xuất PDF */
+.print-only-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 16mm 18mm 16mm;
+
+    @top-left {
+      content: "Giáo trình Học Lái Ô Tô Số Sàn Phổ Thông";
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    @top-right {
+      content: "Lưu hành học tập nội bộ";
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    @bottom-left {
+      content: "Từ người mới bắt đầu đến tự tin điều khiển xe và thi sát hạch";
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    @bottom-right {
+      content: "Trang " counter(page) " / " counter(pages);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8.5pt;
+      font-weight: 500;
+      color: #0f2942;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f2942 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 10pt;
+  }
+
+  .screen-only-root {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    width: 100%;
+    background: #ffffff !important;
+  }
+
+  .print-cover {
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    break-after: page;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .print-chapter-start {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-keep-with-next {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  figure,
+  .lesson-print-block-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  img {
+    max-width: 100%;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Thanh cuộn tinh gọn cho mục lục chương */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
