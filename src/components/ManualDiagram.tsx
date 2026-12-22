@@ -1,0 +1,774 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, RotateCcw, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import type { ManualDiagramId } from '../types/manual';
+
+interface OvertakeStage {
+  label: string;
+  status: 'safe' | 'caution' | 'action' | 'danger';
+  statusText: string;
+  egoX: number;
+  egoY: number;
+  egoAngle: number;
+  truckX: number;
+  oncomingX: number;
+  note: string;
+  action: string;
+}
+
+const OVERTAKE_STAGES: OvertakeStage[] = [
+  {
+    label: 'Giai đoạn 1 · Lùi nhẹ lấy tầm nhìn & về số thấp',
+    status: 'caution',
+    statusText: '▲ QUAN SÁT',
+    egoX: 72,
+    egoY: 146,
+    egoAngle: 0,
+    truckX: 205,
+    oncomingX: 590,
+    note: 'Không bám sát đuôi xe tải vì sẽ bị che kín đường ngược chiều. Xe đối diện cũng đang chạy ngược về phía bạn.',
+    action: 'Giữ khoảng đệm, nhìn thẳng xa, VỀ SỐ THẤP trước nếu xe yếu hoặc chở nặng.',
+  },
+  {
+    label: 'Giai đoạn 2 · Xi nhan trái & kiểm tra điểm mù',
+    status: 'caution',
+    statusText: '▲ KIỂM TRA',
+    egoX: 112,
+    egoY: 132,
+    egoAngle: -10,
+    truckX: 235,
+    oncomingX: 550,
+    note: 'Kiểm tra vạch đứt (được phép vượt), không có xe nào đang vượt bạn ở phía sau bên trái.',
+    action: 'BẬT XI NHAN trái, NHÌN GƯƠNG trái và NGOÁI VAI 1 giây trước khi mở làn.',
+  },
+  {
+    label: 'Giai đoạn 3 · Tăng tốc vượt dứt khoát',
+    status: 'action',
+    statusText: '● ĐANG VƯỢT',
+    egoX: 255,
+    egoY: 82,
+    egoAngle: 0,
+    truckX: 255,
+    oncomingX: 500,
+    note: 'Nếu xe ngược chiều bất ngờ lao nhanh hơn dự tính hoặc có chướng ngại → PHẢI HỦY VƯỢT ngay, không cố đạp liều.',
+    action: 'Tăng ga đều, đi dứt khoát qua ngang thân xe bị vượt (không đi song song rề rà).',
+  },
+  {
+    label: 'Giai đoạn 4 · Đủ khoảng cách mới nhập lại làn',
+    status: 'safe',
+    statusText: '✓ ĐỦ AN TOÀN',
+    egoX: 392,
+    egoY: 108,
+    egoAngle: 10,
+    truckX: 270,
+    oncomingX: 465,
+    note: 'Chưa thấy trọn đầu xe bị vượt trong gương giữa thì tuyệt đối KHÔNG tạt vào để tránh cắt đầu.',
+    action: 'Thấy trọn 2 đèn pha xe sau trong GƯƠNG GIỮA → BẬT XI NHAN phải, nhập làn mượt.',
+  },
+  {
+    label: 'Giai đoạn 5 · Ổn định thẳng làn & tắt xi nhan',
+    status: 'safe',
+    statusText: '✓ HOÀN TẤT',
+    egoX: 445,
+    egoY: 146,
+    egoAngle: 0,
+    truckX: 280,
+    oncomingX: 425,
+    note: 'Hoàn thành vượt gọn gàng trước khi xe đối diện tới gần — không ép xe nào phải phanh gấp.',
+    action: 'TRẢ LÁI thẳng giữa làn, tắt xi nhan và lên lại số phù hợp tốc độ đi đều.',
+  },
+];
+
+function CarRect({
+  x,
+  y,
+  w,
+  h,
+  fill,
+  label,
+  angle = 0,
+  dir = 'right',
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fill: string;
+  label: string;
+  angle?: number;
+  dir?: 'right' | 'left';
+}) {
+  return (
+    <g transform={`translate(${x}, ${y}) rotate(${angle})`}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={7} fill={fill} stroke="#0F2942" strokeWidth={1.5} />
+      {/* Kính lái chỉ rõ hướng đầu xe */}
+      {dir === 'right' ? (
+        <rect x={w / 2 - 14} y={-h / 2 + 5} width={8} height={h - 10} rx={2} fill="#BAE6FD" opacity={0.95} />
+      ) : (
+        <rect x={-w / 2 + 6} y={-h / 2 + 5} width={8} height={h - 10} rx={2} fill="#FECACA" opacity={0.95} />
+      )}
+      <text
+        x={0}
+        y={4}
+        textAnchor="middle"
+        fontSize={10}
+        fontWeight={700}
+        fill="#FFFFFF"
+        fontFamily="Be Vietnam Pro, sans-serif"
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
+
+export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
+  const [stageIdx, setStageIdx] = useState(0);
+
+  if (id === 'overtake-5-stage') {
+    const st = OVERTAKE_STAGES[stageIdx];
+    const badgeColor =
+      st.status === 'safe'
+        ? 'text-[#047857] bg-[#ECFDF5] border-[#6EE7B7]'
+        : st.status === 'action'
+          ? 'text-[#0369A1] bg-[#F0F9FF] border-[#7DD3FC]'
+          : 'text-[#B84E00] bg-[#FFF8F2] border-[#FDBA74]';
+
+    return (
+      <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+          <div className="text-sm font-semibold text-[#0F2942]">
+            Sơ đồ kỹ thuật vector · Vượt xe 5 giai đoạn (đường hai chiều)
+          </div>
+          <span className={`text-xs font-semibold px-2 py-0.5 border rounded ${badgeColor}`}>
+            {st.statusText}
+          </span>
+        </div>
+
+        <div className="p-4 bg-[#F8FAFC]">
+          <svg viewBox="0 0 640 220" className="w-full h-auto rounded-lg border border-slate-200 bg-[#E2E8F0]">
+            {/* Nền lề cỏ trên/dưới */}
+            <rect x={0} y={0} width={640} height={36} fill="#DCFCE7" />
+            <rect x={0} y={184} width={640} height={36} fill="#DCFCE7" />
+            {/* Mặt đường nhựa */}
+            <rect x={0} y={36} width={640} height={148} fill="#334155" />
+            {/* Vạch biên */}
+            <line x1={0} y1={42} x2={640} y2={42} stroke="#F8FAFC" strokeWidth={2.5} />
+            <line x1={0} y1={178} x2={640} y2={178} stroke="#F8FAFC" strokeWidth={2.5} />
+            {/* Vạch tim đường nét đứt vàng */}
+            <line
+              x1={0}
+              y1={110}
+              x2={640}
+              y2={110}
+              stroke="#FACC15"
+              strokeWidth={3}
+              strokeDasharray="18 14"
+            />
+            {/* Chữ hướng làn */}
+            <text x={24} y={62} fontSize={10} fill="#E2E8F0" fontWeight={600}>
+              ← LÀN NGƯỢC CHIỀU (xe đối diện đang chạy tới)
+            </text>
+            <text x={24} y={168} fontSize={10} fill="#E2E8F0" fontWeight={600}>
+              LÀN CỦA BẠN →
+            </text>
+
+            {/* Vùng tầm nhìn & đường dẫn */}
+            {stageIdx === 0 && (
+              <polygon
+                points={`${st.egoX + 26},${st.egoY - 6} ${st.truckX - 42},48 ${st.truckX - 42},160`}
+                fill="#FDBA74"
+                opacity={0.28}
+              />
+            )}
+            {stageIdx === 3 && (
+              <line
+                x1={st.egoX - 24}
+                y1={st.egoY}
+                x2={st.truckX + 42}
+                y2={146}
+                stroke="#34D399"
+                strokeWidth={2.5}
+                strokeDasharray="6 5"
+              />
+            )}
+
+            {/* Quỹ đạo vượt nét mờ */}
+            <path
+              d="M 72 146 C 145 146, 150 82, 255 82 C 365 82, 370 146, 450 146"
+              fill="none"
+              stroke="#7DD3FC"
+              strokeWidth={2.5}
+              strokeDasharray="6 6"
+              opacity={0.75}
+            />
+
+            {/* Xe tải bị vượt */}
+            <CarRect x={st.truckX} y={146} w={84} h={34} fill="#64748B" label="XE TẢI" dir="right" />
+            {/* Xe đối diện */}
+            <CarRect x={st.oncomingX} y={74} w={60} h={30} fill="#DC2626" label="ĐỐI DIỆN" dir="left" />
+            <line
+              x1={st.oncomingX - 34}
+              y1={74}
+              x2={st.oncomingX - 78}
+              y2={74}
+              stroke="#FCA5A5"
+              strokeWidth={3}
+              strokeLinecap="round"
+            />
+            <polygon
+              points={`${st.oncomingX - 84},74 ${st.oncomingX - 72},67 ${st.oncomingX - 72},81`}
+              fill="#FCA5A5"
+            />
+
+            {/* Xe của bạn */}
+            <CarRect
+              x={st.egoX}
+              y={st.egoY}
+              w={58}
+              h={30}
+              fill="#0284C7"
+              label="XE BẠN"
+              angle={st.egoAngle}
+              dir="right"
+            />
+
+            {/* Vùng cảnh báo phía sau xe bạn */}
+            <text x={320} y={208} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0F2942">
+              Khoảng trống cần đủ cho CẢ đoạn vượt + nhập làn khi xe đối diện cũng đang tiến lại
+            </text>
+          </svg>
+
+          {/* Vùng điều khiển bước 2 vùng chuẩn giáo dục */}
+          <div className="mt-4 flex flex-col gap-3 rounded-lg bg-white border border-slate-200 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-bold text-[#0F2942]">{st.label}</div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setStageIdx((s) => Math.max(0, s - 1))}
+                  disabled={stageIdx === 0}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded border border-slate-300 bg-white text-[#0F2942] disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" /> Bước trước
+                </button>
+                <span className="px-2 text-xs font-mono text-slate-600 tabular-nums">
+                  {stageIdx + 1}/{OVERTAKE_STAGES.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStageIdx((s) => Math.min(OVERTAKE_STAGES.length - 1, s + 1))}
+                  disabled={stageIdx === OVERTAKE_STAGES.length - 1}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded border border-[#0F2942] bg-[#0F2942] text-white disabled:opacity-40 hover:bg-[#173A5E] cursor-pointer"
+                >
+                  Bước tiếp <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStageIdx(0)}
+                  title="Đặt lại về giai đoạn 1"
+                  className="p-1.5 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+            <p className="text-sm text-slate-700 leading-relaxed">{st.note}</p>
+            <div className="text-sm text-[#075985] bg-[#F0F9FF] border-l-3 border-[#0369A1] px-3 py-2">
+              <strong className="font-semibold">Thao tác chính:</strong> {st.action}
+            </div>
+          </div>
+        </div>
+        <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200 bg-white">
+          Nguồn: <strong>Sơ đồ kỹ thuật vector</strong> · Hình minh họa nguyên lý chuyển động tương đối (không áp cứng số mét cho mọi tốc độ).
+        </figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+        <span className="text-sm font-semibold text-[#0F2942]">
+          Sơ đồ kỹ thuật vector · {DIAGRAM_TITLES[id]}
+        </span>
+        <span className="text-xs font-medium text-slate-500">Minh họa chuẩn</span>
+      </div>
+      <div className="p-4 bg-[#F8FAFC]">{renderStaticDiagram(id)}</div>
+      <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200 bg-white">
+        Nguồn: <strong>Sơ đồ kỹ thuật vector</strong> · {DIAGRAM_CAPTIONS[id]}
+      </figcaption>
+    </figure>
+  );
+};
+
+const DIAGRAM_TITLES: Record<ManualDiagramId, string> = {
+  'mirror-setup': 'Chỉnh 3 gương chiếu hậu giảm điểm mù',
+  'steering-hands': 'Vị trí cầm vô lăng chuẩn 9–3',
+  'clutch-gas-balance': 'Khi nào chỉ dùng côn vs khi nào thêm ga',
+  'stall-jerk-diagnosis': 'Quy trình 3 giây khi chết máy',
+  'gear-shift-guide': 'Quan hệ giữa tốc độ, lực kéo và số',
+  'car-footprint-calibration': 'Vùng che khuất đầu xe & tâm bánh',
+  'blind-spot-zones': '4 vùng điểm mù quanh xe ô tô con',
+  'steering-micro-adjust': 'Nhìn xa giữ làn & góc chỉnh nhỏ',
+  'steering-turn-return': 'Đánh lái kéo–đẩy và đỡ trả thẳng',
+  'u-turn-3-point': 'Quay đầu xe 3 đỏ (chữ K) trên đường hẹp',
+  'avoid-swerve-danger': 'Ưu tiên phanh thẳng thay vì giật lái gấp',
+  'highway-merge-exit': 'Nhập làn tăng tốc & tách làn ra cao tốc',
+  'overtake-5-stage': 'Vượt xe 5 giai đoạn trên đường hai chiều',
+  'overtake-abort-decision': 'Quyết định tiếp tục hay HỦY VƯỢT ngay',
+  'following-distance-matrix': 'Giữ khoảng đệm theo điều kiện mặt đường',
+  'reverse-curve-gate': 'Lùi cong vào cổng — canh cả đầu xe văng',
+  'perp-park-steps': '4 bước ghép dọc vào ô đỗ vuông góc',
+  'parallel-park-steps': '4 bước ghép ngang song song sát lề',
+};
+
+const DIAGRAM_CAPTIONS: Record<ManualDiagramId, string> = {
+  'mirror-setup': 'Chỉnh gương mở rộng sang làn bên cạnh, chỉ thấy khoảng 1/5–1/4 hông xe mình để giảm điểm mù.',
+  'steering-hands': 'Giữ tay cân xứng 9 giờ – 3 giờ, ngón cái tỳ nhẹ vành ngoài để dễ xoay trả chính xác.',
+  'clutch-gas-balance': 'Đường bằng tốc độ chậm chỉ cần côn nhẹ; dốc, tải nặng hoặc nhập đường nhanh mới mớm ga.',
+  'stall-jerk-diagnosis': 'Bình tĩnh xử lý theo đúng thứ tự: Phanh + Côn → Về N → Đề máy → Vào số 1.',
+  'gear-shift-guide': 'Luôn chọn cấp số tương xứng lực kéo cần thiết, tuyệt đối không ép số cao hay thả trôi mo.',
+  'car-footprint-calibration': 'Từ ghế lái luôn có 1 vùng khuất sát trước mũi xe — phải đặt cọc tiêu hiệu chỉnh trên đúng xe tập.',
+  'blind-spot-zones': 'Hai trụ A và hai góc 4–5h / 7–8h nằm ngoài vùng phủ gương — cần nghiêng đầu và ngoái vai.',
+  'steering-micro-adjust': 'Tốc độ càng cao thì góc xoay chỉnh làn càng phải nhỏ và êm.',
+  'steering-turn-return': 'Một tay đẩy, một tay đón — khi mũi xe sắp thẳng thì đỡ vành trả đều.',
+  'u-turn-3-point': 'Dừng hẳn xe trước mỗi lần đổi giữa số 1 và số R để bảo vệ hộp số và dễ xoay lái.',
+  'avoid-swerve-danger': 'Phanh thẳng tay lái giữ xe ổn định tốt hơn nhiều so với giật lái mù sang làn bên.',
+  'highway-merge-exit': 'Dùng trọn làn tăng tốc trước khi nhập; lỡ lối ra tuyệt đối không dừng hoặc lùi trên cao tốc.',
+  'overtake-5-stage': 'Luôn chừa khoảng trống cho cả chiều vượt lẫn xe đối diện đang chạy tới.',
+  'overtake-abort-decision': 'Chỉ cần có 1 yếu tố nghi ngờ (xe ngược chiều, xe trước tăng ga, vật cản) là HỦY VƯỢT ngay.',
+  'following-distance-matrix': 'Khoảng cách đệm tăng rõ rệt khi trời mưa, xe nặng tải hoặc chạy ban đêm (chỉ mang tính nguyên tắc).',
+  'reverse-curve-gate': 'Khi đánh lái lùi, đuôi chui vào trong còn mũi đầu xe văng rộng sang hướng đối diện.',
+  'perp-park-steps': 'Mở góc thoáng trước ô, lùi chậm canh đều hai gương; lệch thì tiến thẳng lên cân lại.',
+  'parallel-park-steps': 'Lùi nghiêng 45 độ → trả thẳng lùi sâu → đánh hết trái cho xe song song lề.',
+};
+
+function renderStaticDiagram(id: ManualDiagramId): React.ReactNode {
+  switch (id) {
+    case 'mirror-setup':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* Góc nhìn 3 gương */}
+          <polygon points="270,115 110,15 215,15" fill="#E0F2FE" opacity={0.85} />
+          <polygon points="330,115 385,15 490,15" fill="#E0F2FE" opacity={0.85} />
+          <polygon points="300,110 240,10 360,10" fill="#ECFDF5" opacity={0.7} />
+          {/* Xe */}
+          <rect x={265} y={70} width={70} height={115} rx={12} fill="#0F2942" />
+          <rect x={275} y={88} width={50} height={24} rx={4} fill="#BAE6FD" />
+          <rect x={277} y={145} width={46} height={18} rx={4} fill="#BAE6FD" />
+          {/* Vùng hông xe nhỏ trong gương */}
+          <text x={170} y={40} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0369A1">
+            GƯƠNG TRÁI
+          </text>
+          <text x={170} y={56} textAnchor="middle" fontSize={10} fill="#334155">
+            1/5 thân xe + mở làn trái
+          </text>
+          <text x={430} y={40} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0369A1">
+            GƯƠNG PHẢI
+          </text>
+          <text x={430} y={56} textAnchor="middle" fontSize={10} fill="#334155">
+            1/5 thân xe + mở làn phải
+          </text>
+          <text x={300} y={32} textAnchor="middle" fontSize={11} fontWeight={700} fill="#047857">
+            GƯƠNG GIỮA
+          </text>
+          <text x={300} y={48} textAnchor="middle" fontSize={10} fill="#334155">
+            Trọn kính hậu
+          </text>
+          {/* Chú thích điểm mù */}
+          <polygon points="265,140 165,205 235,205" fill="#FEE2E2" stroke="#DC2626" strokeDasharray="4 3" />
+          <polygon points="335,140 365,205 435,205" fill="#FEE2E2" stroke="#DC2626" strokeDasharray="4 3" />
+          <text x={200} y={196} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#B91C1C">
+            ĐIỂM MÙ
+          </text>
+          <text x={400} y={196} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#B91C1C">
+            ĐIỂM MÙ
+          </text>
+        </svg>
+      );
+
+    case 'steering-hands':
+      return (
+        <svg viewBox="0 0 600 210" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <circle cx={210} cy={105} r={74} fill="none" stroke="#0F2942" strokeWidth={16} />
+          <circle cx={210} cy={105} r={22} fill="#1E3A5F" />
+          <line x1={136} y1={105} x2={188} y2={105} stroke="#0F2942" strokeWidth={12} />
+          <line x1={232} y1={105} x2={284} y2={105} stroke="#0F2942" strokeWidth={12} />
+          <line x1={210} y1={127} x2={210} y2={178} stroke="#0F2942" strokeWidth={12} />
+          {/* Vị trí tay 9h & 3h */}
+          <circle cx={136} cy={105} r={14} fill="#D95F02" opacity={0.95} />
+          <circle cx={284} cy={105} r={14} fill="#D95F02" opacity={0.95} />
+          <text x={136} y={109} textAnchor="middle" fontSize={10} fontWeight={700} fill="#FFF">
+            9h
+          </text>
+          <text x={284} y={109} textAnchor="middle" fontSize={10} fontWeight={700} fill="#FFF">
+            3h
+          </text>
+          <text x={210} y={20} textAnchor="middle" fontSize={11} fontWeight={700} fill="#64748B">
+            12h (mốc thẳng)
+          </text>
+          <rect x={340} y={32} width={230} height={146} rx={10} fill="#F8FAFC" stroke="#CBD5E1" />
+          <text x={358} y={58} fontSize={13} fontWeight={700} fill="#0F2942">
+            3 nguyên tắc cầm tay lái
+          </text>
+          <text x={358} y={86} fontSize={12} fill="#334155">
+            1. Hai tay đối xứng 9–3 (hoặc 10–2).
+          </text>
+          <text x={358} y={114} fontSize={12} fill="#334155">
+            2. Ngón cái tỳ ngoài chấu vô lăng.
+          </text>
+          <text x={358} y={142} fontSize={12} fill="#B91C1C" fontWeight={600}>
+            3. Không thò tay vào lòng chấu.
+          </text>
+        </svg>
+      );
+
+    case 'clutch-gas-balance':
+      return (
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div className="rounded-lg border border-[#7DD3FC] bg-[#F0F9FF] p-4">
+            <div className="text-sm font-bold text-[#075985] mb-2 flex items-center gap-1.5">
+              <Info className="w-4 h-4" /> CHỈ DÙNG CÔN (ít/không ga)
+            </div>
+            <ul className="text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Khởi hành chậm trên mặt đường bằng, vắng xe.</li>
+              <li>Bò từng mét khi tắc đường ở số 1.</li>
+              <li>Lùi xe chầm chậm vào cổng hoặc chuồng đỗ.</li>
+            </ul>
+          </div>
+          <div className="rounded-lg border border-[#FDBA74] bg-[#FFF8F2] p-4">
+            <div className="text-sm font-bold text-[#B84E00] mb-2 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4" /> PHỐI HỢP CÔN RA + GA VÀO
+            </div>
+            <ul className="text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Khởi hành nhanh gọn ở ngã tư đông.</li>
+              <li>Xe chở đủ người, bật điều hòa hoặc máy nhỏ yếu.</li>
+              <li>Lên dốc cầu, dốc hầm hoặc mặt đường gồ ghề.</li>
+            </ul>
+          </div>
+        </div>
+      );
+
+    case 'stall-jerk-diagnosis':
+      return (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          {[
+            ['1', 'ĐẠP PHANH + CÔN', 'Giữ xe đứng gọn an toàn', '#DC2626', '#FEF2F2'],
+            ['2', 'VỀ SỐ N', 'Đảm bảo xe không kẹt số', '#B84E00', '#FFF8F2'],
+            ['3', 'ĐỀ LẠI MÁY', 'Bình tĩnh vặn chìa/bấm nút', '#0369A1', '#F0F9FF'],
+            ['4', 'VÀO SỐ 1 ĐI', 'Nhả côn chậm hơn nhịp trước', '#047857', '#ECFDF5'],
+          ].map(([num, title, desc, color, bg]) => (
+            <div
+              key={num}
+              style={{ backgroundColor: bg, borderColor: color }}
+              className="rounded-lg border-t-4 border p-3"
+            >
+              <div style={{ color }} className="text-xs font-mono font-bold mb-1">
+                BƯỚC {num}
+              </div>
+              <div className="text-sm font-bold text-[#0F2942]">{title}</div>
+              <div className="text-xs text-slate-600 mt-1">{desc}</div>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'gear-shift-guide':
+      return (
+        <svg viewBox="0 0 600 185" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {[
+            ['Số 1', 'Khởi hành, dốc gắt', 110, '#DC2626'],
+            ['Số 2', 'Đông đúc, cua hẹp', 88, '#D95F02'],
+            ['Số 3', 'Phố thoáng, đều', 68, '#0284C7'],
+            ['Số 4', 'Ngoài phố ổn định', 50, '#0369A1'],
+            ['Số 5', 'Đường trường/cao tốc', 34, '#047857'],
+          ].map(([gear, use, h, col], i) => {
+            const x = 42 + i * 108;
+            const barH = Number(h);
+            return (
+              <g key={String(gear)}>
+                <rect x={x} y={132 - barH} width={78} height={barH} rx={6} fill={String(col)} />
+                <text x={x + 39} y={122 - barH} textAnchor="middle" fontSize={12} fontWeight={700} fill="#0F2942">
+                  {gear}
+                </text>
+                <text x={x + 39} y={154} textAnchor="middle" fontSize={10} fontWeight={600} fill="#334155">
+                  {use}
+                </text>
+              </g>
+            );
+          })}
+          <text x={300} y={175} textAnchor="middle" fontSize={10.5} fill="#64748B">
+            Số càng thấp: LỰC KÉO càng mạnh (tốc độ chậm) · Số càng cao: ÊM & TIẾT KIỆM (khi đã đủ lực)
+          </text>
+        </svg>
+      );
+
+    case 'car-footprint-calibration':
+      return (
+        <svg viewBox="0 0 600 180" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* Vùng khuất đầu xe nhìn từ ghế lái */}
+          <rect x={45} y={138} width={520} height={6} fill="#94A3B8" />
+          {/* Xe mặt cắt ngang */}
+          <rect x={95} y={84} width={190} height={38} rx={8} fill="#0F2942" />
+          <path d="M 135 84 L 165 54 L 245 54 L 268 84 Z" fill="#1E3A5F" />
+          <circle cx={136} cy={126} r={14} fill="#334155" stroke="#0F2942" strokeWidth={3} />
+          <circle cx={246} cy={126} r={14} fill="#334155" stroke="#0F2942" strokeWidth={3} />
+          {/* Mắt người lái */}
+          <circle cx={210} cy={69} r={5} fill="#FACC15" />
+          {/* Tia nhìn tới mặt đất */}
+          <line x1={210} y1={69} x2={415} y2={138} stroke="#D95F02" strokeWidth={2.5} strokeDasharray="6 4" />
+          {/* Vùng khuất */}
+          <rect x={285} y={116} width={130} height={22} fill="#FEE2E2" opacity={0.9} />
+          <text x={350} y={131} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B91C1C">
+            VÙNG KHUẤT MŨI XE
+          </text>
+          {/* Cọc tiêu */}
+          <polygon points="445,138 455,102 465,138" fill="#F97316" />
+          <text x={455} y={93} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B84E00">
+            Cọc tiêu thử
+          </text>
+          <text x={300} y={165} textAnchor="middle" fontSize={11} fill="#334155">
+            Chiều dài vùng khuất thay đổi theo từng xe và độ cao ghế ngồi → phải đặt cọc tiêu đo thực tế!
+          </text>
+        </svg>
+      );
+
+    case 'blind-spot-zones':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* 4 vùng điểm mù màu đỏ nhạt */}
+          <polygon points="278,76 175,18 228,18" fill="#FEE2E2" stroke="#DC2626" strokeWidth={1.5} strokeDasharray="4 3" />
+          <polygon points="322,76 372,18 425,18" fill="#FEE2E2" stroke="#DC2626" strokeWidth={1.5} strokeDasharray="4 3" />
+          <polygon points="266,125 145,190 225,205" fill="#FEE2E2" stroke="#DC2626" strokeWidth={1.5} strokeDasharray="4 3" />
+          <polygon points="334,125 375,205 455,190" fill="#FEE2E2" stroke="#DC2626" strokeWidth={1.5} strokeDasharray="4 3" />
+          <rect x={268} y={64} width={64} height={106} rx={12} fill="#0F2942" />
+          <rect x={277} y={82} width={46} height={22} rx={4} fill="#BAE6FD" />
+          <text x={205} y={40} textAnchor="middle" fontSize={10} fontWeight={700} fill="#B91C1C">
+            TRỤ A TRÁI
+          </text>
+          <text x={395} y={40} textAnchor="middle" fontSize={10} fontWeight={700} fill="#B91C1C">
+            TRỤ A PHẢI
+          </text>
+          <text x={180} y={180} textAnchor="middle" fontSize={10} fontWeight={700} fill="#B91C1C">
+            ĐIỂM MÙ 7–8h
+          </text>
+          <text x={420} y={180} textAnchor="middle" fontSize={10} fontWeight={700} fill="#B91C1C">
+            ĐIỂM MÙ 4–5h
+          </text>
+          <text x={300} y={208} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="#0F2942">
+            Rẽ: nghiêng đầu qua trụ A · Chuyển làn: ngoái nhanh qua vai
+          </text>
+        </svg>
+      );
+
+    case 'steering-micro-adjust':
+      return (
+        <svg viewBox="0 0 600 165" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <rect x={20} y={35} width={560} height={95} fill="#334155" rx={8} />
+          <line x1={20} y1={82} x2={580} y2={82} stroke="#FACC15" strokeWidth={2.5} strokeDasharray="16 12" />
+          {/* Đường sai zig-zag */}
+          <path d="M 60 112 Q 150 52, 240 112 T 420 112" fill="none" stroke="#FCA5A5" strokeWidth={3} strokeDasharray="6 4" />
+          {/* Đường đúng nhẹ nhàng */}
+          <path d="M 60 112 C 180 112, 220 102, 540 102" fill="none" stroke="#34D399" strokeWidth={4} />
+          <text x={300} y={22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#0F2942">
+            Xanh: nhìn xa + chỉnh nhẹ ổn định · Đỏ: nhìn gần + đánh lái giật cục
+          </text>
+          <text x={300} y={150} textAnchor="middle" fontSize={11} fill="#334155">
+            Phát hiện lệch sớm thì chỉ cần xoay vô lăng 5–10 độ rồi trả thẳng ngay
+          </text>
+        </svg>
+      );
+
+    case 'steering-turn-return':
+      return (
+        <svg viewBox="0 0 600 175" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <circle cx={155} cy={88} r={54} fill="none" stroke="#0F2942" strokeWidth={12} />
+          <path d="M 110 120 A 54 54 0 0 1 110 56" fill="none" stroke="#0369A1" strokeWidth={6} />
+          <path d="M 200 56 A 54 54 0 0 1 200 120" fill="none" stroke="#D95F02" strokeWidth={6} />
+          <text x={155} y={92} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0F2942">
+            Kéo – Đẩy
+          </text>
+          <text x={155} y={160} textAnchor="middle" fontSize={11} fill="#334155">
+            Một tay đẩy lên, tay kia đón kéo
+          </text>
+          <rect x={285} y={32} width={285} height={112} rx={10} fill="#F8FAFC" stroke="#CBD5E1" />
+          <text x={305} y={60} fontSize={13} fontWeight={700} fill="#0F2942">
+            Khi trả lái thoát cua:
+          </text>
+          <text x={305} y={88} fontSize={12} fill="#047857" fontWeight={600}>
+            ✓ Chủ động đỡ nhẹ vành để lái hồi mượt.
+          </text>
+          <text x={305} y={116} fontSize={12} fill="#B91C1C" fontWeight={600}>
+            ✕ Không buông hẳn hai tay cho vô lăng tự xoay.
+          </text>
+        </svg>
+      );
+
+    case 'u-turn-3-point':
+      return (
+        <svg viewBox="0 0 600 190" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <rect x={20} y={24} width={560} height={140} fill="#475569" rx={6} />
+          <line x1={20} y1={94} x2={580} y2={94} stroke="#FACC15" strokeWidth={2} strokeDasharray="14 10" />
+          {/* 3 đỏ */}
+          <path d="M 105 135 Q 200 135, 255 52" fill="none" stroke="#38BDF8" strokeWidth={4} />
+          <path d="M 255 52 Q 305 100, 385 135" fill="none" stroke="#FDBA74" strokeWidth={4} strokeDasharray="7 4" />
+          <path d="M 385 135 Q 280 65, 115 56" fill="none" stroke="#34D399" strokeWidth={4} />
+          <circle cx={105} cy={135} r={10} fill="#0284C7" />
+          <text x={105} y={139} textAnchor="middle" fontSize={10} fontWeight={700} fill="#FFF">1</text>
+          <circle cx={255} cy={52} r={10} fill="#D95F02" />
+          <text x={255} y={56} textAnchor="middle" fontSize={10} fontWeight={700} fill="#FFF">2</text>
+          <circle cx={385} cy={135} r={10} fill="#047857" />
+          <text x={385} y={139} textAnchor="middle" fontSize={10} fontWeight={700} fill="#FFF">3</text>
+          <text x={300} y={180} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0F2942">
+            Đỏ 1: Tiến hết trái → Dừng · Đỏ 2: Lùi hết phải → Dừng · Đỏ 3: Tiến thoát vào đúng làn
+          </text>
+        </svg>
+      );
+
+    case 'avoid-swerve-danger':
+      return (
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div className="rounded-lg border border-[#6EE7B7] bg-[#ECFDF5] p-4">
+            <div className="text-sm font-bold text-[#065F46] mb-1.5 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" /> NÊN LÀM: Phanh thẳng trước
+            </div>
+            <p className="text-sm text-slate-700">
+              Giữ thẳng vô lăng, <strong>PHANH DỨT KHOÁT</strong> để hạ tốc độ xuống thấp nhất. Chỉ nhích lái tránh khi mắt thấy làn bên cạnh thật sự trống.
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] p-4">
+            <div className="text-sm font-bold text-[#B91C1C] mb-1.5 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4" /> CẤM LÀM: Giật lái mù ở tốc độ cao
+            </div>
+            <p className="text-sm text-slate-700">
+              Bẻ mạnh vô lăng sang trái khi chưa kiểm tra gương rất dễ khiến xe mất lái, lật xe hoặc đâm trực diện làn ngược chiều.
+            </p>
+          </div>
+        </div>
+      );
+
+    case 'highway-merge-exit':
+      return (
+        <svg viewBox="0 0 600 185" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <rect x={15} y={24} width={570} height={92} fill="#334155" />
+          <line x1={15} y1={70} x2={585} y2={70} stroke="#F8FAFC" strokeWidth={2} strokeDasharray="16 12" />
+          {/* Làn nhập */}
+          <polygon points="15,158 190,116 260,116 15,172" fill="#475569" />
+          <path d="M 35 160 L 175 122 L 285 96" fill="none" stroke="#38BDF8" strokeWidth={4} />
+          <text x={115} y={108} fontSize={10.5} fontWeight={700} fill="#7DD3FC">
+            Tăng tốc khớp nhịp → nhập
+          </text>
+          {/* Làn thoát */}
+          <polygon points="360,116 420,116 585,158 585,172" fill="#475569" />
+          <path d="M 325 96 L 430 122 L 560 158" fill="none" stroke="#34D399" strokeWidth={4} />
+          <text x={450} y={108} fontSize={10.5} fontWeight={700} fill="#6EE7B7">
+            Xi nhan → giảm tốc ở làn ra
+          </text>
+          <text x={300} y={50} textAnchor="middle" fontSize={11} fontWeight={700} fill="#F8FAFC">
+            CAO TỐC — KHÔNG DỪNG, KHÔNG LÙI, KHÔNG QUAY ĐẦU
+          </text>
+        </svg>
+      );
+
+    case 'overtake-abort-decision':
+      return (
+        <div className="space-y-3">
+          <div className="rounded-lg bg-[#0F2942] text-white text-center px-4 py-2.5 text-sm font-bold">
+            Đang mở làn vượt — có dấu hiệu xe đối diện gần / xe trước tăng ga / vật cản?
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="rounded-lg border-2 border-[#DC2626] bg-[#FEF2F2] p-4">
+              <div className="text-sm font-bold text-[#B91C1C] mb-1">▲ CÓ (hoặc KHÔNG CHẮC)</div>
+              <p className="text-sm text-slate-800 leading-relaxed">
+                <strong>HỦY VƯỢT NGAY:</strong> nhả ga, phanh nhẹ đều, đánh lái mượt lùi trả về đúng khe trống sau đuôi xe trước. Tắt xi nhan trái.
+              </p>
+            </div>
+            <div className="rounded-lg border-2 border-[#047857] bg-[#ECFDF5] p-4">
+              <div className="text-sm font-bold text-[#065F46] mb-1">✓ KHÔNG — ĐƯỜNG TRỐNG DƯ RÕ</div>
+              <p className="text-sm text-slate-800 leading-relaxed">
+                Tiếp tục tăng ga dứt khoát vượt qua. Chỉ nhập lại làn khi thấy <strong>trọn đầu xe sau trong gương giữa</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'following-distance-matrix':
+      return (
+        <div className="grid sm:grid-cols-3 gap-3">
+          {[
+            { label: 'Đường khô, ban ngày', dist: 'Đệm tiêu chuẩn', note: 'Đếm mốc thời gian đủ rộng khi xe trước qua cột mốc.', color: 'border-[#047857] bg-[#ECFDF5] text-[#065F46]' },
+            { label: 'Trời mưa / đường ướt', dist: 'Kéo giãn XA HƠN', note: 'Mặt đường giảm độ bám, quãng phanh dài rõ rệt.', color: 'border-[#D95F02] bg-[#FFF8F2] text-[#B84E00]' },
+            { label: 'Chở nặng / đêm / sương', dist: 'Kéo giãn RẤT XA', note: 'Tầm nhìn ngắn + xe nặng quán tính phanh lớn hơn.', color: 'border-[#DC2626] bg-[#FEF2F2] text-[#B91C1C]' },
+          ].map((item) => (
+            <div key={item.label} className={`rounded-lg border-t-4 border p-3.5 ${item.color}`}>
+              <div className="text-xs font-semibold uppercase tracking-wide">{item.label}</div>
+              <div className="text-base font-bold mt-1 text-[#0F2942]">{item.dist}</div>
+              <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{item.note}</p>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'reverse-curve-gate':
+      return (
+        <svg viewBox="0 0 600 185" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <rect x={20} y={115} width={560} height={50} fill="#475569" />
+          <rect x={240} y={16} width={120} height={99} fill="#CBD5E1" stroke="#0F2942" strokeWidth={2} />
+          <rect x={225} y={96} width={16} height={22} fill="#0F2942" />
+          <rect x={359} y={96} width={16} height={22} fill="#0F2942" />
+          <path d="M 460 140 Q 320 140, 300 48" fill="none" stroke="#38BDF8" strokeWidth={4} strokeDasharray="7 4" />
+          <CarRect x={385} y={136} w={60} h={28} fill="#0284C7" label="LÙI R" angle={16} dir="right" />
+          <text x={300} y={38} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0F2942">
+            CỔNG NHÀ
+          </text>
+          <text x={135} y={85} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B91C1C">
+            ⚠ Đầu xe văng rộng phía ngoài!
+          </text>
+          <text x={490} y={85} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#0369A1">
+            Canh sát trụ cổng bên trong
+          </text>
+        </svg>
+      );
+
+    case 'perp-park-steps':
+      return (
+        <svg viewBox="0 0 600 185" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* 3 ô đỗ */}
+          <rect x={160} y={14} width={90} height={92} fill="#E2E8F0" stroke="#64748B" />
+          <rect x={255} y={14} width={90} height={92} fill="#DCFCE7" stroke="#047857" strokeWidth={2.5} />
+          <rect x={350} y={14} width={90} height={92} fill="#E2E8F0" stroke="#64748B" />
+          <text x={300} y={64} textAnchor="middle" fontSize={11} fontWeight={700} fill="#065F46">
+            Ô ĐỖ
+          </text>
+          {/* Quỹ đạo */}
+          <path d="M 135 148 L 285 148 Q 375 148, 395 128" fill="none" stroke="#D95F02" strokeWidth={3} strokeDasharray="5 4" />
+          <path d="M 395 128 Q 315 125, 300 48" fill="none" stroke="#0284C7" strokeWidth={4} />
+          <text x={300} y={175} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0F2942">
+            1. Qua ô đỗ → 2. Mở mũi chéo ~45° → 3. Lùi số R canh đều 2 gương → 4. Lệch thì tiến thẳng cân lại
+          </text>
+        </svg>
+      );
+
+    case 'parallel-park-steps':
+      return (
+        <svg viewBox="0 0 600 180" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* Bó vỉa */}
+          <rect x={20} y={16} width={560} height={24} fill="#CBD5E1" />
+          <text x={300} y={32} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#334155">
+            VỈA HÈ / LỀ ĐƯỜNG
+          </text>
+          <CarRect x={140} y={68} w={84} h={34} fill="#64748B" label="XE SAU" dir="right" />
+          <CarRect x={420} y={68} w={84} h={34} fill="#64748B" label="XE TRƯỚC" dir="right" />
+          {/* Khe đỗ */}
+          <rect x={225} y={44} width={110} height={48} fill="#ECFDF5" stroke="#047857" strokeWidth={2} strokeDasharray="6 4" />
+          {/* Xe mình */}
+          <path d="M 420 124 Q 355 124, 325 96 Q 305 68, 280 68" fill="none" stroke="#0284C7" strokeWidth={4} />
+          <CarRect x={420} y={124} w={74} h={32} fill="#0284C7" label="VỊ TRÍ 1" dir="right" />
+          <text x={300} y={166} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0F2942">
+            Song song xe trước → Lùi phải chéo ~45° → Trả thẳng lùi sâu → Đánh trái song song lề
+          </text>
+        </svg>
+      );
+  }
+}
