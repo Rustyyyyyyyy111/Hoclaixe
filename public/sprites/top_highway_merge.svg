@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img">
+  <rect width="160" height="120" rx="10" fill="#F8FAFC"/>
+  <rect x="12" y="20" width="136" height="44" fill="#334155"/><polygon points="12,98 84,64 148,64 12,108" fill="#475569"/><path d="M24,96 L80,68 L134,42" fill="none" stroke="#047857" stroke-width="4"/><line x1="114" y1="52" x2="129.05572809000085" y2="44.47213595499958" stroke="#047857" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="138,40 131.73900966300062,49.83869910099907 126.37244651700111,39.10557280900009" fill="#047857"/><g transform="translate(66,75) rotate(64)">
+    <rect x="-7" y="-13" width="18" height="30" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-11.5" y="3" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="7" y="3" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-11.5" y="-10" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,-9,-5.5)"/>
+    <rect x="7" y="-10" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,9,-5.5)"/>
+    <rect x="-9" y="-15" width="18" height="30" rx="5" fill="#0369A1" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-5.5" y="-6" width="11" height="8" rx="2" fill="#BAE6FD"/>
+  </g>
+</svg>

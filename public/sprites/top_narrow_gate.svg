@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img">
+  <rect width="160" height="120" rx="10" fill="#F8FAFC"/>
+  <rect x="16" y="54" width="128" height="54" fill="#334155"/><rect x="56" y="12" width="48" height="46" fill="#475569"/><rect x="46" y="46" width="12" height="12" fill="#B91C1C"/><rect x="102" y="46" width="12" height="12" fill="#B91C1C"/><g transform="translate(98,86) rotate(-24)">
+    <rect x="-8" y="-15" width="20" height="34" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-12.5" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="8" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-12.5" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(-18,-10,-7.5)"/>
+    <rect x="8" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(-18,10,-7.5)"/>
+    <rect x="-10" y="-17" width="20" height="34" rx="5" fill="#0369A1" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-6.5" y="-8" width="13" height="8" rx="2" fill="#BAE6FD"/>
+  </g><line x1="92" y1="70" x2="83.32820117735137" y2="45.4299033358289" stroke="#047857" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="80,36 88.9861431788487,43.43298262941807 77.67025917585404,47.42682404223972" fill="#047857"/>
+</svg>

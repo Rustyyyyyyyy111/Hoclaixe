@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -16,9 +17,11 @@ import {
 } from 'lucide-react';
 import { IMAGE_ORIGIN_LABEL } from '../data/assets';
 import { getImageMeta, getImageUrl } from '../data/imageRegistry';
+import { getLessonStoryboard } from '../data/storyboardManifest';
 import { CAMERA_ANGLE_LABEL, type ManualGroupMeta, type PracticalLesson } from '../types/manual';
 import { ActionText } from './ActionText';
 import { ManualDiagram } from './ManualDiagram';
+import { StoryboardStrip } from './StoryboardStrip';
 
 interface PracticalLessonViewProps {
   group: ManualGroupMeta;
@@ -49,6 +52,9 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
   nextLesson,
   onSelectLesson,
 }) => {
+  const [showDetailedDiagram, setShowDetailedDiagram] = useState(false);
+  const storyboard = getLessonStoryboard(lesson.id);
+
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Đường dẫn gọn (không pill soup) */}
@@ -165,8 +171,31 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
         </div>
       )}
 
-      {/* SƠ ĐỒ KỸ THUẬT VECTOR */}
-      {lesson.diagramId && <ManualDiagram id={lesson.diagramId} />}
+      {/* STORYBOARD THAO TÁC 4–6 KHUNG (ưu tiên asset tĩnh theo manifest, tự fallback SVG) */}
+      {storyboard && <StoryboardStrip spec={storyboard} />}
+
+      {/* SƠ ĐỒ KỸ THUẬT VECTOR CHI TIẾT (POV / Top-down mở rộng khi cần xem sâu) */}
+      {lesson.diagramId && (
+        <div className="mb-5">
+          <button
+            type="button"
+            onClick={() => setShowDetailedDiagram((prev) => !prev)}
+            className="w-full flex items-center justify-between gap-2 px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#0F2942] hover:bg-slate-50 cursor-pointer transition-colors"
+          >
+            <span>
+              {showDetailedDiagram
+                ? 'Ẩn sơ đồ POV / Top-down chi tiết'
+                : 'Xem sơ đồ POV / Top-down chi tiết'}
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-500 transition-transform ${
+                showDetailedDiagram ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          {showDetailedDiagram && <ManualDiagram id={lesson.diagramId} />}
+        </div>
+      )}
 
       {/* 2. CÁCH LÀM (Bước 1, 2, 3, 4...) */}
       <section className="mb-5 bg-white border border-slate-200 rounded-xl p-4 sm:p-5">

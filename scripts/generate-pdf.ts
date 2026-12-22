@@ -21,6 +21,9 @@ import {
   type ManualGroupMeta,
   type PracticalLesson,
 } from '../src/types/manual';
+import { getLessonStoryboard } from '../src/data/storyboardManifest';
+import { drawExtendedDiagramPdf } from './pdfDiagrams';
+import { drawStoryboardPdf } from './pdfStoryboard';
 
 const FONT_REGULAR = '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf';
 const FONT_BOLD = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf';
@@ -242,6 +245,16 @@ function drawVectorDiagramInPdf(
   ensureSpace: (needed: number) => number,
   y: number,
 ): number {
+  const extendedY = drawExtendedDiagramPdf(doc, id, {
+    marginX: MARGIN_X,
+    contentW: CONTENT_W,
+    cleanText,
+    ensureSpace,
+  });
+  if (extendedY !== null) {
+    return extendedY;
+  }
+
   if (id === 'overtake-5-stage') {
     // Riêng sơ đồ vượt xe 5 giai đoạn vẽ 5 khung LỚN rõ ràng từng giai đoạn!
     const stages = [
@@ -857,7 +870,7 @@ async function generate() {
 
   // 3 cam kết chất lượng ngắn ở đáy bìa
   const badges = [
-    ['8 nhóm A-H', 'Đi thẳng vào thực hành'],
+    [`${audit.diagramLessonCount}/${audit.totalLessons} sơ đồ`, 'Vector Split-view & từng bước'],
     [`${audit.usedImagesCount} ảnh 1-1`, '0 ảnh lặp giữa các bài'],
     ['14.5-15.5 pt', 'Chữ lớn đọc trên điện thoại'],
   ];
@@ -1018,7 +1031,7 @@ async function generate() {
 
   appState.y = drawBoxSection(doc, appState.y, (n) => ensureSpace(n, appState), {
     label: `PHẠM VI & KẾT QUẢ KIỂM ĐỊNH (NGÀY ${AUDIT_METADATA.checkedDate})`,
-    body: `Tổng ${AUDIT_METADATA.totalLessons} bài học (${AUDIT_METADATA.lessonsWithLegalBasis} bài có hộp căn cứ luật chính thức). Tổng kho ${AUDIT_METADATA.totalImages} ảnh: ${AUDIT_METADATA.approvedImages} ảnh đang sử dụng (${AUDIT_METADATA.aiSimulatedActive} mô phỏng AI + ${AUDIT_METADATA.unverifiedPhotoActive} ảnh minh họa chưa xác minh chụp thật) và ${AUDIT_METADATA.heldOutImages} ảnh tạm loại đã thay bằng sơ đồ vector. Đã mở kiểm tra trực quan ${AUDIT_METADATA.visuallyInspectedImages}/${AUDIT_METADATA.totalImages} ảnh (${AUDIT_METADATA.notIndividuallyInspectedImages} ảnh còn lại chưa mở xem lẻ từng tấm trong đợt này).`,
+    body: `Tổng ${AUDIT_METADATA.totalLessons} bài học (${AUDIT_METADATA.lessonsWithLegalBasis} bài có hộp căn cứ luật chính thức; ${AUDIT_METADATA.vectorDiagramsTotal}/${AUDIT_METADATA.totalLessons} bài có sơ đồ vector trực quan). Tổng kho ${AUDIT_METADATA.totalImages} ảnh: ${AUDIT_METADATA.approvedImages} ảnh đang sử dụng (${AUDIT_METADATA.aiSimulatedActive} mô phỏng AI + ${AUDIT_METADATA.unverifiedPhotoActive} ảnh minh họa chưa xác minh chụp thật) và ${AUDIT_METADATA.heldOutImages} ảnh tạm loại đã thay bằng sơ đồ vector. Đã mở kiểm tra trực quan ${AUDIT_METADATA.visuallyInspectedImages}/${AUDIT_METADATA.totalImages} ảnh (${AUDIT_METADATA.notIndividuallyInspectedImages} ảnh còn lại chưa mở xem lẻ từng tấm trong đợt này).`,
     bg: C.safetyBg,
     border: C.safetyBorder,
     accent: C.safety,
@@ -1264,6 +1277,17 @@ function renderLessonPage(
         lineGap: 2.5,
       });
     state.y += blockH + 12;
+  }
+
+  // STORYBOARD THAO TÁC 4–6 KHUNG (đồng bộ 1–1 với Web preview!)
+  const storyboardSpec = getLessonStoryboard(lesson.id);
+  if (storyboardSpec) {
+    state.y = drawStoryboardPdf(doc, storyboardSpec, {
+      marginX: MARGIN_X,
+      contentW: CONTENT_W,
+      cleanText,
+      ensureSpace: (n) => ensureSpace(n, state),
+    });
   }
 
   // SƠ ĐỒ VECTOR (nếu bài có)

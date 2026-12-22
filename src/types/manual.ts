@@ -52,30 +52,81 @@ export interface LegalBasis {
 }
 
 export type ManualDiagramId =
+  // Group A (7)
+  | 'walkaround-6-point'
+  | 'seat-posture-side'
   | 'mirror-setup'
   | 'steering-hands'
+  | 'three-pedals-layout'
+  | 'h-pattern-shifter'
+  | 'cockpit-warning-lamps'
+  // Group B (10)
   | 'clutch-travel-guide'
   | 'clutch-bite-stages'
+  | 'launch-4-step-strip'
   | 'clutch-gas-balance'
   | 'stall-jerk-diagnosis'
+  | 'upshift-smooth-flow'
   | 'gear-shift-guide'
+  | 'smooth-stop-sequence'
+  | 'traffic-creep-cycle'
+  | 'hill-start-engine-brake'
+  // Group C (8)
+  | 'bottle-self-calibration'
+  | 'left-wheel-lane-split'
   | 'right-mirror-curb'
   | 'car-footprint-calibration'
   | 'front-stop-distance'
+  | 'narrow-gate-mirror-rule'
+  | 'oncoming-narrow-yield'
   | 'blind-spot-zones'
+  // Group D (7)
   | 'steering-micro-adjust'
   | 'steering-turn-return'
+  | 'right-turn-offtrack'
+  | 'left-turn-center'
+  | 'narrow-gate-turn-2step'
   | 'u-turn-3-point'
   | 'avoid-swerve-danger'
+  // Group E (12)
+  | 'motorbike-sandwich-split'
+  | 'school-market-blindzone'
+  | 'unsigned-yield-right'
+  | 'traffic-light-gridlock'
   | 'roundabout-yield-vn'
+  | 'police-railway-order'
+  | 'parked-door-bus-split'
+  | 'priority-vehicle-corridor'
+  | 'lane-arrows-yellow-line'
+  | 'night-highway-unlit'
   | 'highway-merge-exit'
+  | 'sahinh-overview-map'
+  // Group F (5)
+  | 'no-overtake-zones'
   | 'overtake-5-stage'
+  | 'overtake-5-frames-strip'
   | 'overtake-abort-decision'
   | 'following-distance-matrix'
+  // Group G (6)
+  | 'reverse-golden-rules'
+  | 'reverse-straight-correct'
   | 'reverse-curve-gate'
   | 'perp-park-steps'
   | 'parallel-park-steps'
-  | 'emergency-brake-straight';
+  | 'slope-park-wheel-angle'
+  // Group H (12)
+  | 'emergency-brake-straight'
+  | 'pedestrian-child-cross'
+  | 'night-glare-avert'
+  | 'fog-rain-smoke-pov'
+  | 'hydroplane-wet-road'
+  | 'flood-water-depth'
+  | 'fallen-cargo-cattle'
+  | 'tire-blowout-bulge'
+  | 'brake-fade-mat-jam'
+  | 'engine-overheat-hood'
+  | 'highway-breakdown-150m'
+  | 'drowsy-rest-stop';
 
 export interface PracticalLesson {
   id: string;

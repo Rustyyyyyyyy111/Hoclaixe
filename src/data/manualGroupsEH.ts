@@ -27,6 +27,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       seqMotorbikeSandwich: 'Khi xe máy chen sát hai hông, giữ thẳng tay lái đều nhịp và ưu tiên giảm tốc bằng phanh.',
     },
+    diagramId: 'motorbike-sandwich-split',
   },
   {
     id: 'e-02',
@@ -53,6 +54,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       seqSchoolMarket: 'Khu chợ và cổng trường luôn có người băng ngang đột ngột — đi số thấp và thủ sẵn phanh.',
     },
+    diagramId: 'school-market-blindzone',
   },
   {
     id: 'e-03',
@@ -87,6 +89,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'unsigned-yield-right',
   },
   {
     id: 'e-04',
@@ -121,6 +124,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'traffic-light-gridlock',
   },
   {
     id: 'e-05',
@@ -189,6 +193,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'police-railway-order',
   },
   {
     id: 'e-07',
@@ -216,6 +221,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       seqParkedDoorHazard: 'Chừa khoảng hở ngang an toàn khi đi ngang xe đỗ sát lề phòng cửa mở bất ngờ.',
       scBusCurbClean: 'Cảnh giác cao độ với người đi bộ khuất sau mũi xe buýt đang dừng đón trả khách.',
     },
+    diagramId: 'parked-door-bus-split',
   },
   {
     id: 'e-08',
@@ -249,6 +255,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'priority-vehicle-corridor',
   },
   {
     id: 'e-09',
@@ -276,6 +283,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       scStraightLaneArrow: 'Chủ động chuyển đúng làn có mũi tên phù hợp khi còn đoạn vạch nét đứt.',
       scYellowLineRightLane: 'Luôn bám gọn bên phải vạch vàng liền phân chia hai chiều xe chạy.',
     },
+    diagramId: 'lane-arrows-yellow-line',
   },
   {
     id: 'e-10',
@@ -309,6 +317,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'night-highway-unlit',
   },
   {
     id: 'e-11',
@@ -367,6 +376,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       figSahinhOverview: 'Mỗi bài sa hình đều rèn trực tiếp một kỹ năng lái thực chiến trên đường thật.',
     },
+    diagramId: 'sahinh-overview-map',
   },
 
   // ==================== NHÓM F: VƯỢT XE VÀ GIỮ KHOẢNG CÁCH (TRỌNG TÂM!) ====================
@@ -404,6 +414,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'no-overtake-zones',
   },
   {
     id: 'f-02',
@@ -461,6 +472,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       seqWetTruckOvertake: 'Vượt xe tải đường mưa nguy hiểm gấp bội: nước bắn mù kính và tầm nhìn bị che kín — phải đợi thật thoáng.',
     },
+    diagramId: 'overtake-5-frames-strip',
   },
   {
     id: 'f-04',
@@ -563,6 +575,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'reverse-golden-rules',
   },
   {
     id: 'g-02',
@@ -589,6 +602,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       seqReverseStraightYard: 'Giữ xe lùi chậm giữa hai vạch song song, sửa nhẹ từng chút qua cả hai gương.',
     },
+    diagramId: 'reverse-straight-correct',
   },
   {
     id: 'g-03',
@@ -701,6 +715,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'slope-park-wheel-angle',
   },
 
   // ==================== NHÓM H: TÌNH HUỐNG NGUY HIỂM & SỰ CỐ ====================
@@ -773,6 +788,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'pedestrian-child-cross',
   },
   {
     id: 'h-03',
@@ -809,6 +825,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'night-glare-avert',
   },
   {
     id: 'h-04',
@@ -846,6 +863,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'fog-rain-smoke-pov',
   },
   {
     id: 'h-05',
@@ -876,6 +894,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       seqWetBrakingRain: 'Trời mưa quãng phanh dài hơn rõ rệt — nhả ga sớm và phanh nhẹ thẳng lái.',
       hzSkidWetRoad: 'Khi xe có dấu hiệu trượt ngang, nhả ga từ từ và giữ vững hướng vô lăng thay vì đạp chết phanh.',
     },
+    diagramId: 'hydroplane-wet-road',
   },
   {
     id: 'h-06',
@@ -905,6 +924,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       seqFloodedRoadKnee: 'Nếu nước ngập quá tâm bánh xe, không cố đi qua để tránh thủy kích hỏng nặng động cơ.',
       scDeepPuddlePothole: 'Vũng nước đọng trên đường thường che ổ gà sâu — giảm tốc từ xa và giữ vững vô lăng.',
     },
+    diagramId: 'flood-water-depth',
   },
   {
     id: 'h-07',
@@ -934,6 +954,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       hzFallenCargoRoad: 'Giảm tốc thẳng lái và liếc gương trước khi chuyển nhẹ sang né hàng hóa rơi trên đường.',
       hzCattleCrossing: 'Gặp gia súc băng đường: đi chậm kiên nhẫn nhường, không bóp còi lớn làm chúng hoảng loạn.',
     },
+    diagramId: 'fallen-cargo-cattle',
   },
   {
     id: 'h-08',
@@ -964,6 +985,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       hzFlatTireHighway: 'Khi nổ lốp: hai tay ghì thẳng vô lăng, nhả ga từ từ và chỉ tấp lề khi tốc độ đã chậm.',
       hzTireBulgeInspect: 'Phát hiện lốp phồng rộp hoặc nứt hông phải thay mới ngay, không chạy tốc độ cao.',
     },
+    diagramId: 'tire-blowout-bulge',
   },
   {
     id: 'h-09',
@@ -994,6 +1016,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       hzBrakeFadeSmoke: 'Phanh bốc khói do rà phanh đổ đèo: dừng an toàn cho nguội tự nhiên, tuyệt đối không dội nước lạnh.',
       hzMatJamThreePedals: 'Thảm sàn xô lệch có thể kẹt cứng bàn đạp phanh/ga — luôn kiểm tra thảm cố định phẳng.',
     },
+    diagramId: 'brake-fade-mat-jam',
   },
   {
     id: 'h-10',
@@ -1022,6 +1045,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       hzEngineOverheatSteam: 'Khi capo bốc hơi nước nóng: dừng tắt máy ngay, chờ nguội hẳn, tuyệt đối không mở nắp két nước.',
     },
+    diagramId: 'engine-overheat-hood',
   },
   {
     id: 'h-11',
@@ -1058,6 +1082,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
+    diagramId: 'highway-breakdown-150m',
   },
   {
     id: 'h-12',
@@ -1086,5 +1111,6 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       hzNightRestStopBreak: 'Buồn ngủ khi lái đêm không có mẹo chống chế an toàn — luôn tấp vào trạm nghỉ chợp mắt ngay.',
     },
+    diagramId: 'drowsy-rest-stop',
   },
 ];

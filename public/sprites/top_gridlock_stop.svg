@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img">
+  <rect width="160" height="120" rx="10" fill="#F8FAFC"/>
+  <rect x="46" y="10" width="68" height="100" fill="#334155"/><rect x="14" y="28" width="132" height="36" fill="#334155"/><line x1="46" y1="68" x2="114" y2="68" stroke="#B91C1C" stroke-width="4"/><g transform="translate(80,90) rotate(0)">
+    <rect x="-9" y="-15" width="22" height="34" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-13.5" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="9" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-13.5" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,-11,-7.5)"/>
+    <rect x="9" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,11,-7.5)"/>
+    <rect x="-11" y="-17" width="22" height="34" rx="5" fill="#047857" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-7.5" y="-8" width="15" height="8" rx="2" fill="#BAE6FD"/>
+  </g><g transform="translate(56,46) rotate(90)">
+    <rect x="-6" y="-11" width="16" height="26" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-10.5" y="1" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="6" y="1" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-10.5" y="-8" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,-8,-3.5)"/>
+    <rect x="6" y="-8" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,8,-3.5)"/>
+    <rect x="-8" y="-13" width="16" height="26" rx="5" fill="#B91C1C" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-4.5" y="-4" width="9" height="8" rx="2" fill="#BAE6FD"/>
+  </g><g transform="translate(104,46) rotate(90)">
+    <rect x="-6" y="-11" width="16" height="26" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-10.5" y="1" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="6" y="1" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-10.5" y="-8" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,-8,-3.5)"/>
+    <rect x="6" y="-8" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(0,8,-3.5)"/>
+    <rect x="-8" y="-13" width="16" height="26" rx="5" fill="#B91C1C" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-4.5" y="-4" width="9" height="8" rx="2" fill="#BAE6FD"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img">
+  <rect width="160" height="120" rx="10" fill="#F8FAFC"/>
+  <rect x="28" y="10" width="52" height="100" fill="#334155"/><rect x="28" y="28" width="118" height="48" fill="#334155"/><rect x="80" y="76" width="22" height="18" fill="#B91C1C"/><path d="M64,98 Q74,48 124,44" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="5 3"/><path d="M64,102 Q82,70 124,62" fill="none" stroke="#B91C1C" stroke-width="4"/><g transform="translate(76,62) rotate(48)">
+    <rect x="-8" y="-15" width="20" height="34" rx="5" fill="#0F172A" opacity="0.22"/>
+    <rect x="-12.5" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="8" y="5" width="4.5" height="9" rx="1.2" fill="#0F172A"/>
+    <rect x="-12.5" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(24,-10,-7.5)"/>
+    <rect x="8" y="-12" width="4.5" height="9" rx="1.2" fill="#0F172A" transform="rotate(24,10,-7.5)"/>
+    <rect x="-10" y="-17" width="20" height="34" rx="5" fill="#0369A1" stroke="#0F2942" stroke-width="1.6"/>
+    <rect x="-6.5" y="-8" width="13" height="8" rx="2" fill="#BAE6FD"/>
+  </g>
+</svg>

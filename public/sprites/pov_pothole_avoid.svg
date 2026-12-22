@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120" role="img">
+  <rect width="160" height="120" rx="10" fill="#F8FAFC"/>
+  
+    <defs>
+      <clipPath id="povClip"><rect width="160" height="120" rx="10"/></clipPath>
+    </defs>
+    <g clip-path="url(#povClip)">
+      <!-- Lớp 1: Bầu trời, mặt đường, lề ngoài & vạch làn phối cảnh -->
+      <rect x="0" y="0" width="160" height="44.199999999999996" fill="#DBEAFE"/>
+      <rect x="0" y="43.199999999999996" width="160" height="76.80000000000001" fill="#475569"/>
+      <polygon points="0,43.199999999999996 54.4,43.199999999999996 0,84" fill="#64748B"/>
+      <polygon points="160,43.199999999999996 105.6,43.199999999999996 160,84" fill="#64748B"/>
+      
+      <line x1="67.2" y1="43.199999999999996" x2="25.6" y2="84" stroke="#F1F5F9" stroke-width="1.6"/>
+      <line x1="92.8" y1="43.199999999999996" x2="134.4" y2="84" stroke="#F1F5F9" stroke-width="1.6"/>
+      <line x1="80" y1="43.199999999999996" x2="80" y2="81" stroke="#FACC15" stroke-width="1.8" stroke-dasharray="4.5 3.5"/>
+    
+
+      <!-- Lớp 2: Vật thể / tình huống giao thông -->
+      <ellipse cx="60" cy="66" rx="13" ry="5" fill="#0F172A" stroke="#B91C1C" stroke-width="2"/>
+
+      <!-- Lớp 3: Cabin sedan thực tế (tách kính lái trung tâm & 2 kính cửa bên) -->
+      <polygon points="0,0 29.4,6.6 20.0,81.4 0,72.6" fill="#0F172A" opacity="0.1"/>
+      <polygon points="160,0 130.6,6.6 140.0,81.4 160,72.6" fill="#0F172A" opacity="0.1"/>
+      <polygon points="24.8,82.6 135.2,82.6 132.0,80.2 28.0,80.2" fill="#334155"/>
+      <line x1="38.4" y1="82.32000000000001" x2="72" y2="80.16000000000001" stroke="#020617" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="83.2" y1="82.32000000000001" x2="120" y2="80.16000000000001" stroke="#020617" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- Bệ tapi cửa hai bên & táp-lô thấp -->
+      <polygon points="0.0,72.6 23.2,83.0 17.6,120.0 0.0,120.0" fill="#0F172A"/>
+      <polygon points="160.0,72.6 136.8,83.0 142.4,120.0 160.0,120.0" fill="#0F172A"/>
+      <line x1="0" y1="72.6" x2="23.2" y2="83.03999999999999" stroke="#475569" stroke-width="0.9"/>
+      <line x1="160" y1="72.6" x2="136.8" y2="83.03999999999999" stroke="#475569" stroke-width="0.9"/>
+      <polygon points="20.0,82.6 48.8,79.9 80.0,81.4 140.0,83.0 144.0,120.0 16.0,120.0" fill="#1E293B"/>
+      <path d="M22.4,82.8 L48.8,80.4 L80.0,81.8 L137.6,83.5" fill="none" stroke="#475569" stroke-width="0.9"/>
+
+      <!-- Đồng hồ sau vô lăng, màn hình giải trí & nút điều hòa -->
+      <polygon points="36.5,86.2 48.8,83.0 61.1,86.2 60.2,94.6 37.4,94.6" fill="#0A1220" stroke="#334155" stroke-width="0.6"/>
+      <circle cx="44.480000000000004" cy="89.28" r="3.2" fill="none" stroke="#64748B" stroke-width="0.9"/>
+      <circle cx="53.120000000000005" cy="89.28" r="3.2" fill="none" stroke="#64748B" stroke-width="0.9"/>
+      <rect x="72.96000000000001" y="84.96" width="21.12" height="8.639999999999999" rx="1.5" fill="#0A1220" stroke="#475569" stroke-width="0.7"/>
+      <rect x="75.19999999999999" y="94.56" width="16.64" height="1.68" rx="1" fill="#0F172A"/>
+      <circle cx="78.08" cy="98.16" r="1.2" fill="#334155" stroke="#94A3B8" stroke-width="0.5"/><circle cx="83.52000000000001" cy="98.16" r="1.2" fill="#334155" stroke="#94A3B8" stroke-width="0.5"/><circle cx="88.96000000000001" cy="98.16" r="1.2" fill="#334155" stroke="#94A3B8" stroke-width="0.5"/>
+
+      <!-- Bệ trung tâm & CẦN SỐ SÀN -->
+      <polygon points="72.6,101.8 94.4,101.8 99.5,120.0 67.8,120.0" fill="#1E293B" stroke="#0A1220" stroke-width="0.5"/>
+      <polygon points="76.8,109.0 90.6,109.0 93.1,118.6 74.6,118.6" fill="#0A1220" stroke="#64748B" stroke-width="0.5"/>
+      <polygon points="79.0,110.4 88.3,110.4 89.9,117.1 77.8,117.1" fill="#1E293B"/>
+      <line x1="83.68" y1="114.24" x2="83.68" y2="108.24000000000001" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="83.68" cy="107.04" r="3.8015999999999996" fill="#020617" stroke="#94A3B8" stroke-width="0.7"/>
+
+      <!-- Vô lăng trái TRÒN 3 chấu -->
+      <rect x="44.544" y="103.82719999999999" width="8.512" height="17.17280000000001" fill="#0A1220"/>
+      <g transform="translate(48.8,101.75999999999999) rotate(0)">
+        <line x1="-14.2" y1="0" x2="-3.6176" y2="0" stroke="#334155" stroke-width="2.84544" stroke-linecap="round"/>
+        <line x1="3.6176" y1="0" x2="14.2" y2="0" stroke="#334155" stroke-width="2.84544" stroke-linecap="round"/>
+        <line x1="0" y1="3.6176" x2="0" y2="14.2" stroke="#334155" stroke-width="2.84544" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="15.2" fill="none" stroke="#0F172A" stroke-width="3.6479999999999997"/>
+        <circle cx="0" cy="0" r="15.2" fill="none" stroke="#64748B" stroke-width="0.7296"/>
+        <rect x="-1.24032" y="-16.87808" width="2.48064" height="3.35616" rx="0.6" fill="#FACC15"/>
+        <circle cx="0" cy="0" r="5.168" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      </g>
+
+      <!-- Hai trụ A chéo, trần xe mảnh & gương chiếu hậu TRONG XE giữa trần -->
+      <polygon points="29.4,6.6 34.6,8.2 25.0,82.6 20.0,81.4" fill="#1E293B"/>
+      <line x1="34.56" y1="8.16" x2="24.96" y2="82.55999999999999" stroke="#64748B" stroke-width="0.7"/>
+      <polygon points="125.4,8.2 130.6,6.6 140.0,81.4 135.0,82.6" fill="#1E293B"/>
+      <line x1="125.44" y1="8.16" x2="135.04" y2="82.55999999999999" stroke="#64748B" stroke-width="0.7"/>
+      <polygon points="0.0,0.0 160.0,0.0 160.0,7.8 129.9,7.0 125.6,8.4 34.4,8.4 30.1,7.0 0.0,7.8" fill="#64748B"/>
+      <polygon points="36.8,1.7 65.6,1.7 64.8,5.8 35.5,5.8" fill="#475569"/>
+      <polygon points="94.4,1.7 123.2,1.7 124.5,5.8 95.2,5.8" fill="#475569"/>
+      <polygon points="78.9,7.4 81.1,7.4 80.8,11.4 79.2,11.4" fill="#0F172A"/>
+      <rect x="70.72" y="10.559999999999999" width="18.560000000000002" height="7.68" rx="2" fill="#0F172A"/>
+      <rect x="72" y="11.64" width="16" height="5.52" rx="1.3199999999999998" fill="#334155"/>
+
+      <!-- Lớp 4: Hai gương chiếu hậu NGOÀI tách riêng, nằm 100% ngoài trụ A -->
+      <g>
+    <polygon points="20.2,61.8 24.3,58.8 23.0,76.8 18.9,76.8" fill="#0F172A"/>
+    <polygon points="17.9,63.4 21.1,62.6 21.1,70.6 17.0,69.4" fill="#020617"/>
+    <polygon points="1.9,53.8 10.9,51.4 18.6,51.8 19.8,61.4 18.6,67.9 3.5,67.4 0.6,62.6 0.6,57.4" fill="#0F2942" stroke="#475569" stroke-width="0.95" stroke-linejoin="round"/>
+    <clipPath id="miniLeftMirrorClip"><polygon points="2.9,55.7 10.9,53.5 17.8,54.0 18.4,61.4 17.3,66.0 4.2,65.8 1.9,61.9"/></clipPath>
+    <g clip-path="url(#miniLeftMirrorClip)">
+      <rect x="0.9199999999999999" y="52.52" width="18.480000000000004" height="7.719999999999999" fill="#BAE6FD"/>
+      <rect x="0.9199999999999999" y="60.24" width="18.480000000000004" height="7.759999999999998" fill="#475569"/>
+      <line x1="4.556800000000001" y1="66" x2="10.489600000000003" y2="60.24" stroke="#E2E8F0" stroke-width="0.8" opacity="0.85"/>
+      <!-- Mép hông xe mình nằm bên PHẢI mặt gương trái (đúng quang học!) -->
+      <polygon points="14.7,59.3 18.2,57.8 17.3,66.0 13.8,65.9" fill="#E2E8F0"/>
+    </g>
+    <polygon points="2.9,55.7 10.9,53.5 17.8,54.0 18.4,61.4 17.3,66.0 4.2,65.8 1.9,61.9" fill="none" stroke="#334155" stroke-width="0.6"/>
+  </g>
+      <g>
+    <polygon points="139.8,61.8 135.7,58.8 137.0,76.8 141.1,76.8" fill="#0F172A"/>
+    <polygon points="142.1,63.4 138.9,62.6 138.9,70.6 143.0,69.4" fill="#020617"/>
+    <polygon points="158.1,53.8 149.1,51.4 141.4,51.8 140.2,61.4 141.4,67.9 156.5,67.4 159.4,62.6 159.4,57.4" fill="#0F2942" stroke="#475569" stroke-width="0.95" stroke-linejoin="round"/>
+    <clipPath id="miniRightMirrorClip"><polygon points="157.1,55.7 149.1,53.5 142.2,54.0 141.6,61.4 142.7,66.0 155.8,65.8 158.1,61.9"/></clipPath>
+    <g clip-path="url(#miniRightMirrorClip)">
+      <rect x="140.6" y="52.52" width="18.47999999999999" height="7.719999999999999" fill="#BAE6FD"/>
+      <rect x="140.6" y="60.24" width="18.47999999999999" height="7.759999999999998" fill="#475569"/>
+      <line x1="155.4432" y1="66" x2="149.51039999999998" y2="60.24" stroke="#E2E8F0" stroke-width="0.8" opacity="0.85"/>
+      <!-- Mép hông xe mình nằm bên TRÁI mặt gương phải (đúng quang học!) -->
+      <polygon points="145.3,59.3 141.8,57.8 142.7,66.0 146.2,65.9" fill="#E2E8F0"/>
+    </g>
+    <polygon points="157.1,55.7 149.1,53.5 142.2,54.0 141.6,61.4 142.7,66.0 155.8,65.8 158.1,61.9" fill="none" stroke="#334155" stroke-width="0.6"/>
+  </g>
+
+      <!-- Lớp 5: Mũi tên & vạch dẫn hướng luôn nằm TRÊN CÙNG -->
+      <path d="M84,78 Q92,62 88,46" fill="none" stroke="#047857" stroke-width="3"/><line x1="89" y1="54" x2="88.90535746042518" y2="52.958932064677036" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="88,43 94.8807166992314,52.41571758842193 82.92999822161896,53.502146540932145" fill="#047857"/>
+    </g>
+    <rect width="160" height="120" rx="10" fill="none" stroke="#0F2942" stroke-width="1.2" opacity="0.25"/>
+  
+</svg>

@@ -38,8 +38,8 @@ export const AUDIT_METADATA = {
   unverifiedPhotoTotal: 11,
   unverifiedPhotoActive: 9,
   aiSimulatedActive: 68,
-  vectorDiagramsTotal: 24,
-  newVectorDiagramsAdded: 6,
+  vectorDiagramsTotal: 67,
+  newVectorDiagramsAdded: 49,
   lessonsWithLegalBasis: 19,
 };
 
@@ -79,7 +79,7 @@ export const IMAGE_AUDIT_FINDINGS: ImageAuditSummaryItem[] = [
     previousLesson: 'c-03',
     verdict: 'Tạm loại (đã gỡ)',
     detail: 'Ảnh gương chiếu hậu bên phải bị đảo ngược trái/phải (thân xe nằm mép phải, bó vỉa bên trái — thực tế là bố cục gương trái).',
-    replacement: 'Sơ đồ vector right-mirror-curb (so sánh trực quan Đúng vs Sai).',
+    replacement: 'Sơ đồ vector right-mirror-curb (4 khung Split-view POV chuẩn: Đúng vs Sai, hố ga & leo/xuống lề chéo 30–45°).',
   },
   {
     imageId: 'seqBitingPoint',
@@ -159,25 +159,25 @@ export const LESSON_AUDIT_ENTRIES: LessonAuditEntry[] = [
   { lessonId: 'b-07', groupId: 'B', title: 'Khi nào về số & tránh ép số / thả trôi mo', status: 'ĐÚNG', issue: 'Đúng kỹ thuật số sàn, tránh ép số cao và cấm thả mo.', fix: 'Giữ nguyên.' },
   { lessonId: 'b-08', groupId: 'B', title: 'Dừng xe êm không chúi đầu', status: 'ĐÚNG', issue: 'Đúng trình tự phanh trước, côn sau khi gần dừng.', fix: 'Giữ nguyên.' },
   { lessonId: 'b-09', groupId: 'B', title: 'Đi chậm trong đường đông mà không giật cục', status: 'ĐÚNG', issue: 'Kỹ thuật nhả côn nhẹ số 1 đi chậm hợp lý; lưu ý không rà côn lâu.', fix: 'Giữ nguyên.' },
-  { lessonId: 'b-10', groupId: 'B', title: 'Khởi hành ngang dốc (đề-pa) & phanh động cơ khi xuống dốc', status: 'CẦN SỬA', issue: 'Chưa gắn căn cứ luật tránh xe xuống/lên dốc và cần nhấn mạnh thêm kỹ thuật phanh tay cho người mới.', fix: 'Bổ sung legalBasis Điều 17 Luật 36/2024/QH15 (xe xuống dốc nhường xe đang lên dốc).', source: 'Luật 36/2024/QH15, Điều 17' },
+  { lessonId: 'b-10', groupId: 'B', title: 'Khởi hành ngang dốc (đề-pa) & phanh động cơ khi xuống dốc', status: 'CẦN SỬA', issue: 'Bổ sung tình huống đề-pa khi xe sau bám sát đuôi, xuống hầm chung cư cua gắt và dẫn chiếu luật nhường dốc.', fix: 'Cập nhật quy trình phanh tay chống trôi, cua hầm số thấp, legalBasis Điều 17 Luật 36/2024/QH15 và sơ đồ Split-view 5 khung hill-start-engine-brake.', source: 'Luật 36/2024/QH15, Điều 17' },
 
   // Nhóm C
-  { lessonId: 'c-01', groupId: 'C', title: 'Hiệu chỉnh mốc căn xe cho riêng chiếc xe đang tập', status: 'CẦN SỬA', issue: 'Chú thích ảnh wheelRightExt ghi "Ảnh chụp thực tế".', fix: 'Đổi sang "Ảnh minh họa"; nhấn mạnh phải hiệu chỉnh riêng theo từng xe và vị trí ghế.' },
-  { lessonId: 'c-02', groupId: 'C', title: 'Căn bánh trái & giữ xe đi giữa làn thẳng', status: 'CẦN SỬA', issue: 'Chú thích ảnh eyeStraight ghi "Ảnh chụp thực tế" dù cụm đồng hồ có ký hiệu PRND.', fix: 'Đổi sang "Ảnh minh họa"; cảnh báo không dựa cứng mốc trên ảnh.' },
-  { lessonId: 'c-03', groupId: 'C', title: 'Căn bánh phải & căn lề phải an toàn', status: 'SAI', issue: 'Ảnh rightMirror bị đảo ngược trái/phải (giống gương trái), có thể làm người mới đánh lái nhầm.', fix: 'Tạm loại rightMirror; thay bằng sơ đồ vector right-mirror-curb (Đúng vs Sai).' },
+  { lessonId: 'c-01', groupId: 'C', title: 'Hiệu chỉnh mốc căn xe cho riêng chiếc xe đang tập', status: 'CẦN SỬA', issue: 'Chú thích ảnh wheelRightExt ghi "Ảnh chụp thực tế"; cần thêm quy trình tự đo bằng chai nước/cọc mềm.', fix: 'Đổi sang "Ảnh minh họa"; bổ sung quy trình tự hiệu chuẩn bánh trái–phải & mũi xe bằng chai nước và sơ đồ Split-view 4 khung bottle-self-calibration (ghi rõ phụ thuộc chiều cao ghế & từng xe, ví dụ Vios).' },
+  { lessonId: 'c-02', groupId: 'C', title: 'Căn bánh trái & giữ xe đi giữa làn thẳng', status: 'CẦN SỬA', issue: 'Chú thích ảnh eyeStraight ghi "Ảnh chụp thực tế" dù cụm đồng hồ có ký hiệu PRND; cần bổ sung tránh ổ gà, nắp cống, gờ giảm tốc.', fix: 'Đổi sang "Ảnh minh họa"; bổ sung kỹ năng tránh ổ gà, nắp cống hở, gờ giảm tốc và sơ đồ Split-view 3 khung left-wheel-lane-split (POV không chữ đè).' },
+  { lessonId: 'c-03', groupId: 'C', title: 'Căn bánh phải & căn lề phải an toàn', status: 'SAI', issue: 'Ảnh rightMirror bị đảo ngược trái/phải; cần thêm tránh hố ga mép phải & leo/xuống lề chéo 30–45°.', fix: 'Tạm loại rightMirror; thay bằng sơ đồ Split-view 4 khung right-mirror-curb (Đúng vs Sai, hố ga & leo/xuống lề chéo).' },
   { lessonId: 'c-04', groupId: 'C', title: 'Căn tâm xe & ước lượng đầu xe / đuôi xe', status: 'CẦN SỬA', issue: 'Chú thích ảnh eyeYardCones ghi "Ảnh chụp thực tế".', fix: 'Đổi sang "Ảnh minh họa"; giữ sơ đồ car-footprint-calibration.' },
   { lessonId: 'c-05', groupId: 'C', title: 'Ước lượng khoảng cách với xe phía trước khi dừng', status: 'SAI', issue: 'Ảnh frontCar dừng quá sát che mất bánh sau (mâu thuẫn lời văn) và có lỗi đồng hồ kép.', fix: 'Tạm loại frontCar; thay bằng sơ đồ vector front-stop-distance.' },
-  { lessonId: 'c-06', groupId: 'C', title: 'Đi qua cổng hẹp & đường có xe đỗ hai bên', status: 'ĐÚNG', issue: 'Hướng dẫn quan sát và giữ tốc độ thấp chính xác.', fix: 'Giữ nguyên.' },
-  { lessonId: 'c-07', groupId: 'C', title: 'Tránh xe đối diện ở đường hẹp & cầu cống hẹp', status: 'CẦN SỬA', issue: 'Chưa dẫn chiếu điều khoản Luật hiện hành 2025.', fix: 'Bổ sung legalBasis Điều 17 Luật 36/2024/QH15.', source: 'Luật 36/2024/QH15, Điều 17' },
+  { lessonId: 'c-06', groupId: 'C', title: 'Đi qua cổng hẹp & đường có xe đỗ hai bên', status: 'ĐÚNG', issue: 'Bổ sung mẹo thực chiến tránh xe bên phải bằng gương chiếu hậu.', fix: 'Thêm quy tắc "qua gương là qua thân" khi đi thẳng (kèm ngoại lệ khi đánh lái cua) và sơ đồ Split-view narrow-gate-mirror-rule.' },
+  { lessonId: 'c-07', groupId: 'C', title: 'Tránh xe đối diện ở đường hẹp & cầu cống hẹp', status: 'CẦN SỬA', issue: 'Chưa dẫn chiếu điều khoản Luật hiện hành 2025.', fix: 'Bổ sung legalBasis Điều 17 Luật 36/2024/QH15 và sơ đồ Split-view oncoming-narrow-yield.', source: 'Luật 36/2024/QH15, Điều 17' },
   { lessonId: 'c-08', groupId: 'C', title: 'Quan sát trụ A, 3 gương & điểm mù quanh xe', status: 'CẦN SỬA', issue: 'Chú thích ảnh mirrorLeft ghi "Ảnh chụp thực tế".', fix: 'Đổi sang "Ảnh minh họa"; giữ sơ đồ blind-spot-zones.' },
 
   // Nhóm D
   { lessonId: 'd-01', groupId: 'D', title: 'Giữ vô lăng thẳng & chỉnh hướng nhỏ chính xác', status: 'ĐÚNG', issue: 'Nguyên tắc nhìn xa, chỉnh nhỏ chính xác.', fix: 'Giữ nguyên.' },
   { lessonId: 'd-02', groupId: 'D', title: 'Đánh lái trái / phải & trả lái đúng nhịp', status: 'ĐÚNG', issue: 'Đúng kỹ thuật kéo–đẩy và đỡ trả lái.', fix: 'Giữ nguyên.' },
-  { lessonId: 'd-03', groupId: 'D', title: 'Rẽ phải vuông góc không leo bánh sau lên lề', status: 'ĐÚNG', issue: 'Nguyên tắc cắt góc trễ tránh leo vỉa hè đúng thực tế.', fix: 'Giữ nguyên.' },
+  { lessonId: 'd-03', groupId: 'D', title: 'Rẽ phải vuông góc không leo bánh sau lên lề', status: 'ĐÚNG', issue: 'Cần minh họa trực quan hiện tượng bánh sau cắt cua trong.', fix: 'Bổ sung kiến thức độ cắt cua trong, mốc vai/trụ B (phụ thuộc chiều dài cơ sở xe) và sơ đồ 2 khung right-turn-offtrack.' },
   { lessonId: 'd-04', groupId: 'D', title: 'Rẽ trái qua gần tâm giao lộ không cắt đầu xe ngược chiều', status: 'ĐÚNG', issue: 'Hướng dẫn bám sát tâm giao lộ hợp lý với giao thông VN.', fix: 'Giữ nguyên.' },
   { lessonId: 'd-05', groupId: 'D', title: 'Rẽ vào đường / cổng hẹp không cọ hông', status: 'ĐÚNG', issue: 'Nhắc mở góc và quan sát cả hông trong/đầu ngoài đúng.', fix: 'Giữ nguyên.' },
-  { lessonId: 'd-06', groupId: 'D', title: 'Quay đầu xe 3 đỏ (chữ K) trên đường hẹp', status: 'CẦN SỬA', issue: 'Thiếu danh sách khu vực cấm quay đầu theo luật mới.', fix: 'Bổ sung legalBasis Điều 15 Luật 36/2024/QH15.', source: 'Luật 36/2024/QH15, Điều 15' },
+  { lessonId: 'd-06', groupId: 'D', title: 'Quay đầu xe thực chiến (1 đỏ, 3 đỏ chữ K, phố đông, khuất tầm nhìn)', status: 'CẦN SỬA', issue: 'Cần mở rộng đầy đủ 1 đỏ, 3 đỏ, phố đông xe máy, nơi khuất tầm nhìn & 8 vị trí cấm quay đầu.', fix: 'Bổ sung hướng dẫn thực chiến + legalBasis Điều 15 Luật 36/2024/QH15 và sơ đồ Split-view 5 khung u-turn-3-point (POV chuẩn không chữ đè).', source: 'Luật 36/2024/QH15, Điều 15' },
   { lessonId: 'd-07', groupId: 'D', title: 'Tránh xe máy, người đi bộ & không đánh lái quá mức', status: 'ĐÚNG', issue: 'Phù hợp thực tế giao thông VN.', fix: 'Giữ nguyên.' },
 
   // Nhóm E

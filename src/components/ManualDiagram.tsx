@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import type { ManualDiagramId } from '../types/manual';
+import { renderGroupADDiagram } from './diagrams/groupADDiagrams';
+import { renderGroupEHDiagram } from './diagrams/groupEHDiagrams';
 
 interface OvertakeStage {
   label: string;
@@ -285,15 +287,19 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
     );
   }
 
+  const extendedNode = renderGroupADDiagram(id) ?? renderGroupEHDiagram(id);
+
   return (
     <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
         <span className="text-sm font-semibold text-[#0F2942]">
-          Sơ đồ kỹ thuật vector · {DIAGRAM_TITLES[id]}
+          Sơ đồ trực quan vector · {DIAGRAM_TITLES[id]}
         </span>
-        <span className="text-xs font-medium text-slate-500">Minh họa chuẩn</span>
+        <span className="text-xs font-medium text-slate-500">
+          {extendedNode ? 'Split-view / Từng bước' : 'Minh họa chuẩn'}
+        </span>
       </div>
-      <div className="p-4 bg-[#F8FAFC]">{renderStaticDiagram(id)}</div>
+      <div className="p-4 bg-[#F8FAFC]">{extendedNode ?? renderStaticDiagram(id)}</div>
       <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200 bg-white">
         Nguồn: <strong>Sơ đồ kỹ thuật vector</strong> · {DIAGRAM_CAPTIONS[id]}
       </figcaption>
@@ -302,57 +308,159 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
 };
 
 const DIAGRAM_TITLES: Record<ManualDiagramId, string> = {
+  // Group A (7)
+  'walkaround-6-point': 'Kiểm tra 6 điểm quanh xe trước khi lên lái',
+  'seat-posture-side': 'Tư thế ngồi chuẩn: khoảng cách chân & cổ tay 12h',
   'mirror-setup': 'Chỉnh 3 gương chiếu hậu giảm điểm mù',
   'steering-hands': 'Vị trí cầm vô lăng chuẩn 9–3',
+  'three-pedals-layout': 'Bố trí 3 bàn đạp & quy tắc chân trái–phải',
+  'h-pattern-shifter': 'Sơ đồ hộp số sàn chữ H (1–5 và số lùi R)',
+  'cockpit-warning-lamps': 'Đèn cảnh báo taplo: ĐỎ dừng ngay vs VÀNG kiểm tra',
+  // Group B (10)
   'clutch-travel-guide': '3 vùng hành trình bàn đạp côn',
   'clutch-bite-stages': '4 nhịp nhả côn qua điểm bắt (bài khởi hành)',
+  'launch-4-step-strip': 'Khởi hành số 1 mượt — 4 khung thao tác từng nhịp',
   'clutch-gas-balance': 'Khi nào chỉ dùng côn vs khi nào thêm ga',
   'stall-jerk-diagnosis': 'Quy trình 3 giây khi chết máy',
+  'upshift-smooth-flow': 'Chu trình chuyển số êm (cắt côn -> vào số -> nhả êm)',
   'gear-shift-guide': 'Quan hệ giữa tốc độ, lực kéo và số',
-  'right-mirror-curb': 'Đọc đúng gương phải khi căn bó vỉa (Đúng vs Sai)',
+  'smooth-stop-sequence': 'Dừng xe êm bằng phanh trước, côn sau (2 khung)',
+  'traffic-creep-cycle': 'Bò chậm khi tắc đường (côn nhẹ + giữ đệm)',
+  'hill-start-engine-brake': 'Đề-pa ngang dốc (xe sau bám đuôi) & hầm chung cư cua gắt (5 khung)',
+  // Group C (8)
+  'bottle-self-calibration': 'Tự hiệu chuẩn 3 điểm căn bằng chai nước / cọc mềm (4 khung)',
+  'left-wheel-lane-split': 'Canh bánh trái, tránh ổ gà / nắp cống / gờ giảm tốc (3 khung)',
+  'right-mirror-curb': 'Gương phải Đúng vs Sai, hố ga & leo/xuống lề chéo (4 khung)',
   'car-footprint-calibration': 'Vùng che khuất đầu xe & tâm bánh',
   'front-stop-distance': 'Khoảng dừng sau xe trước (nhìn thấy 2 bánh sau)',
+  'narrow-gate-mirror-rule': 'Lách đường hẹp có xe đậu 2 bên: "qua gương là qua thân" (3 khung)',
+  'oncoming-narrow-yield': 'Nhường xe ngược chiều đường hẹp & đường dốc (3 khung)',
   'blind-spot-zones': '4 vùng điểm mù quanh xe ô tô con',
+  // Group D (7)
   'steering-micro-adjust': 'Nhìn xa giữ làn & góc chỉnh nhỏ',
   'steering-turn-return': 'Đánh lái kéo–đẩy và đỡ trả thẳng',
-  'u-turn-3-point': 'Quay đầu xe 3 đỏ (chữ K) trên đường hẹp',
+  'right-turn-offtrack': 'Độ cắt cua trong bánh sau & mốc vai/trụ B (3 khung)',
+  'left-turn-center': 'Rẽ trái mở rộng ôm qua tâm giao lộ',
+  'narrow-gate-turn-2step': 'Rẽ vào cổng/ngõ hẹp vuông góc (3 khung)',
+  'u-turn-3-point': 'Quay đầu thực chiến: 1 đỏ, 3 đỏ chữ K, phố đông & khuất tầm nhìn (5 khung)',
   'avoid-swerve-danger': 'Ưu tiên phanh thẳng thay vì giật lái gấp',
+  // Group E (12)
+  'motorbike-sandwich-split': 'Đi giữa dòng xe máy (Split-view + vùng đệm 2 hông)',
+  'school-market-blindzone': 'Qua cổng trường / chợ đông: vùng khuất người lao ra',
+  'unsigned-yield-right': 'Ngã tư không vòng xuyến — nhường xe bên PHẢI',
+  'traffic-light-gridlock': 'Đèn vàng & quy tắc không khóa ngã tư khi đèn xanh',
   'roundabout-yield-vn': 'Nhường đường & thoát làn vòng xuyến (Luật 36/2024/QH15)',
+  'police-railway-order': 'Thứ tự CSGT > Đèn > Biển > Vạch & dừng đường sắt >=5 m',
+  'parked-door-bus-split': 'Tránh vùng mở cửa xe đỗ & nhường xe buýt rời trạm',
+  'priority-vehicle-corridor': 'Tạo hành lang nhường 6 nhóm xe ưu tiên (Điều 27)',
+  'lane-arrows-yellow-line': 'Phân biệt vạch vàng tim đường & vạch trắng mũi tên',
+  'night-highway-unlit': 'Chạy đêm 18h00–06h00 & tránh xe tối không đèn hậu',
   'highway-merge-exit': 'Nhập làn tăng tốc & tách làn ra cao tốc',
+  'sahinh-overview-map': 'Bản đồ tổng quan 11 bài thi sát hạch liên hoàn B',
+  // Group F (5)
+  'no-overtake-zones': '4 vùng cấm vượt & nguyên tắc vượt bên trái',
   'overtake-5-stage': 'Vượt xe 5 giai đoạn trên đường hai chiều',
+  'overtake-5-frames-strip': 'Vượt xe 5 bước tách riêng từng khung lớn',
   'overtake-abort-decision': 'Quyết định tiếp tục hay HỦY VƯỢT ngay',
   'following-distance-matrix': 'Giữ khoảng đệm theo điều kiện mặt đường',
+  // Group G (6)
+  'reverse-golden-rules': '3 nguyên tắc vàng khi lùi xe số sàn',
+  'reverse-straight-correct': 'Lùi thẳng & cách chỉnh vô lăng sửa lệch đuôi',
   'reverse-curve-gate': 'Lùi cong vào cổng — canh cả đầu xe văng',
   'perp-park-steps': '4 bước ghép dọc vào ô đỗ vuông góc',
   'parallel-park-steps': '4 bước ghép ngang song song sát lề',
+  'slope-park-wheel-angle': 'Góc đánh bánh trước khi đỗ xe lên / xuống dốc',
+  // Group H (12)
   'emergency-brake-straight': 'Phanh khẩn cấp thẳng lái tránh xe tạt đầu',
+  'pedestrian-child-cross': 'Nhường người đi bộ khi xe làn bên dừng đột ngột',
+  'night-glare-avert': 'Tránh chói đèn pha đối diện bằng cách nhìn mép phải',
+  'fog-rain-smoke-pov': 'Xử lý mưa lớn, sương mù & khói rơm rạ giảm tầm nhìn',
+  'hydroplane-wet-road': 'Phòng & thoát hiện tượng trượt nước (aquaplaning)',
+  'flood-water-depth': 'Đánh giá mực nước ngập an toàn vs nguy cơ thủy kích',
+  'fallen-cargo-cattle': 'Tránh hàng rơi đột ngột & gia súc băng ngang đường',
+  'tire-blowout-bulge': 'Phát hiện lốp phồng & xử lý nổ lốp giữ thẳng lái',
+  'brake-fade-mat-jam': 'Phanh động cơ ngừa cháy phanh & xử lý kẹt thảm ga',
+  'engine-overheat-hood': 'Xử lý quá nhiệt động cơ — cấm mở nắp két nóng ngay',
+  'highway-breakdown-150m': 'Sự cố trên cao tốc: đặt cảnh báo >=150 m (Điều 25 K2)',
+  'drowsy-rest-stop': 'Dấu hiệu buồn ngủ & chu kỳ dừng nghỉ an toàn',
 };
 
 const DIAGRAM_CAPTIONS: Record<ManualDiagramId, string> = {
+  // Group A (7)
+  'walkaround-6-point': 'Đi 1 vòng ngược chiều kim đồng hồ kiểm tra lốp, gương, đèn và gầm trước mỗi chuyến đi.',
+  'seat-posture-side': 'Đạp hết côn gối vẫn hơi chùng; cổ tay đặt thoải mái lên đỉnh vô lăng 12h.',
   'mirror-setup': 'Chỉnh gương mở rộng sang làn bên cạnh, chỉ thấy khoảng 1/5–1/4 hông xe mình để giảm điểm mù.',
   'steering-hands': 'Giữ tay cân xứng 9 giờ – 3 giờ, ngón cái tỳ nhẹ vành ngoài để dễ xoay trả chính xác.',
+  'three-pedals-layout': 'Chân TRÁI chỉ dùng côn (hoặc gác bàn nghỉ); chân PHẢI xoay gót điều khiển phanh và ga.',
+  'h-pattern-shifter': 'Dừng hẳn xe trước khi vào số R. Vị trí lùi R có thể khác nhau tùy hãng/dòng xe.',
+  'cockpit-warning-lamps': 'Đèn ĐỎ báo nguy hiểm (dừng kiểm tra sớm); đèn VÀNG cảnh báo kỹ thuật cần đưa đi khám.',
+  // Group B (10)
   'clutch-travel-guide': 'Vị trí điểm bắt thay đổi theo từng dòng xe và độ mòn lá côn — cảm nhận xe rung nhẹ là dấu hiệu chính xác nhất.',
   'clutch-bite-stages': 'Nhả côn từ từ tới điểm bắt rồi giữ yên chân trái 2–3 giây để xe lăn bánh mượt trước khi nhả hết và cất chân sang bàn nghỉ.',
+  'launch-4-step-strip': 'Tách riêng 4 nhịp khởi hành trên đường bằng: vào số 1 -> nhả tới điểm bắt -> giữ 2–3 giây -> nhả hết cất chân.',
   'clutch-gas-balance': 'Đường bằng tốc độ chậm chỉ cần côn nhẹ; dốc, tải nặng hoặc nhập đường nhanh mới mớm ga.',
   'stall-jerk-diagnosis': 'Bình tĩnh xử lý theo đúng thứ tự: Phanh + Côn → Về N → Đề máy → Vào số 1.',
+  'upshift-smooth-flow': 'Lên số khi đủ đà động cơ: nhả ga -> đạp hết côn -> chuyển số dứt khoát -> nhả côn êm.',
   'gear-shift-guide': 'Luôn chọn cấp số tương xứng lực kéo cần thiết, tuyệt đối không ép số cao hay thả trôi mo.',
-  'right-mirror-curb': 'Trong gương chiếu hậu bên PHẢI thật: thân xe luôn nằm ở mép TRÁI mặt gương, bó vỉa và làn ngoài nằm bên PHẢI.',
+  'smooth-stop-sequence': 'Dừng từ tốc độ trung bình: phanh giảm tốc trước, đạp côn khi xe gần dừng hẳn để tránh mất phanh động cơ.',
+  'traffic-creep-cycle': 'Chấp nhận khoảng hở nhỏ khi tắc đường; chỉ nhả côn nhẹ tới điểm bắt để bò từng nhịp ngắn.',
+  'hill-start-engine-brake': 'Đề-pa phanh tay giữ chắc khi bị xe sau bám đuôi; xuống dốc và hầm chung cư hẹp luôn cài số thấp rà phanh nhịp nhàng, canh bánh sau cắt cua trong.',
+  // Group C (8)
+  'bottle-self-calibration': 'Đặt chai nước/cọc mềm trên sân vắng để tự ghi nhớ mốc bánh trái, bánh phải và mũi xe (phụ thuộc chiều cao ghế & từng xe, ví dụ Vios).',
+  'left-wheel-lane-split': 'Điểm ngắm trên taplo/gạt mưa chỉ mang tính tham chiếu — luôn đối chiếu vị trí thật qua gương khi tránh ổ gà, nắp cống, gờ giảm tốc.',
+  'right-mirror-curb': 'Trong gương phải thật: thân xe nằm mép TRÁI mặt gương, lề/hố ga nằm bên PHẢI. Khi leo hoặc xuống lề luôn tiếp cận chéo 30–45°, không leo vuông góc.',
   'car-footprint-calibration': 'Từ ghế lái luôn có 1 vùng khuất sát trước mũi xe — phải đặt cọc tiêu hiệu chỉnh trên đúng xe tập.',
   'front-stop-distance': 'Dừng khi vẫn thấy rõ hai bánh sau và một dải mặt đường của xe trước để đủ góc đánh lái thoát khi xe trước chết máy.',
+  'narrow-gate-mirror-rule': 'Gương là điểm rộng nhất của thân sedan khi đi thẳng ("qua gương là qua thân"); riêng khi đánh lái cua phải đề phòng bánh sau cắt trong.',
+  'oncoming-narrow-yield': 'Theo Điều 17 Luật 36/2024/QH15: xe xuống dốc phải nhường đường cho xe đang lên dốc.',
   'blind-spot-zones': 'Hai trụ A và hai góc 4–5h / 7–8h nằm ngoài vùng phủ gương — cần nghiêng đầu và ngoái vai.',
+  // Group D (7)
   'steering-micro-adjust': 'Tốc độ càng cao thì góc xoay chỉnh làn càng phải nhỏ và êm.',
   'steering-turn-return': 'Một tay đẩy, một tay đón — khi mũi xe sắp thẳng thì đỡ vành trả đều.',
-  'u-turn-3-point': 'Dừng hẳn xe trước mỗi lần đổi giữa số 1 và số R để bảo vệ hộp số và dễ xoay lái.',
+  'right-turn-offtrack': 'Bánh sau đi cung nhỏ hơn bánh trước (cắt cua trong). Đợi vai/trụ B ngang góc cua mới đánh lái (phụ thuộc chiều dài cơ sở từng xe).',
+  'left-turn-center': 'Tiến qua sát tâm ngã tư rồi mới ôm rẽ trái để không cắt chéo làn xe đối diện.',
+  'narrow-gate-turn-2step': 'Mở rộng góc trước khi vào cổng/ngõ vuông góc, kết hợp rà chậm số 1 và liếc gương bên cua canh cả trụ trong lẫn mũi ngoài.',
+  'u-turn-3-point': 'Gồm quay đầu 1 đỏ, 3 đỏ (chữ K), phố đông xe máy, nơi khuất tầm nhìn (đi tiếp) và 8 vị trí cấm quay đầu (Điều 15 Luật 36/2024/QH15).',
   'avoid-swerve-danger': 'Phanh thẳng tay lái giữ xe ổn định tốt hơn nhiều so với giật lái mù sang làn bên.',
+  // Group E (12)
+  'motorbike-sandwich-split': 'Giữ tốc độ đều, chừa khoảng thoát 2 bên và nhìn xa khi lưu thông giữa dòng xe máy Việt Nam.',
+  'school-market-blindzone': 'Giảm tốc sâu dưới 20 km/h, đặt sẵn chân chờ bàn phanh khi qua nơi có xe đỗ che tầm nhìn.',
+  'unsigned-yield-right': 'Theo Điều 22 Luật 36/2024/QH15: tại ngã tư không có biển vòng xuyến, nhường đường cho xe đi đến từ bên PHẢI.',
+  'traffic-light-gridlock': 'Điều 11 K4 Luật 36/2024/QH15: đèn vàng dừng trước vạch; đèn xanh nhưng bên kia ùn tắc thì vẫn chờ không khóa giao lộ.',
   'roundabout-yield-vn': 'Theo Điều 22 Luật 36/2024/QH15: có biển vòng xuyến R.303 nhường TRÁI; không có biển nhường PHẢI; lỡ lối đi thêm 1 vòng.',
+  'police-railway-order': 'Thứ tự ưu tiên hiệu lệnh: CSGT > Đèn > Biển > Vạch. Dừng cách ray đường sắt gần nhất >=5 m khi có tín hiệu.',
+  'parked-door-bus-split': 'Chừa khoảng hở >=1 m cạnh xe đỗ phòng mở cửa bất ngờ; nhường xe buýt bật xi nhan rời trạm.',
+  'priority-vehicle-corridor': 'Theo Điều 27 Luật 36/2024/QH15: giảm tốc, dạt sát lề phải tạo hành lang cho 6 nhóm xe ưu tiên phát tín hiệu.',
+  'lane-arrows-yellow-line': 'Vạch vàng chia 2 chiều ngược nhau; vạch trắng chia các làn cùng chiều — chọn đúng làn mũi tên sớm.',
+  'night-highway-unlit': 'Điều 20 Luật 36/2024/QH15: bật đèn chiếu sáng 18h00–06h00; luôn giữ tốc độ phanh kịp trong tầm đèn cốt.',
   'highway-merge-exit': 'Dùng trọn làn tăng tốc trước khi nhập; lỡ lối ra tuyệt đối không dừng hoặc lùi trên cao tốc.',
+  'sahinh-overview-map': 'Trình tự 11 bài thi sát hạch lái xe hạng B — bố trí thực tế khác nhau tùy từng trung tâm sát hạch.',
+  // Group F (5)
+  'no-overtake-zones': 'Điều 14 Luật 36/2024/QH15: không vượt tại cầu hẹp, hầm, đường cong/dốc khuất tầm nhìn, giao lộ và đường sắt.',
   'overtake-5-stage': 'Luôn chừa khoảng trống cho cả chiều vượt lẫn xe đối diện đang chạy tới.',
+  'overtake-5-frames-strip': '5 bước tách khung lớn: mở tầm nhìn -> xi nhan/ngoái vai -> tăng tốc dứt khoát -> thấy đủ 2 đèn xe sau mới nhập -> trả thẳng.',
   'overtake-abort-decision': 'Chỉ cần có 1 yếu tố nghi ngờ (xe ngược chiều, xe trước tăng ga, vật cản) là HỦY VƯỢT ngay.',
   'following-distance-matrix': 'Khoảng cách đệm tăng rõ rệt khi trời mưa, xe nặng tải hoặc chạy ban đêm (xem thêm bảng khoảng cách tối thiểu TT 38/2024 ở bài F.5).',
+  // Group G (6)
+  'reverse-golden-rules': 'Lùi càng chậm càng dễ sửa; dừng hẳn mới vào R; nhớ luôn liếc cả 2 góc mũi xe văng ngoài.',
+  'reverse-straight-correct': 'Muốn đuôi xe kéo về bên nào khi lùi thì xoay nhẹ vô lăng về phía đó, thẳng lại thì trả thẳng.',
   'reverse-curve-gate': 'Khi đánh lái lùi, đuôi chui vào trong còn mũi đầu xe văng rộng sang hướng đối diện.',
   'perp-park-steps': 'Mở góc thoáng trước ô, lùi chậm canh đều hai gương; lệch thì tiến thẳng lên cân lại.',
   'parallel-park-steps': 'Lùi nghiêng 45 độ → trả thẳng lùi sâu → đánh hết trái cho xe song song lề.',
+  'slope-park-wheel-angle': 'Lên dốc đánh bánh RA ngoài; xuống dốc đánh bánh VÀO lề; luôn kéo chắc phanh tay và cài số hỗ trợ (1 hoặc R).',
+  // Group H (12)
   'emergency-brake-straight': 'Giữ thẳng tay lái, đạp phanh dứt khoát và đạp côn khi xe gần dừng (sát chết máy); không giật lái mù sang làn ngược chiều.',
+  'pedestrian-child-cross': 'Thấy xe làn bên dừng sát vạch đi bộ: BẮT BUỘC dừng lại chờ, không vượt mù qua vạch.',
+  'night-glare-avert': 'Không nhìn thẳng đèn pha xe đối diện; hạ pha, giảm ga và nhìn chếch xuống vạch mép lề phải.',
+  'fog-rain-smoke-pov': 'Bật đèn cốt + sương mù, tuyệt đối không bật pha xa gây lóa phản ngược trong sương/mưa dày.',
+  'hydroplane-wet-road': 'Khi cảm giác vô lăng nhẹ bẫng trên mặt nước: nhả ga từ từ, giữ thẳng lái chờ lốp bám lại.',
+  'flood-water-depth': 'Chết máy giữa nước sâu TUYỆT ĐỐI KHÔNG ĐỀ LẠI để tránh thủy kích hư hỏng động cơ.',
+  'fallen-cargo-cattle': 'Phanh thẳng hạ tốc độ trước khi tránh vật rơi; không bấm còi to liên tục làm gia súc hoảng loạn.',
+  'tire-blowout-bulge': 'Lốp phồng rộp phải thay ngay. Khi nổ lốp lúc chạy: giữ chặt vô lăng thẳng, nhả ga từ từ, không phanh gấp.',
+  'brake-fade-mat-jam': 'Xuống dốc dài dùng số thấp hãm tốc. Thảm lót kẹt chân ga: đạp sát côn ngay, đẩy về N rồi phanh tấp lề.',
+  'engine-overheat-hood': 'Tắt điều hòa, tấp lề tắt máy chờ nguội hẳn — tuyệt đối không mở nắp két nước khi động cơ còn nóng.',
+  'highway-breakdown-150m': 'Điều 25 K2 Luật 36/2024/QH15: bật cảnh báo, đặt biển tam giác phía sau >=150 m và rời khỏi xe đứng ngoài lan can.',
+  'drowsy-rest-stop': 'Cà phê hay mở kính chỉ tỉnh tạm thời; buồn ngủ phải vào trạm nghỉ chợp mắt an toàn 15–20 phút.',
 };
 
 function renderStaticDiagram(id: ManualDiagramId): React.ReactNode {
