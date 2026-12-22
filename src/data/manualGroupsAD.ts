@@ -125,7 +125,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     practiceGuide: 'Tập tắt máy tại chỗ 3–5 phút cho quen cảm giác bàn đạp trước khi nổ máy.',
     imageIds: ['pedals'],
     imageCaptions: {
-      pedals: 'Ảnh chụp thực tế 3 bàn đạp trên xe số sàn phổ thông: từ trái sang là Côn, Phanh và Ga.',
+      pedals: 'Ảnh minh họa 3 bàn đạp trên xe số sàn phổ thông: từ trái sang là Côn, Phanh và Ga.',
     },
   },
   {
@@ -151,8 +151,9 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     practiceGuide: 'Tập tắt máy vào lại từ 1→2→3→4→5→N→R liên tục trong 3 phút.',
     imageIds: ['shifter'],
     imageCaptions: {
-      shifter: 'Ảnh chụp thực tế cần số sàn chữ H: 5 cấp số tiến và 1 số lùi R (vị trí R có thể khác tùy dòng xe).',
+      shifter: 'Ảnh minh họa cần số sàn chữ H: 5 cấp số tiến và 1 số lùi R (vị trí R có thể khác tùy dòng xe).',
     },
+    safetyDisclaimer: 'PHỤ THUỘC LOẠI XE: Vị trí số R (lùi) không giống nhau trên mọi xe (hộp 5 cấp thường dưới-phải; một số xe có vòng kéo khóa hoặc ấn xuống; hộp 6 cấp thường trên-trái). Luôn kiểm tra sơ đồ in trên núm cần số trước khi chạy xe lạ.',
   },
   {
     id: 'a-07',
@@ -192,21 +193,24 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     situation: 'Mỗi lần khởi hành, chuyển số, đi chậm số 1 hoặc trước khi dừng hẳn.',
     steps: [
       'Đạp bằng phần ức bàn chân (ngay dưới các ngón chân), không đạp bằng đầu mũi giày hay gan bàn chân.',
-      'ĐẠP HẾT CÔN nhanh, dứt khoát tới sát sàn để ngắt hoàn toàn truyền động.',
-      'Khi NHẢ CÔN: nhấc bàn chân chậm từ từ, đặc biệt chậm lại ở khoảng giữa hành trình.',
+      'ĐẠP HẾT CÔN nhanh, dứt khoát tới sát sàn để ngắt hoàn toàn truyền động khi vào số hoặc trước khi dừng.',
+      'Khi NHẢ CÔN: nhấc bàn chân chậm từ từ, đặc biệt chậm lại ở khoảng giữa hành trình (vùng bắt lực).',
+      'Khi nào được rà côn? CHỈ ngắn hạn khi bò cực chậm số 1, lùi chuồng hoặc đề-pa. Tuyệt đối tránh giữ côn nửa chừng lâu trên đường dốc hay tốc độ cao (gây cháy/mòn nhanh lá côn).',
       'Khi không dùng côn, nhấc hẳn chân trái sang bàn nghỉ bên cạnh — không gác hờ lên bàn đạp côn.',
     ],
     lookAt: 'Nhìn thẳng phía trước; lắng nghe tiếng máy bằng tai và cảm nhận độ rung qua lòng bàn chân.',
     handsFeet: 'Chân trái thực hiện toàn bộ hành trình; cổ chân mềm mại, vai thả lỏng.',
     rightSigns: 'Xe chuyển động êm, không có tiếng "kẹt răng" khi vào số, không có mùi khét côn.',
-    commonMistakes: 'Đạp côn chưa sát sàn gây khó vào số, hoặc gác chân trái tỳ lên côn khi chạy đường trường.',
-    howToFix: 'Đạp dứt khoát kịch sàn trước khi đẩy cần số; xe đã ổn định thì đặt chân sang bệ nghỉ.',
+    commonMistakes: 'Đạp côn chưa sát sàn gây khó vào số, giữ côn nửa chừng chờ đèn đỏ trên dốc, hoặc gác chân trái tỳ lên côn khi chạy đường trường.',
+    howToFix: 'Đạp dứt khoát kịch sàn trước khi đẩy cần số; xe đã ổn định thì đặt chân sang bệ nghỉ; chờ đèn đỏ trên dốc hãy dùng phanh chân/phanh tay chứ đừng giữ bằng côn.',
     quickTip: 'Đạp nhanh sát sàn — nhả chậm qua giữa — xong cất chân.',
     practiceGuide: 'Tập cảm nhận độ nặng bàn đạp côn 10 lần trên sân phẳng trước khi vào số.',
     imageIds: ['seqClutchPressed'],
     imageCaptions: {
       seqClutchPressed: 'Chân trái nhấn sâu sát sàn bằng phần ức bàn chân để cắt hẳn lực kéo trước khi chuyển số.',
     },
+    diagramId: 'clutch-travel-guide',
+    safetyDisclaimer: 'PHỤ THUỘC LOẠI XE: Độ nặng bàn đạp, hành trình côn dài/ngắn và độ cao điểm bắt côn khác nhau giữa xe mới, xe cũ hoặc xe máy xăng/máy dầu.',
   },
   {
     id: 'b-02',
@@ -229,11 +233,12 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     howToFix: 'Đếm nhẩm "một… hai… ba" giữ nguyên bàn chân trái tại điểm bắt côn khi xe mới lăn.',
     quickTip: 'Xe vừa nhúc nhích thì giữ yên chân côn — đừng buông sớm.',
     practiceGuide: 'Tập bài "chỉ dùng côn để bò xe" 10 lần liên tục trên sân phẳng cùng giáo viên.',
-    imageIds: ['figClutchAssembly', 'seqBitingPoint'],
+    imageIds: ['figClutchAssembly'],
     imageCaptions: {
-      figClutchAssembly: 'Minh họa cơ cấu lá côn – bánh đà: nhả côn chậm ở vùng giữa để hai mặt tiếp xúc mượt, không giật.',
-      seqBitingPoint: 'Vùng giữa hành trình bàn đạp nơi xe bắt đầu có lực kéo tiến lên phía trước.',
+      figClutchAssembly: 'Các chi tiết rời của bộ ly hợp (bánh đà, đĩa ma sát lá côn, mâm ép) trên bàn sửa xe — giúp hiểu vì sao phải nhả côn chậm ở vùng giữa.',
     },
+    diagramId: 'clutch-bite-stages',
+    safetyDisclaimer: 'PHỤ THUỘC LOẠI XE: Xe lá côn mòn thường bắt rất cao (gần đầu hành trình); xe mới thay côn bắt thấp hơn. Đổi xe phải thử tìm lại điểm bắt côn trên sân phẳng trước khi đi.',
   },
   {
     id: 'b-03',
@@ -338,7 +343,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     imageCaptions: {
       seqShiftThird: 'Chuyển từ số 2 lên số 3 bằng lòng bàn tay để cần số tự lướt qua trục giữa.',
     },
-    safetyDisclaimer: 'Các mốc tốc độ trong bảng bên dưới CHỈ mang tính tham khảo cho xe sedan cỡ nhỏ đường bằng, chở nhẹ. Tùy dung tích máy, tải trọng và độ dốc mà cảm giác lực kéo mới là chuẩn chính.',
+    safetyDisclaimer: 'KHÔNG chỉ nhìn riêng tiếng máy hay riêng bảng km/h: tiếng máy gào khi xe đang số thấp + đường bằng mới nên lên số; còn khi leo dốc/chở nặng máy vang cao nhưng xe cần lực kéo thì GIỮ số thấp. Bảng dưới CHỈ tham khảo cho sedan cỡ nhỏ đường bằng, chở nhẹ.',
     referenceTable: {
       title: 'Bảng tham khảo cảm nhận lên/về số (sedan cỡ nhỏ, đường bằng, tải nhẹ)',
       note: 'Không áp dụng cứng cho mọi loại xe hay khi leo dốc/chở nặng.',
@@ -447,7 +452,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     handsFeet: 'Đề-pa phối hợp 3 điểm: Côn trái – Ga phải – Phanh tay phải. Xuống dốc hạn chế giữ chân phanh liên tục.',
     rightSigns: 'Xe bò lên dốc không tụt lùi một centimet; đổ đèo xe tự giữ tốc đều, không mùi khét phanh.',
     commonMistakes: 'Hạ phanh tay quá sớm khi côn chưa bắt (tụt dốc), hoặc đạp côn rà phanh chân suốt cả con đèo (mất phanh).',
-    howToFix: 'Nếu lỡ hụt côn tụt nhẹ: kéo phanh tay + đạp phanh/côn ngay rồi làm lại bình tĩnh. Nhớ câu "lên số nào, xuống số đó".',
+    howToFix: 'Nếu lỡ hụt côn tụt nhẹ: kéo phanh tay + đạp phanh/côn ngay rồi làm lại bình tĩnh. Nhớ câu "lên số nào, xuống số đó" CHỈ là kinh nghiệm tham khảo — xe chở nặng hoặc dốc gắt có thể phải xuống thêm 1 cấp thấp hơn.',
     quickTip: 'Lên dốc giữ phanh tay chờ bắt lực — xuống dốc ghìm bằng số thấp.',
     practiceGuide: 'Tập thuần thục trên cầu dốc sân tập có giáo viên trước khi đi hầm chung cư hoặc đường đèo.',
     imageIds: ['seqHillRamp', 'seqMountainHairpin'],
@@ -455,6 +460,14 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
       seqHillRamp: 'Giữ xe chắc trên dốc bằng phanh tay, chờ mũi xe nhấc nhẹ khi bắt côn rồi mới hạ phanh tay.',
       seqMountainHairpin: 'Đổ dốc cua gắt luôn dùng số thấp để phanh động cơ hỗ trợ, không rà phanh chân liên tục.',
     },
+    legalBasis: {
+      rule: 'Tránh xe đi ngược chiều trên đường dốc: xe xuống dốc phải nhường đường cho xe đang lên dốc.',
+      action: 'Khi đổ đèo gặp xe ngược chiều leo dốc ở đoạn hẹp, chủ động giảm tốc/dừng chỗ rộng nhường xe lên dốc.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 17',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
+    safetyDisclaimer: 'PHỤ THUỘC LOẠI XE: Hiệu quả phanh động cơ khác nhau giữa xe máy xăng dung tích nhỏ, máy dầu và xe cũ. Luôn chọn số đủ giữ tốc ổn định mà không phải rà phanh chân liên tục.',
   },
 
   // ==================== NHÓM C: CĂN XE VÀ ƯỚC LƯỢNG KHOẢNG CÁCH ====================
@@ -481,7 +494,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     practiceGuide: 'Thực hành cùng giáo viên bên cạnh vạch sơn sân tập với băng keo dán mốc tạm (nếu được phép).',
     imageIds: ['wheelRightExt'],
     imageCaptions: {
-      wheelRightExt: 'Ảnh chụp thực tế kiểm chứng bánh trước phải so với vạch kẻ sau khi ngồi nhìn từ ghế lái.',
+      wheelRightExt: 'Ảnh minh họa kiểm chứng bánh trước phải so với vạch kẻ sau khi ngồi nhìn từ ghế lái.',
     },
     safetyDisclaimer: 'Mọi mốc cần gạt mưa, trụ A hay mép capo CHỈ đúng với một chiều cao ghế và một mẫu xe cụ thể. Không có mốc vạn năng cho mọi xe.',
   },
@@ -508,7 +521,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     practiceGuide: 'Chạy thẳng giữ giữa 2 vạch sân tập 50 m tốc độ chậm không để cán vạch.',
     imageIds: ['eyeStraight'],
     imageCaptions: {
-      eyeStraight: 'Ảnh chụp thực tế tầm mắt thẳng ghế lái khi xe nằm cân giữa làn đường.',
+      eyeStraight: 'Ảnh minh họa tầm mắt thẳng ghế lái khi xe nằm cân giữa làn đường.',
     },
   },
   {
@@ -532,11 +545,11 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     howToFix: 'Dừng lại nhìn gương phải trước khi kéo sát; tập làm quen cảm giác qua 3–4 lần dừng thực tế.',
     quickTip: 'Đầu xe ước bằng mốc — chính xác kiểm bằng gương phải.',
     practiceGuide: 'Tập tấp lề phải dừng cách bó vỉa 20–30 cm 5 lần liên tiếp rồi xuống kiểm tra bằng mắt.',
-    imageIds: ['alignRight', 'rightMirror'],
+    imageIds: ['alignRight'],
     imageCaptions: {
-      alignRight: 'Ảnh chụp thực tế góc nhìn ghế lái khi căn mép đường bên phải (phải tự hiệu chỉnh trên xe riêng).',
-      rightMirror: 'Ảnh chụp thực tế gương phải soi rõ khoảng hở hông xe và bánh sau với bó vỉa hè.',
+      alignRight: 'Góc nhìn ghế lái căn mép đường bên phải (luôn hiệu chỉnh trên đúng xe bạn lái và kiểm lại bằng gương phải).',
     },
+    diagramId: 'right-mirror-curb',
   },
   {
     id: 'c-04',
@@ -561,7 +574,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     practiceGuide: 'Tập tiến dừng cách cọc tiêu mềm ~50 cm tại sân tập cùng giáo viên.',
     imageIds: ['eyeYardCones'],
     imageCaptions: {
-      eyeYardCones: 'Ảnh chụp thực tế tầm nhìn ghế lái hướng về cọc tiêu sân tập để tập cảm nhận khoảng khuất đầu xe.',
+      eyeYardCones: 'Ảnh minh họa tầm nhìn ghế lái hướng về cọc tiêu sân tập để tập cảm nhận khoảng khuất đầu xe.',
     },
     diagramId: 'car-footprint-calibration',
   },
@@ -586,10 +599,9 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     howToFix: 'Nhìn xuyên qua kính xe trước (nếu thấy) và luôn dừng đủ sớm.',
     quickTip: 'Dừng phố thấy bánh sau xe trước chạm đất.',
     practiceGuide: 'Tập canh dừng phía sau xe tập cùng giáo viên ở sân an toàn.',
-    imageIds: ['frontCar'],
-    imageCaptions: {
-      frontCar: 'Ảnh chụp thực tế góc nhìn ghế lái ước lượng khoảng đệm an toàn với xe phía trước khi dừng.',
-    },
+    imageIds: [],
+    diagramId: 'front-stop-distance',
+    safetyDisclaimer: 'Đã gỡ ảnh cũ bị lỗi (xe dừng quá sát khuất lốp sau, sai lệch với hướng dẫn). Quan sát sơ đồ vector so sánh ĐÚNG/SAI ngay phía trên.',
   },
   {
     id: 'c-06',
@@ -644,6 +656,13 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
       seqNarrowOncomingYield: 'Giảm tốc sớm nép gọn vào khoảng rộng bên phải khi thấy xe đối diện trên đường hẹp.',
       scWaitNarrowCulvert: 'Chờ gọn trước cống/cầu hẹp để xe đang đi bên trong thoát hẳn rồi mới tiến.',
     },
+    legalBasis: {
+      rule: 'Tránh xe ngược chiều: xe gần chỗ tránh hơn phải vào vị trí tránh; xe đi về phía có chướng ngại vật phải nhường xe kia; xe xuống dốc phải nhường xe đang lên dốc.',
+      action: 'Giảm tốc đi sát lề phải; dừng gọn nhường trước ở cầu/cống hẹp, phía có vật cản hoặc khi bạn đang xuống dốc.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 17',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'c-08',
@@ -670,7 +689,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     imageCaptions: {
       seqAPillarBlindSpot: 'Trụ A dễ che khuất hoàn toàn xe máy hoặc người đi bộ khi vào cua — cần nghiêng đầu nhìn qua.',
       seqBlindspotV3: 'Vùng điểm mù chéo bên hông nằm ngoài tầm gương chiếu hậu — bắt buộc ngoái vai nhanh trước khi chuyển làn.',
-      mirrorLeft: 'Ảnh chụp thực tế gương trái giúp quan sát làn xe cạnh nhưng vẫn phải kết hợp liếc vai kiểm điểm mù.',
+      mirrorLeft: 'Ảnh minh họa gương trái giúp quan sát làn xe cạnh nhưng vẫn phải kết hợp liếc vai kiểm điểm mù.',
     },
     diagramId: 'blind-spot-zones',
   },
@@ -813,7 +832,7 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
     supervisionNote: 'CHỈ tập tại nơi vắng, tầm nhìn thoáng, có giáo viên quan sát xung quanh.',
     situation: 'Cần quay đầu xe lại ở đường hẹp không đủ rộng để vòng 1 lần.',
     steps: [
-      'Chọn đoạn đường thẳng tầm nhìn thoáng (CẤM quay đầu ở đỉnh dốc, cua khuất, cầu, hầm, vạch người đi bộ).',
+      'Chọn đoạn đường thẳng tầm nhìn thoáng (CẤM quay đầu ở: phần đường người đi bộ qua đường, cầu/đầu cầu/gầm cầu vượt/ngầm, đường sắt, đường hẹp/dốc/cua khuất, đường cao tốc, hầm đường bộ, đường một chiều).',
       'Đỏ 1 (Tiến trái): Xi nhan trái, kiểm tra 2 hướng, đánh hết lái trái tiến chậm số 1 sát lề trái rồi dừng cách lề an toàn.',
       'Đỏ 2 (Lùi phải): Vào số R, đánh lái phải lùi thật chậm nhìn kỹ 3 gương + sau đuôi tới đủ góc thoát.',
       'Đỏ 3 (Tiến trái thoát): Dừng hẳn → vào số 1, đánh lái trái tiến thẳng vào đúng làn rồi TRẢ LÁI.',
@@ -830,6 +849,13 @@ export const LESSONS_A_TO_D: PracticalLesson[] = [
       seqUTurnThreePoint: 'Ba nhịp gọn gàng khi quay đầu chữ K trên đường hẹp thoáng tầm nhìn.',
     },
     diagramId: 'u-turn-3-point',
+    legalBasis: {
+      rule: 'Cấm quay đầu tại: vạch người đi bộ, cầu/đầu cầu/gầm cầu vượt/ngầm, đường sắt, đường hẹp/dốc/cong khuất tầm nhìn, cao tốc, hầm đường bộ và đường một chiều.',
+      action: 'Chỉ quay đầu nơi được phép; bật xi nhan liên tục, nhường người đi bộ, xe thô sơ và xe ngược chiều.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 15 (Khoản 2, 3, 4)',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'd-07',

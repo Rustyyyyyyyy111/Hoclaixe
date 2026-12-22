@@ -78,7 +78,14 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageIds: ['figIntersection', 'seqUnsignedYieldRight'],
     imageCaptions: {
       figIntersection: 'Nhận diện sớm các hướng xung đột trước khi tiến vào bất kỳ giao lộ nào.',
-      seqUnsignedYieldRight: 'Tại giao lộ đồng cấp không đèn báo, giảm tốc và nhường xe đi từ bên phải tới.',
+      seqUnsignedYieldRight: 'Tại giao lộ đồng cấp không đèn báo/vòng xuyến, giảm tốc và nhường xe đi từ bên phải tới.',
+    },
+    legalBasis: {
+      rule: 'Đường không ưu tiên/nhánh nhường đường ưu tiên/chính từ mọi hướng. Không có báo hiệu vòng xuyến → nhường xe bên phải.',
+      action: 'Giảm tốc trước vạch dừng, quét mắt Trái → Phải → Trái và nhường xe đi từ bên phải tại nút giao đồng cấp.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 22',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -91,20 +98,28 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     situation: 'Tiến gần cụm đèn tín hiệu giao thông có đồng hồ đếm ngược hoặc không.',
     steps: [
       'Thấy đèn xanh còn ít giây hoặc đường đông: nhả ga chuẩn bị phanh thay vì thốc ga "chạy cố".',
-      'Đèn vàng bật lên: nếu chưa qua vạch và dừng được an toàn thì PHẢI dừng trước vạch (chỉ đi tiếp khi đã quá gần dừng gây nguy hiểm).',
-      'Khi đèn XANH nhưng ngay phía trước giữa ngã tư xe đang ứ cứng không thoát được: ĐỨNG LẠI trước vạch dừng.',
-      'Khi dừng chờ đèn đỏ lâu: kéo phanh tay, về N để nghỉ chân côn (với xe mới, chờ ngắn có thể giữ phanh).',
+      'Đèn VÀNG: bắt buộc dừng lại TRƯỚC vạch dừng; chỉ được đi tiếp nếu xe đang đi trên vạch dừng hoặc đã đi qua vạch dừng.',
+      'Đèn VÀNG nhấp nháy: được đi nhưng phải quan sát, giảm tốc hoặc dừng nhường người đi bộ, xe lăn người khuyết tật và xe khác.',
+      'Đèn XANH nhưng giữa ngã tư xe đang ứ cứng không thoát được: ĐỨNG LẠI trước vạch dừng (và luôn nhường người đi bộ đang qua đường).',
+      'Khi dừng chờ đèn đỏ lâu: kéo phanh tay, về N để nghỉ chân côn.',
     ],
     lookAt: 'Đèn tín hiệu, vạch dừng sơn trắng, khoảng trống phía SAU ngã tư và gương giữa.',
     handsFeet: 'Phanh mượt từ sớm; khi còn 2–3 giây đèn đỏ mới đạp côn VÀO SỐ 1 sẵn sàng đi.',
     rightSigns: 'Không bao giờ bị chôn chân nằm ngang giữa giao lộ hay vượt đèn vàng giật mình.',
     commonMistakes: 'Cố tiến vào ngã tư chỉ vì đèn còn xanh, rồi hết đèn mắc kẹt chắn kín hướng khác.',
     howToFix: 'Trước khi nhấn ga qua vạch, luôn nhìn qua bên kia ngã tư xem có chỗ cho xe mình đứng không.',
-    quickTip: 'Xanh mà trước kẹt — dừng chờ trước vạch.',
+    quickTip: 'Đèn vàng dừng trước vạch — xanh mà trước kẹt cũng dừng.',
     practiceGuide: 'Tập canh nhịp dừng đèn đỏ êm cùng giáo viên trên đường phố.',
     imageIds: ['scGreenLightGridlock'],
     imageCaptions: {
       scGreenLightGridlock: 'Dù đèn đang xanh nhưng phía trước ùn tắc, tuyệt đối không tiến lên nằm chắn giữa giao lộ.',
+    },
+    legalBasis: {
+      rule: 'Đèn vàng: dừng trước vạch (trừ khi đang trên vạch hoặc đã qua vạch). Đèn vàng nhấp nháy: giảm tốc/dừng nhường người đi bộ, xe lăn người khuyết tật. Đèn xanh: vẫn phải nhường người đi bộ đang qua đường.',
+      action: 'Chủ động phanh mượt từ xa khi đèn sắp đổi; không cố vượt đèn vàng hoặc đi vào nút giao đang ùn tắc.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 11 (Khoản 4)',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -116,21 +131,29 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     supervisionRequired: false,
     situation: 'Đi qua bùng binh/vòng xuyến có nhiều nhánh rẽ.',
     steps: [
-      'Giảm tốc độ trước khi vào vòng xuyến; quan sát biển báo & tuân thủ quy tắc nhường đường (thường nhường bên trái khi có biển/vòng xuyến và tùy hướng dòng xe).',
-      'Chọn làn từ trước: rẽ nhánh đầu tiên thì bám làn ngoài; đi thẳng hoặc quay vòng thì vào làn giữa/trong gọn gàng.',
-      'Bám đều theo vòng cong, giữ tốc độ chậm vừa để tránh quệt xe máy.',
+      'Giảm tốc độ trước khi vào vòng xuyến và quan sát biển báo: CÓ báo hiệu đi theo vòng xuyến → bắt buộc NHƯỜNG xe đến từ BÊN TRÁI (xe đang trong vòng); KHÔNG có báo hiệu vòng xuyến → nhường xe đến từ BÊN PHẢI.',
+      'Không có 1 quy tắc chọn làn cứng cho mọi vòng xuyến: luôn đọc biển phân làn và mũi tên sơn mặt đường thực tế của nút giao đó.',
+      'Bám đều theo vòng cong, giữ tốc độ chậm vừa (thường số 2) để tránh quệt xe máy.',
       'Trước khi tới nhánh rẽ ra: BẬT XI NHAN phải, nhìn gương phải + ngoái vai kiểm điểm mù rồi từ từ thoát ra.',
     ],
-    lookAt: 'Xe đang chạy trong vòng, hướng mũi tên trên đường và xe máy bên hông phải lúc thoát ra.',
+    lookAt: 'Biển báo vòng xuyến, mũi tên mặt đường, xe trong vòng và xe máy bên hông phải lúc thoát ra.',
     handsFeet: 'Giữ số 2 ổn định tốc độ trong vòng, hạn chế đổi làn đột ngột.',
     rightSigns: 'Vào ra vòng xuyến đúng nhánh, không tạt ngang đầu xe khác.',
     commonMistakes: 'Ôm sát làn trong cùng rồi đột ngột cắt chéo 2–3 làn ra ngoài ngay sát lối thoát.',
     howToFix: 'Nếu lỡ đi quá nhánh rẽ ra, cứ bình tĩnh đi thêm 1 vòng nữa cho an toàn.',
-    quickTip: 'Chọn làn từ xa — lỡ lối thì đi thêm 1 vòng.',
+    quickTip: 'Có biển vòng xuyến nhường trái — lỡ lối đi thêm 1 vòng.',
     practiceGuide: 'Thực hành cùng giáo viên ở vòng xuyến rộng, mật độ thấp trước.',
     imageIds: ['seqRoundaboutMultilane'],
     imageCaptions: {
-      seqRoundaboutMultilane: 'Chủ động chọn làn theo nhánh ra, bật xi nhan và kiểm tra điểm mù phải trước khi thoát vòng xuyến.',
+      seqRoundaboutMultilane: 'Chủ động chọn làn theo biển báo/mũi tên mặt đường, bật xi nhan và kiểm tra điểm mù phải trước khi thoát vòng xuyến.',
+    },
+    diagramId: 'roundabout-yield-vn',
+    legalBasis: {
+      rule: 'Nơi giao nhau có báo hiệu đi theo vòng xuyến: nhường đường cho xe đi đến từ BÊN TRÁI. Không có báo hiệu vòng xuyến: nhường xe đi đến từ BÊN PHẢI.',
+      action: 'Quan sát biển R.303 trước nút giao, giảm tốc và nhường đúng hướng; không cắt chéo làn khi thoát vòng.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 22',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -157,7 +180,14 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageIds: ['scTrafficPoliceStopArm', 'scRailwayExtClean'],
     imageCaptions: {
       scTrafficPoliceStopArm: 'Luôn ưu tiên chấp hành hiệu lệnh tay của CSGT cao hơn đèn tín hiệu.',
-      scRailwayExtClean: 'Dừng gọn ngoài vạch an toàn trước rào chắn đường sắt và quan sát cả hai phía tàu.',
+      scRailwayExtClean: 'Dừng gọn ngoài vạch an toàn trước rào chắn đường sắt và quan sát cả hai phía tàu. (Lưu ý ảnh minh họa: xe trắng trong ảnh đỗ hơi đè vạch giữa — thực tế cần dừng gọn đúng phần đường bên phải).',
+    },
+    legalBasis: {
+      rule: 'Thứ tự hiệu lực báo hiệu đường bộ bắt buộc: (1) Hiệu lệnh người điều khiển giao thông (CSGT) → (2) Đèn tín hiệu → (3) Biển báo hiệu → (4) Vạch kẻ đường. Đèn vàng: dừng trước vạch (trừ khi đã đi trên/qua vạch); đèn vàng nhấp nháy: đi chậm, chú ý nhường người đi bộ/xe lăn.',
+      action: 'Chấp hành ngay hiệu lệnh tay CSGT dù đèn đang xanh; qua đường sắt dừng trước vạch an toàn khi chuông/đèn/rào hoạt động.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 11',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -212,6 +242,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       seqAmbulanceYield: 'Bật xi nhan và ép gọn sang phải khi an toàn để nhường đường cho xe ưu tiên đang phát tín hiệu.',
     },
+    legalBasis: {
+      rule: 'Thứ tự xe ưu tiên: (1) Chữa cháy → (2) Quân sự/công an/kiểm sát khẩn cấp → (3) Đoàn xe CSGT dẫn đường → (4) Cứu thương → (5) Hộ đê/cứu nạn/khẩn cấp → (6) Đoàn xe tang. Không nhường/cản trở xe ưu tiên bị phạt 6–8 triệu đồng, trừ 4 điểm GPLX.',
+      action: 'Giảm tốc, đi sát lề phải hoặc dừng gọn nhường lối; tuyệt đối không bám đuôi xe ưu tiên.',
+      source: 'Luật 36/2024/QH15 (Điều 27) & Nghị định 168/2024/NĐ-CP',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'e-09',
@@ -265,6 +302,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       scUnlitTruckNight: 'Xe tải hỏng hoặc thiếu đèn hậu ban đêm cực khó thấy — luôn giữ tốc độ trong tầm đèn xe mình.',
     },
+    legalBasis: {
+      rule: 'Tốc độ tối đa ô tô con (đến 28 chỗ, không kể xe buýt) và tải ≤3,5 tấn: TRONG khu đông dân cư là 60 km/h (đường đôi/1 chiều ≥2 làn) và 50 km/h (đường 2 chiều/1 chiều 1 làn); NGOÀI khu đông dân cư là 90 km/h (đường đôi/1 chiều ≥2 làn) và 80 km/h (đường 2 chiều/1 chiều 1 làn). Bắt buộc bật đèn từ 18h00 đến 06h00 hôm sau (hoặc khi mưa, sương mù, khói bụi).',
+      action: 'Tuân thủ biển báo tốc độ thấp hơn nếu có; bật đèn chiếu sáng đúng giờ mới 18h–06h.',
+      source: 'Thông tư 38/2024/TT-BGTVT (Điều 6) & Luật 36/2024/QH15 (Điều 20)',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'e-11',
@@ -290,6 +334,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Chỉ tập khi đã thành thạo kỹ năng quốc lộ và sang số mượt dưới sự hướng dẫn trực tiếp.',
     imageIds: [],
     diagramId: 'highway-merge-exit',
+    legalBasis: {
+      rule: 'Trên cao tốc: tốc độ tối đa cho phép không quá 120 km/h (tối thiểu thường 60 km/h, tùy biển báo từng tuyến). Cấm dừng đỗ trên làn chạy, cấm lùi/quay đầu. Gặp sự cố không vào được làn khẩn cấp: bật đèn khẩn cấp + đặt biển/đèn cảnh báo phía sau TỐI THIỂU 150 mét.',
+      action: 'Tăng tốc hết làn nhập để khớp dòng xe; lỡ lối ra luôn đi tiếp nút sau; sự cố ưu tiên tấp vào làn dừng khẩn cấp.',
+      source: 'Luật 36/2024/QH15 (Điều 25) & Thông tư 38/2024/TT-BGTVT',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'e-12',
@@ -345,6 +396,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageCaptions: {
       scNarrowBridgeNoPass: 'Cầu hẹp không có không gian tránh nhau — tuyệt đối cấm vượt xe.',
       scRoadTunnelNoPass: 'Trong hầm đường bộ phải giữ nguyên làn, bật đèn cốt và không vượt xe.',
+    },
+    legalBasis: {
+      rule: 'Chỉ được vượt bên trái khi bảo đảm điều kiện an toàn (trừ ngoại lệ luật cho phép vượt bên phải). Vượt xe sai quy định phạt 4–6 triệu đồng, trừ 2 điểm GPLX (gây tai nạn phạt 20–22 triệu, trừ 10 điểm).',
+      action: 'Không vượt khi không đủ tầm nhìn, trên cầu hẹp, trong hầm, tại giao lộ/đường sắt hoặc khi có biển/vạch cấm.',
+      source: 'Luật 36/2024/QH15 (Điều 14) & Nghị định 168/2024/NĐ-CP',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -451,6 +509,25 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Tập tự đếm mốc thời gian sau xe trước cùng giáo viên khi đi đường trường.',
     imageIds: [],
     diagramId: 'following-distance-matrix',
+    legalBasis: {
+      rule: 'Khoảng cách an toàn tối thiểu khi đường khô ráo, tầm nhìn tốt: V = 60 km/h → 35 m; 60 < V ≤ 80 km/h → 55 m; 80 < V ≤ 100 km/h → 70 m; 100 < V ≤ 120 km/h → 100 m. Dưới 60 km/h chủ động giữ khoảng cách phù hợp mật độ giao thông.',
+      action: 'Luôn tuân thủ biển báo cự ly tối thiểu nếu có; khi trời mưa, sương mù, trơn trượt hoặc đường đèo dốc phải TĂNG khoảng cách lớn hơn mức chuẩn trên.',
+      source: 'Thông tư 38/2024/TT-BGTVT, Điều 11',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
+    referenceTable: {
+      title: 'Khoảng cách an toàn tối thiểu theo luật (đường khô, tầm nhìn tốt)',
+      note: 'Điều 11 Thông tư 38/2024/TT-BGTVT (hiệu lực 01/01/2025). Mưa/mù/đèo dốc phải tăng xa hơn.',
+      headers: ['Tốc độ lưu hành (V)', 'Khoảng cách tối thiểu', 'Lưu ý thực tế'],
+      rows: [
+        ['Dưới 60 km/h', 'Chủ động phù hợp', 'Tùy mật độ xe và tốc độ dừng'],
+        ['Bằng 60 km/h', '35 m', 'Tăng xa hơn khi mưa/đường ướt'],
+        ['Trên 60 đến 80 km/h', '55 m', 'Không bám sát xe tải che tầm nhìn'],
+        ['Trên 80 đến 100 km/h', '70 m', 'Quét xa đèn phanh xe thứ 2–3'],
+        ['Trên 100 đến 120 km/h', '100 m', 'Giữ ga đều, tránh phanh giật'],
+      ],
+    },
   },
 
   // ==================== NHÓM G: LÙI VÀ ĐỖ XE ====================
@@ -477,7 +554,14 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Tập kiểm soát tốc độ lùi cực chậm không cần ga trên đường thẳng 15 m.',
     imageIds: ['figReverseRearGlass'],
     imageCaptions: {
-      figReverseRearGlass: 'Luôn phối hợp gương chiếu hậu trong, 2 gương hông và quan sát trực tiếp khi lùi.',
+      figReverseRearGlass: 'Góc nhìn qua kính hậu để kiểm tra phía sau (vẫn phải phối hợp thêm 2 gương hông trước khi lùi).',
+    },
+    legalBasis: {
+      rule: 'Cấm lùi xe trên: đường một chiều, khu vực cấm dừng, phần đường người đi bộ qua đường, nơi đường bộ giao nhau, đường sắt, đường cao tốc, trong hầm và nơi tầm nhìn bị che khuất.',
+      action: 'Chỉ lùi khi đã quan sát hai bên + phía sau, có tín hiệu lùi và bảo đảm hoàn toàn an toàn.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 16',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -581,7 +665,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Tập bằng cọc tiêu mô phỏng 2 xe trên sân vắng cùng giáo viên trước khi ghép giữa xe thật.',
     imageIds: ['seqParallelParkV3'],
     imageCaptions: {
-      seqParallelParkV3: 'Góc lùi chéo vừa đủ giúp đuôi xe vào gọn sát lề mà không đụng xe phía trước.',
+      seqParallelParkV3: 'Góc lùi chéo giúp đuôi xe trắng vào khe trống. (Lưu ý nhỏ: xe đen phía trước đang quay ngược đầu — xem sơ đồ vector chuẩn bên dưới.)',
     },
     diagramId: 'parallel-park-steps',
   },
@@ -608,7 +692,14 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Tập quy trình đỗ an toàn trên dốc nhẹ cùng giáo viên.',
     imageIds: ['scCurbWheelChock'],
     imageCaptions: {
-      scCurbWheelChock: 'Chèn bánh và đánh hướng bánh trước phù hợp khi đỗ xe số sàn trên đoạn đường có độ dốc.',
+      scCurbWheelChock: 'Minh họa cục chèn đặt dưới bánh khi đỗ dốc. (Lưu ý: ảnh dựng sát mép kè — thực tế tuyệt đối KHÔNG đỗ nhô đầu ra mép vực.)',
+    },
+    legalBasis: {
+      rule: 'Đỗ xe trên đoạn đường dốc bắt buộc phải đánh lái về phía lề đường và chèn bánh. Cấm dừng/đỗ bên trái đường một chiều, trên cầu, khúc cua/đỉnh dốc khuất tầm nhìn, song song cùng chiều xe khác đang đỗ.',
+      action: 'Kéo hết phanh tay, đánh lái tựa lề, chèn bánh (và cài số 1 khi lên dốc / R khi xuống dốc sau khi tắt máy để tăng an toàn).',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 18',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
 
@@ -637,10 +728,16 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     avoidAction: 'TUYỆT ĐỐI TRÁNH: giật vô lăng đột ngột sang làn ngược chiều khi xe đang chạy nhanh.',
     quickTip: 'Phanh thẳng dứt khoát — còi ngắn kéo sự chú ý.',
     practiceGuide: 'Tập cảm nhận hành trình phanh mạnh trên đường thẳng trống tại sân tập có giáo viên.',
-    imageIds: ['hzPhoneDriftSameDir'],
-    imageCaptions: {
-      hzPhoneDriftSameDir: 'Thấy xe cùng chiều đi lệch vạch do mất tập trung: giảm tốc tách xa và còi ngắn cảnh báo.',
+    imageIds: [],
+    diagramId: 'emergency-brake-straight',
+    legalBasis: {
+      rule: 'Cấm dùng tay cầm và sử dụng điện thoại khi lái ô tô đang chạy: phạt 4–6 triệu đồng, trừ 4 điểm GPLX (gây tai nạn phạt 20–22 triệu, trừ 10 điểm).',
+      action: 'Tập trung quan sát xa để kịp phanh thẳng; tuyệt đối không cầm điện thoại khi lái xe.',
+      source: 'Nghị định 168/2024/NĐ-CP, Điều 6',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
+    safetyDisclaimer: 'Đã gỡ ảnh cũ không khớp nội dung (ảnh chụp người lái cầm điện thoại trong xe mình thay vì tình huống phanh gấp/xe tạt đầu). Xem sơ đồ phản xạ vector ở trên.',
   },
   {
     id: 'h-02',
@@ -668,6 +765,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageIds: ['seqPedestrianCrosswalk'],
     imageCaptions: {
       seqPedestrianCrosswalk: 'Giảm tốc sớm và dừng gọn trước vạch kẻ đường cho người đi bộ qua an toàn.',
+    },
+    legalBasis: {
+      rule: 'Không nhường đường cho người đi bộ hoặc xe lăn của người khuyết tật đang qua đường tại nơi quy định: phạt 6–8 triệu đồng (và trừ điểm GPLX theo quy định).',
+      action: 'Chủ động giảm tốc từ xa và dừng hẳn trước vạch nhường người đi bộ.',
+      source: 'Nghị định 168/2024/NĐ-CP',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -698,6 +802,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       seqNightGlare: 'Khi bị chói đèn pha, rời mắt khỏi nguồn sáng và bám mép vạch phải đường cùng tốc độ giảm.',
       seqNightLowbeamRoad: 'Chủ động chuyển đèn chiếu gần (cốt) khi có xe ngược chiều hoặc chạy sau xe khác.',
     },
+    legalBasis: {
+      rule: 'Bắt buộc bật đèn chiếu sáng phía trước từ 18h00 hôm trước đến 06h00 hôm sau (cập nhật từ khung 19h–05h cũ). Bắt buộc chuyển từ đèn chiếu xa sang CHIẾU GẦN khi: (1) gặp người đi bộ qua đường; (2) đi trong khu đông dân cư có chiếu sáng hoạt động; (3) gặp xe ngược chiều (trừ dải phân cách chống chói); (4) chuyển hướng tại nơi đường giao nhau.',
+      action: 'Không bật đèn pha đấu ngược khi bị chói; luôn chuyển về đèn cốt đúng 4 trường hợp trên.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 20',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
+    },
   },
   {
     id: 'h-04',
@@ -727,6 +838,13 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       hzThickFogPass: 'Sương mù dày trên đèo: chỉ dùng đèn cốt và đèn sương mù, đi chậm bám vạch phản quang.',
       scRainFoggyWindshield: 'Bật sấy kính trước kết hợp điều hòa để khử ngay lớp mờ hơi nước trời mưa.',
       scRiceStrawSmokeRoad: 'Thấy khói rơm rạ từ xa: giảm tốc mạnh trước khi chạm khói, đóng kín kính lấy gió trong.',
+    },
+    legalBasis: {
+      rule: 'Phải bật đèn chiếu sáng phía trước kể cả ngoài khung 18h–06h khi có sương mù, khói, bụi, trời mưa hoặc thời tiết xấu làm hạn chế tầm nhìn.',
+      action: 'Bật đèn cốt (và đèn sương mù nếu có), giảm tốc và không vượt xe trong sương/khói.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 20 (Khoản 1)',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {
@@ -931,7 +1049,14 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     imageIds: ['seqEmergencyPullover', 'hzFuelTriangleBehind'],
     imageCaptions: {
       seqEmergencyPullover: 'Bật cảnh báo nguy hiểm, lăn gọn vào lề an toàn và đưa người rời khỏi làn xe chạy.',
-      hzFuelTriangleBehind: 'Đặt biển tam giác phản quang phía sau xe trên cùng làn để xe đi tới sớm nhận biết và tránh.',
+      hzFuelTriangleBehind: 'Minh họa đặt tam giác phản quang phía sau xe (trên cao tốc nếu xe nằm trên làn chạy PHẢI đặt cách đuôi xe TỐI THIỂU 150 mét — xa hơn nhiều so với khung ảnh!).',
+    },
+    legalBasis: {
+      rule: 'Trên cao tốc: (1) Nếu vào được làn dừng khẩn cấp → bật đèn khẩn cấp (luật không bắt buộc đặt biển phía sau, nhưng nên đặt thêm nếu tầm nhìn kém). (2) Nếu KHÔNG vào được làn khẩn cấp (dừng trên làn chạy) → BẮT BUỘC bật đèn khẩn cấp + đặt biển/đèn cảnh báo phía sau TỐI THIỂU 150 mét và báo ngay CSGT/quản lý cao tốc.',
+      action: 'Bật đèn hazard đầu tiên, đưa người ra sau hộ lan an toàn, đặt tam giác đúng cự ly ≥150 m khi xe nằm trên làn chạy cao tốc.',
+      source: 'Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, Điều 25 (Khoản 2)',
+      effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
+      status: 'verified',
     },
   },
   {

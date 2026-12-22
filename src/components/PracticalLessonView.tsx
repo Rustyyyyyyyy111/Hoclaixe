@@ -9,6 +9,7 @@ import {
   Hand,
   Lightbulb,
   MapPin,
+  Scale,
   ShieldAlert,
   Wrench,
   XCircle,
@@ -129,7 +130,7 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
           {lesson.imageIds.map((imgId) => {
             const meta = getImageMeta(imgId);
             const caption = lesson.imageCaptions?.[imgId] ?? meta.description;
-            const isReal = meta.source === 'real-photo';
+            const isUnverifiedPhoto = meta.source === 'unverified-photo';
             return (
               <figure
                 key={imgId}
@@ -148,7 +149,7 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-500">
                     <span>
                       Nguồn:{' '}
-                      <strong className={isReal ? 'text-[#047857]' : 'text-[#075985]'}>
+                      <strong className={isUnverifiedPhoto ? 'text-[#B84E00]' : 'text-[#075985]'}>
                         {IMAGE_ORIGIN_LABEL[meta.source]}
                       </strong>
                     </span>
@@ -221,6 +222,42 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+      )}
+
+      {/* CĂN CỨ PHÁP LUẬT VIỆT NAM HIỆN HÀNH (KHI ĐÃ KIỂM CHỨNG) */}
+      {lesson.legalBasis && (
+        <section className="mb-5 rounded-xl border border-[#7DD3FC] bg-[#F0F9FF] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#075985]">
+              <Scale className="w-4 h-4" />
+              Căn cứ pháp luật Việt Nam hiện hành
+            </div>
+            <span
+              className={`text-[11px] font-bold px-2 py-0.5 rounded border ${
+                lesson.legalBasis.status === 'verified'
+                  ? 'bg-[#ECFDF5] border-[#6EE7B7] text-[#065F46]'
+                  : 'bg-[#FFF7ED] border-[#FDBA74] text-[#B84E00]'
+              }`}
+            >
+              {lesson.legalBasis.status === 'verified' ? 'Đã kiểm chứng' : 'Chưa xác minh'}
+            </span>
+          </div>
+          <p className="text-[14.5px] text-slate-900 leading-relaxed">
+            <strong className="text-[#0F2942]">Quy tắc cần nhớ: </strong>
+            {lesson.legalBasis.rule}
+          </p>
+          <p className="mt-1.5 text-[14.5px] text-slate-800 leading-relaxed">
+            <strong className="text-[#0F2942]">Hành động phải làm: </strong>
+            {lesson.legalBasis.action}
+          </p>
+          <div className="mt-2.5 pt-2 border-t border-[#BAE6FD] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+            <span>
+              <strong className="text-[#0F2942]">Nguồn chính thức:</strong> {lesson.legalBasis.source}
+            </span>
+            <span>·</span>
+            <span>{lesson.legalBasis.effectiveDate}</span>
           </div>
         </section>
       )}

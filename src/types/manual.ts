@@ -32,28 +32,50 @@ export interface ImageRegistryEntry {
   cameraAngle: CameraAngle;
   source: TextbookImageOrigin;
   auditStatus: 'approved' | 'held-out';
+  auditNote?: string;
   usedInLessons: string[];
+}
+
+export type AuditStatus =
+  | 'ĐÚNG'
+  | 'CẦN SỬA'
+  | 'SAI'
+  | 'CHƯA XÁC MINH'
+  | 'PHỤ THUỘC LOẠI XE';
+
+export interface LegalBasis {
+  rule: string;
+  action: string;
+  source: string;
+  effectiveDate: string;
+  status: 'verified' | 'unverified';
 }
 
 export type ManualDiagramId =
   | 'mirror-setup'
   | 'steering-hands'
+  | 'clutch-travel-guide'
+  | 'clutch-bite-stages'
   | 'clutch-gas-balance'
   | 'stall-jerk-diagnosis'
   | 'gear-shift-guide'
+  | 'right-mirror-curb'
   | 'car-footprint-calibration'
+  | 'front-stop-distance'
   | 'blind-spot-zones'
   | 'steering-micro-adjust'
   | 'steering-turn-return'
   | 'u-turn-3-point'
   | 'avoid-swerve-danger'
+  | 'roundabout-yield-vn'
   | 'highway-merge-exit'
   | 'overtake-5-stage'
   | 'overtake-abort-decision'
   | 'following-distance-matrix'
   | 'reverse-curve-gate'
   | 'perp-park-steps'
-  | 'parallel-park-steps';
+  | 'parallel-park-steps'
+  | 'emergency-brake-straight';
 
 export interface PracticalLesson {
   id: string;
@@ -79,6 +101,8 @@ export interface PracticalLesson {
   avoidAction?: string;
   /** Ghi chú trung thực nếu cần nhấn mạnh phạm vi áp dụng (vd: bảng tham khảo, hiệu chỉnh mốc) */
   safetyDisclaimer?: string;
+  /** Căn cứ pháp luật Việt Nam hiện hành đã kiểm chứng (Luật 36/2024/QH15, TT 38/2024/TT-BGTVT, NĐ 168/2024/NĐ-CP) */
+  legalBasis?: LegalBasis;
   /** Danh sách mã ảnh sạch gán chặt 1–1 (KHÔNG được lặp giữa các bài!) */
   imageIds: TextbookImageKey[];
   /** Nhãn chú thích từng bước nếu bài có chuỗi ảnh theo bước */

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  ClipboardCheck,
   FileDown,
   Image as ImageIcon,
   Menu,
@@ -17,6 +18,7 @@ import {
 } from './data/manualIndex';
 import { PracticalLessonView } from './components/PracticalLessonView';
 import { ImageRegistryView } from './components/ImageRegistryView';
+import { AuditReportView } from './components/AuditReportView';
 import type { ManualGroupId, PracticalLesson } from './types/manual';
 
 const STORAGE_KEY = 'sosan-practical-manual-v1';
@@ -57,6 +59,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showRegistry, setShowRegistry] = useState(false);
+  const [showAuditReport, setShowAuditReport] = useState(false);
 
   useEffect(() => {
     try {
@@ -89,6 +92,7 @@ export function App() {
   const handleSelectLesson = (lesson: PracticalLesson) => {
     setActiveLessonId(lesson.id);
     setShowRegistry(false);
+    setShowAuditReport(false);
     setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -154,7 +158,8 @@ export function App() {
                 Kết quả ({filteredLessons.length})
               </div>
               {filteredLessons.map((lesson) => {
-                const active = lesson.id === activeLesson.id && !showRegistry;
+                const active =
+                  lesson.id === activeLesson.id && !showRegistry && !showAuditReport;
                 const done = completedIds.includes(lesson.id);
                 return (
                   <button
@@ -203,7 +208,8 @@ export function App() {
         ) : (
           MANUAL_GROUPS.map((group) => {
             const lessons = getLessonsByGroup(group.id);
-            const isActiveGroup = group.id === activeLesson.groupId && !showRegistry;
+            const isActiveGroup =
+              group.id === activeLesson.groupId && !showRegistry && !showAuditReport;
             const groupDone = lessons.filter((l) => completedIds.includes(l.id)).length;
             return (
               <div key={group.id} className="mb-1">
@@ -286,7 +292,7 @@ export function App() {
               Cẩm Nang Lái Xe Số Sàn Thực Chiến
             </div>
             <div className="hidden sm:block text-[11px] text-slate-500 truncate">
-              8 nhóm A–H · Ảnh kiểm duyệt 1–1 không lặp · Bản PDF chữ lớn 14–16 pt
+              8 nhóm A–H · Đã đối chiếu luật 2025 · Bản PDF chữ lớn 14–16 pt
             </div>
           </div>
         </div>
@@ -294,7 +300,25 @@ export function App() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setShowRegistry((s) => !s)}
+            onClick={() => {
+              setShowAuditReport((s) => !s);
+              setShowRegistry(false);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer ${
+              showAuditReport
+                ? 'bg-[#E8EFF6] border-[#0F2942] text-[#0F2942]'
+                : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <ClipboardCheck className="w-4 h-4" />
+            <span className="hidden sm:inline">Kiểm định</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowRegistry((s) => !s);
+              setShowAuditReport(false);
+            }}
             className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer ${
               showRegistry
                 ? 'bg-[#E8EFF6] border-[#0F2942] text-[#0F2942]'
@@ -347,7 +371,15 @@ export function App() {
 
         {/* Vùng đọc chính */}
         <main className="flex-1 min-w-0">
-          {showRegistry ? (
+          {showAuditReport ? (
+            <AuditReportView
+              onClose={() => setShowAuditReport(false)}
+              onJumpToLesson={(id) => {
+                const target = getLessonById(id);
+                if (target) handleSelectLesson(target);
+              }}
+            />
+          ) : showRegistry ? (
             <ImageRegistryView
               onClose={() => setShowRegistry(false)}
               onJumpToLesson={(id) => {

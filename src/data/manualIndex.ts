@@ -107,7 +107,9 @@ export function searchLessons(query: string): PracticalLesson[] {
 export interface ImageAuditReport {
   totalLessons: number;
   totalRegistryImages: number;
-  realPhotoCount: number;
+  approvedCount: number;
+  heldOutCount: number;
+  unverifiedPhotoCount: number;
   aiSimulatedCount: number;
   diagramLessonCount: number;
   usedImagesCount: number;
@@ -118,7 +120,8 @@ export interface ImageAuditReport {
 }
 
 /**
- * Cổng kiểm duyệt ảnh 1–1 tự động: chặn tuyệt đối trùng lặp ảnh giữa 2 bài học khác nhau.
+ * Cổng kiểm duyệt ảnh 1–1 tự động: chặn tuyệt đối trùng lặp ảnh giữa 2 bài học khác nhau
+ * và chặn sử dụng ảnh đã đánh dấu held-out.
  */
 export function runImageAudit(): ImageAuditReport {
   const usageMap = new Map<TextbookImageKey, string[]>();
@@ -147,6 +150,16 @@ export function runImageAudit(): ImageAuditReport {
 
   for (const entry of IMAGE_REGISTRY_LIST) {
     const actual = usageMap.get(entry.id) ?? [];
+    if (entry.auditStatus === 'held-out') {
+      if (actual.length > 0) {
+        registryMismatches.push({
+          imageId: entry.id,
+          expected: '(held-out — không được gắn vào bài)',
+          actual,
+        });
+      }
+      continue;
+    }
     if (actual.length === 0) {
       unassignedImages.push(entry.id);
     } else if (actual.length > 1) {
@@ -169,13 +182,17 @@ export function runImageAudit(): ImageAuditReport {
     }
   }
 
-  const realPhotoCount = IMAGE_REGISTRY_LIST.filter((e) => e.source === 'real-photo').length;
-  const aiSimulatedCount = IMAGE_REGISTRY_LIST.filter((e) => e.source === 'ai-simulated').length;
+  const approvedList = IMAGE_REGISTRY_LIST.filter((e) => e.auditStatus === 'approved');
+  const heldOutCount = IMAGE_REGISTRY_LIST.filter((e) => e.auditStatus === 'held-out').length;
+  const unverifiedPhotoCount = approvedList.filter((e) => e.source === 'unverified-photo').length;
+  const aiSimulatedCount = approvedList.filter((e) => e.source === 'ai-simulated').length;
 
   return {
     totalLessons: ALL_MANUAL_LESSONS.length,
     totalRegistryImages: IMAGE_REGISTRY_LIST.length,
-    realPhotoCount,
+    approvedCount: approvedList.length,
+    heldOutCount,
+    unverifiedPhotoCount,
     aiSimulatedCount,
     diagramLessonCount,
     usedImagesCount: usageMap.size,

@@ -1,10 +1,10 @@
 /**
  * Kho hình ảnh giáo trình xe ô tô số sàn phổ thông tại Việt Nam.
- * Phân biệt TUYỆT ĐỐI giữa 11 ảnh chụp thực tế đã kiểm duyệt và
- * các ảnh mô phỏng AI đã kiểm duyệt cấu tạo (tay lái trái, 3 bàn đạp, 5 ngón tay).
+ * Phân biệt trung thực giữa 11 ảnh minh họa cũ chưa xác minh chụp thật và
+ * các ảnh mô phỏng AI đã qua rà soát (tay lái trái, 3 bàn đạp, 5 ngón tay).
  */
 export const TEXTBOOK_IMAGES = {
-  // --- 11 ảnh chụp thực tế đã kiểm duyệt ---
+  // --- 11 ảnh minh họa cũ (chưa xác minh chụp thật; giữ nhãn trung thực) ---
   coverYard: '/src/assets/images/cover_training_sedan_vn_1797941740223.jpg',
   pedals: '/src/assets/images/vios_three_pedals_1797939753280.jpg',
   shifter: '/src/assets/images/vios_manual_shifter_1797939752643.jpg',
@@ -106,20 +106,20 @@ export const TEXTBOOK_IMAGES = {
 
 export type TextbookImageKey = keyof typeof TEXTBOOK_IMAGES;
 
-export type TextbookImageOrigin = 'real-photo' | 'ai-simulated';
+export type TextbookImageOrigin = 'unverified-photo' | 'ai-simulated';
 
 export const IMAGE_ORIGIN_BY_KEY: Record<TextbookImageKey, TextbookImageOrigin> = {
-  coverYard: 'real-photo',
-  pedals: 'real-photo',
-  shifter: 'real-photo',
-  postureSide: 'real-photo',
-  eyeStraight: 'real-photo',
-  eyeYardCones: 'real-photo',
-  alignRight: 'real-photo',
-  frontCar: 'real-photo',
-  mirrorLeft: 'real-photo',
-  rightMirror: 'real-photo',
-  wheelRightExt: 'real-photo',
+  coverYard: 'unverified-photo',
+  pedals: 'unverified-photo',
+  shifter: 'unverified-photo',
+  postureSide: 'unverified-photo',
+  eyeStraight: 'unverified-photo',
+  eyeYardCones: 'unverified-photo',
+  alignRight: 'unverified-photo',
+  frontCar: 'unverified-photo',
+  mirrorLeft: 'unverified-photo',
+  rightMirror: 'unverified-photo',
+  wheelRightExt: 'unverified-photo',
   seqClutchPressed: 'ai-simulated',
   seqShiftFirst: 'ai-simulated',
   seqBitingPoint: 'ai-simulated',
@@ -193,7 +193,7 @@ export const IMAGE_ORIGIN_BY_KEY: Record<TextbookImageKey, TextbookImageOrigin> 
 };
 
 export const IMAGE_ORIGIN_LABEL: Record<TextbookImageOrigin, string> = {
-  'real-photo': 'Ảnh chụp thực tế',
+  'unverified-photo': 'Ảnh minh họa (chưa xác minh chụp thật)',
   'ai-simulated': 'Ảnh mô phỏng AI',
 };
 

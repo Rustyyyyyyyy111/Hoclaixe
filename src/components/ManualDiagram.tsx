@@ -304,15 +304,20 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
 const DIAGRAM_TITLES: Record<ManualDiagramId, string> = {
   'mirror-setup': 'Chỉnh 3 gương chiếu hậu giảm điểm mù',
   'steering-hands': 'Vị trí cầm vô lăng chuẩn 9–3',
+  'clutch-travel-guide': '3 vùng hành trình bàn đạp côn',
+  'clutch-bite-stages': '4 nhịp nhả côn qua điểm bắt (bài khởi hành)',
   'clutch-gas-balance': 'Khi nào chỉ dùng côn vs khi nào thêm ga',
   'stall-jerk-diagnosis': 'Quy trình 3 giây khi chết máy',
   'gear-shift-guide': 'Quan hệ giữa tốc độ, lực kéo và số',
+  'right-mirror-curb': 'Đọc đúng gương phải khi căn bó vỉa (Đúng vs Sai)',
   'car-footprint-calibration': 'Vùng che khuất đầu xe & tâm bánh',
+  'front-stop-distance': 'Khoảng dừng sau xe trước (nhìn thấy 2 bánh sau)',
   'blind-spot-zones': '4 vùng điểm mù quanh xe ô tô con',
   'steering-micro-adjust': 'Nhìn xa giữ làn & góc chỉnh nhỏ',
   'steering-turn-return': 'Đánh lái kéo–đẩy và đỡ trả thẳng',
   'u-turn-3-point': 'Quay đầu xe 3 đỏ (chữ K) trên đường hẹp',
   'avoid-swerve-danger': 'Ưu tiên phanh thẳng thay vì giật lái gấp',
+  'roundabout-yield-vn': 'Nhường đường & thoát làn vòng xuyến (Luật 36/2024/QH15)',
   'highway-merge-exit': 'Nhập làn tăng tốc & tách làn ra cao tốc',
   'overtake-5-stage': 'Vượt xe 5 giai đoạn trên đường hai chiều',
   'overtake-abort-decision': 'Quyết định tiếp tục hay HỦY VƯỢT ngay',
@@ -320,27 +325,34 @@ const DIAGRAM_TITLES: Record<ManualDiagramId, string> = {
   'reverse-curve-gate': 'Lùi cong vào cổng — canh cả đầu xe văng',
   'perp-park-steps': '4 bước ghép dọc vào ô đỗ vuông góc',
   'parallel-park-steps': '4 bước ghép ngang song song sát lề',
+  'emergency-brake-straight': 'Phanh khẩn cấp thẳng lái tránh xe tạt đầu',
 };
 
 const DIAGRAM_CAPTIONS: Record<ManualDiagramId, string> = {
   'mirror-setup': 'Chỉnh gương mở rộng sang làn bên cạnh, chỉ thấy khoảng 1/5–1/4 hông xe mình để giảm điểm mù.',
   'steering-hands': 'Giữ tay cân xứng 9 giờ – 3 giờ, ngón cái tỳ nhẹ vành ngoài để dễ xoay trả chính xác.',
+  'clutch-travel-guide': 'Vị trí điểm bắt thay đổi theo từng dòng xe và độ mòn lá côn — cảm nhận xe rung nhẹ là dấu hiệu chính xác nhất.',
+  'clutch-bite-stages': 'Nhả côn từ từ tới điểm bắt rồi giữ yên chân trái 2–3 giây để xe lăn bánh mượt trước khi nhả hết và cất chân sang bàn nghỉ.',
   'clutch-gas-balance': 'Đường bằng tốc độ chậm chỉ cần côn nhẹ; dốc, tải nặng hoặc nhập đường nhanh mới mớm ga.',
   'stall-jerk-diagnosis': 'Bình tĩnh xử lý theo đúng thứ tự: Phanh + Côn → Về N → Đề máy → Vào số 1.',
   'gear-shift-guide': 'Luôn chọn cấp số tương xứng lực kéo cần thiết, tuyệt đối không ép số cao hay thả trôi mo.',
+  'right-mirror-curb': 'Trong gương chiếu hậu bên PHẢI thật: thân xe luôn nằm ở mép TRÁI mặt gương, bó vỉa và làn ngoài nằm bên PHẢI.',
   'car-footprint-calibration': 'Từ ghế lái luôn có 1 vùng khuất sát trước mũi xe — phải đặt cọc tiêu hiệu chỉnh trên đúng xe tập.',
+  'front-stop-distance': 'Dừng khi vẫn thấy rõ hai bánh sau và một dải mặt đường của xe trước để đủ góc đánh lái thoát khi xe trước chết máy.',
   'blind-spot-zones': 'Hai trụ A và hai góc 4–5h / 7–8h nằm ngoài vùng phủ gương — cần nghiêng đầu và ngoái vai.',
   'steering-micro-adjust': 'Tốc độ càng cao thì góc xoay chỉnh làn càng phải nhỏ và êm.',
   'steering-turn-return': 'Một tay đẩy, một tay đón — khi mũi xe sắp thẳng thì đỡ vành trả đều.',
   'u-turn-3-point': 'Dừng hẳn xe trước mỗi lần đổi giữa số 1 và số R để bảo vệ hộp số và dễ xoay lái.',
   'avoid-swerve-danger': 'Phanh thẳng tay lái giữ xe ổn định tốt hơn nhiều so với giật lái mù sang làn bên.',
+  'roundabout-yield-vn': 'Theo Điều 22 Luật 36/2024/QH15: có biển vòng xuyến R.303 nhường TRÁI; không có biển nhường PHẢI; lỡ lối đi thêm 1 vòng.',
   'highway-merge-exit': 'Dùng trọn làn tăng tốc trước khi nhập; lỡ lối ra tuyệt đối không dừng hoặc lùi trên cao tốc.',
   'overtake-5-stage': 'Luôn chừa khoảng trống cho cả chiều vượt lẫn xe đối diện đang chạy tới.',
   'overtake-abort-decision': 'Chỉ cần có 1 yếu tố nghi ngờ (xe ngược chiều, xe trước tăng ga, vật cản) là HỦY VƯỢT ngay.',
-  'following-distance-matrix': 'Khoảng cách đệm tăng rõ rệt khi trời mưa, xe nặng tải hoặc chạy ban đêm (chỉ mang tính nguyên tắc).',
+  'following-distance-matrix': 'Khoảng cách đệm tăng rõ rệt khi trời mưa, xe nặng tải hoặc chạy ban đêm (xem thêm bảng khoảng cách tối thiểu TT 38/2024 ở bài F.5).',
   'reverse-curve-gate': 'Khi đánh lái lùi, đuôi chui vào trong còn mũi đầu xe văng rộng sang hướng đối diện.',
   'perp-park-steps': 'Mở góc thoáng trước ô, lùi chậm canh đều hai gương; lệch thì tiến thẳng lên cân lại.',
   'parallel-park-steps': 'Lùi nghiêng 45 độ → trả thẳng lùi sâu → đánh hết trái cho xe song song lề.',
+  'emergency-brake-straight': 'Giữ thẳng tay lái, đạp phanh dứt khoát và đạp côn khi xe gần dừng (sát chết máy); không giật lái mù sang làn ngược chiều.',
 };
 
 function renderStaticDiagram(id: ManualDiagramId): React.ReactNode {
@@ -768,6 +780,334 @@ function renderStaticDiagram(id: ManualDiagramId): React.ReactNode {
           <text x={300} y={166} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0F2942">
             Song song xe trước → Lùi phải chéo ~45° → Trả thẳng lùi sâu → Đánh trái song song lề
           </text>
+        </svg>
+      );
+
+    case 'clutch-travel-guide':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <text x={300} y={24} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F2942">
+            3 VÙNG HÀNH TRÌNH BÀN ĐẠP CÔN (CHÂN TRÁI)
+          </text>
+          {/* Thanh hành trình côn */}
+          <rect x={45} y={56} width={165} height={54} rx={6} fill="#E0F2FE" stroke="#0369A1" strokeWidth={2} />
+          <rect x={218} y={56} width={164} height={54} rx={6} fill="#FFF7ED" stroke="#D95F02" strokeWidth={2.5} />
+          <rect x={390} y={56} width={165} height={54} rx={6} fill="#ECFDF5" stroke="#047857" strokeWidth={2} />
+          <text x={127} y={78} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#075985">
+            1. ĐẠP SÁT SÀN
+          </text>
+          <text x={127} y={96} textAnchor="middle" fontSize={10.5} fill="#334155">
+            Ngắt hoàn toàn (vào số / dừng)
+          </text>
+          <text x={300} y={78} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#B84E00">
+            2. ĐIỂM BẮT (CÔN BÁM)
+          </text>
+          <text x={300} y={96} textAnchor="middle" fontSize={10.5} fill="#7C2D12">
+            Xe rung nhẹ, bắt đầu kéo
+          </text>
+          <text x={472} y={78} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#065F46">
+            3. NHẢ HẾT CÔN
+          </text>
+          <text x={472} y={96} textAnchor="middle" fontSize={10.5} fill="#334155">
+            Cất chân sang bàn nghỉ trái
+          </text>
+          {/* Mũi tên chiều nhả côn */}
+          <line x1={70} y1={126} x2={520} y2={126} stroke="#0F2942" strokeWidth={2.5} />
+          <polygon points="530,126 516,119 516,133" fill="#0F2942" />
+          <text x={300} y={145} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="#0F2942">
+            Chiều nhả chân trái từ từ khi khởi hành → qua điểm bắt GIỮ 2–3 giây rồi mới nhả nốt
+          </text>
+          {/* Khung cảnh báo phụ thuộc xe */}
+          <rect x={45} y={160} width={510} height={46} rx={6} fill="#FEF2F2" stroke="#FCA5A5" />
+          <text x={300} y={180} textAnchor="middle" fontSize={11} fontWeight={700} fill="#B91C1C">
+            ⚠ PHỤ THUỘC TỪNG XE: Độ cao điểm bắt thay đổi theo dòng xe & độ mòn lá côn.
+          </text>
+          <text x={300} y={197} textAnchor="middle" fontSize={10.5} fill="#7F1D1D">
+            Không gác chân lên bàn côn khi chạy đều · Không rà côn giữ xe đứng yên trên dốc lâu.
+          </text>
+        </svg>
+      );
+
+    case 'clutch-bite-stages':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          <text x={300} y={24} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0F2942">
+            4 NHỊP CHÂN TRÁI ĐÚNG KHI KHỞI HÀNH SỐ 1
+          </text>
+          {[
+            { x: 24, num: 'NHỊP 1', title: 'Đạp hết côn', desc: 'Chân trái ép sát sàn.\nVào số 1 chắc tay.', col: '#0369A1', bg: '#F0F9FF', pedalY: 132 },
+            { x: 168, num: 'NHỊP 2', title: 'Nâng tới điểm bắt', desc: 'Đợi đầu xe rung nhẹ\nvà nhích tới từ từ.', col: '#D95F02', bg: '#FFF7ED', pedalY: 108 },
+            { x: 312, num: 'NHỊP 3', title: 'Giữ yên 2–3 giây', desc: 'Mắt nhìn đường trước.\nKhông giật nhả ngay.', col: '#B45309', bg: '#FFFBEB', pedalY: 104 },
+            { x: 456, num: 'NHỊP 4', title: 'Nhả hết & cất chân', desc: 'Xe lăn ổn định thì\nđặt chân lên bàn nghỉ.', col: '#047857', bg: '#ECFDF5', pedalY: 82 },
+          ].map((s) => (
+            <g key={s.num}>
+              <rect x={s.x} y={42} width={128} height={150} rx={8} fill={s.bg} stroke={s.col} strokeWidth={2} />
+              <text x={s.x + 64} y={62} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={s.col}>
+                {s.num}
+              </text>
+              <text x={s.x + 64} y={80} textAnchor="middle" fontSize={12} fontWeight={700} fill="#0F2942">
+                {s.title}
+              </text>
+              {/* Biểu tượng bàn đạp côn (đứng) đơn giản */}
+              <rect x={s.x + 48} y={96} width={32} height={46} rx={4} fill="#E2E8F0" stroke="#94A3B8" />
+              <rect x={s.x + 52} y={s.pedalY - 6} width={24} height={10} rx={2} fill={s.col} />
+              {s.desc.split('\n').map((line, idx) => (
+                <text key={idx} x={s.x + 64} y={160 + idx * 16} textAnchor="middle" fontSize={10.5} fill="#334155">
+                  {line}
+                </text>
+              ))}
+            </g>
+          ))}
+          <text x={300} y={210} textAnchor="middle" fontSize={10.5} fill="#64748B">
+            Minh họa vị trí bàn đạp côn (bàn trái trong 3 bàn đạp Côn – Phanh – Ga) · Không để chân trái nghỉ đè lên côn!
+          </text>
+        </svg>
+      );
+
+    case 'right-mirror-curb':
+      return (
+        <svg viewBox="0 0 600 225" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* Bên trái: ĐÚNG */}
+          <g>
+            <rect x={20} y={16} width={268} height={192} rx={10} fill="#ECFDF5" stroke="#047857" strokeWidth={2} />
+            <text x={154} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#065F46">
+              ✓ ĐÚNG (gương chiếu hậu bên PHẢI)
+            </text>
+            {/* Khung vỏ gương phải */}
+            <rect x={44} y={52} width={220} height={112} rx={18} fill="#BAE6FD" stroke="#0F2942" strokeWidth={5} />
+            {/* Bầu trời + đường */}
+            <rect x={49} y={108} width={210} height={51} rx={6} fill="#475569" />
+            {/* Bó vỉa bên PHẢI */}
+            <polygon points="188,108 259,108 259,159 235,159" fill="#CBD5E1" />
+            <line x1={188} y1={108} x2={235} y2={159} stroke="#FACC15" strokeWidth={3} />
+            {/* Thân xe mình ở mép TRÁI mặt gương (~1/5 bề rộng) */}
+            <polygon points="49,96 92,102 96,159 49,159" fill="#0F2942" />
+            <rect x={76} y={114} width={10} height={3} rx={1} fill="#94A3B8" />
+            <text x={71} y={145} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#FFFFFF">
+              1/5 xe
+            </text>
+            <text x={228} y={134} textAnchor="middle" fontSize={10} fontWeight={700} fill="#0F2942">
+              Bó vỉa
+            </text>
+            <text x={154} y={184} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="#065F46">
+              Thân xe ở mép TRÁI · Bó vỉa & vỉa hè bên PHẢI
+            </text>
+            <text x={154} y={199} textAnchor="middle" fontSize={10} fill="#334155">
+              Đánh lái sang phải → thân xe tiến sát bó vỉa hơn
+            </text>
+          </g>
+
+          {/* Bên phải: SAI */}
+          <g>
+            <rect x={312} y={16} width={268} height={192} rx={10} fill="#FEF2F2" stroke="#DC2626" strokeWidth={2} />
+            <text x={446} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#B91C1C">
+              ✕ SAI (ảnh gương bị đảo ngược trái/phải)
+            </text>
+            <rect x={336} y={52} width={220} height={112} rx={18} fill="#FEE2E2" stroke="#991B1B" strokeWidth={4} strokeDasharray="6 4" />
+            <rect x={341} y={108} width={210} height={51} rx={6} fill="#64748B" />
+            {/* Phản xạ sai: bó vỉa trái, xe phải */}
+            <polygon points="341,108 412,108 365,159 341,159" fill="#CBD5E1" />
+            <polygon points="508,102 551,96 551,159 504,159" fill="#334155" />
+            <text x={446} y={96} textAnchor="middle" fontSize={11} fontWeight={700} fill="#B91C1C">
+              Đây là bố cục của GƯƠNG TRÁI!
+            </text>
+            <text x={446} y={184} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="#B91C1C">
+              Thân xe ở mép PHẢI · Bó vỉa bên TRÁI (sai thực tế)
+            </text>
+            <text x={446} y={199} textAnchor="middle" fontSize={10} fill="#7F1D1D">
+              Dễ khiến người mới đánh lái nhầm hướng khi lùi
+            </text>
+          </g>
+        </svg>
+      );
+
+    case 'front-stop-distance':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* ĐÚNG */}
+          <g>
+            <rect x={20} y={16} width={268} height={188} rx={10} fill="#ECFDF5" stroke="#047857" strokeWidth={2} />
+            <text x={154} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#065F46">
+              ✓ ĐÚNG: Dừng đủ khoảng thoát
+            </text>
+            {/* Cảnh nhìn qua kính lái */}
+            <rect x={36} y={50} width={236} height={106} rx={6} fill="#E0F2FE" stroke="#0F2942" strokeWidth={2} />
+            <rect x={36} y={102} width={236} height={54} fill="#475569" />
+            {/* Xe trước ở xa hơn, thấy đủ 2 bánh sau + mặt đường */}
+            <rect x={106} y={70} width={96} height={46} rx={8} fill="#64748B" stroke="#0F2942" strokeWidth={1.5} />
+            <rect x={118} y={78} width={72} height={16} rx={3} fill="#BAE6FD" />
+            <rect x={110} y={110} width={16} height={12} rx={2} fill="#0F172A" />
+            <rect x={182} y={110} width={16} height={12} rx={2} fill="#0F172A" />
+            {/* Khoảng mặt đường nhìn thấy rõ */}
+            <line x1={154} y1={122} x2={154} y2={140} stroke="#34D399" strokeWidth={3} />
+            <polygon points="154,120 148,128 160,128" fill="#34D399" />
+            <polygon points="154,142 148,134 160,134" fill="#34D399" />
+            {/* Mép nắp capo dưới cùng */}
+            <path d="M 36 144 Q 154 136 272 144 L 272 156 L 36 156 Z" fill="#0F2942" />
+            <text x={154} y={176} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#065F46">
+              Thấy trọn 2 bánh sau + dải nhựa dưới gầm
+            </text>
+            <text x={154} y={192} textAnchor="middle" fontSize={10} fill="#334155">
+              Nếu xe trước chết máy → vẫn đủ góc lách ra
+            </text>
+          </g>
+
+          {/* SAI */}
+          <g>
+            <rect x={312} y={16} width={268} height={188} rx={10} fill="#FEF2F2" stroke="#DC2626" strokeWidth={2} />
+            <text x={446} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#B91C1C">
+              ✕ SAI: Dí sát mất bánh sau
+            </text>
+            <rect x={328} y={50} width={236} height={106} rx={6} fill="#E0F2FE" stroke="#991B1B" strokeWidth={2} />
+            <rect x={328} y={102} width={236} height={54} fill="#475569" />
+            {/* Xe trước phóng to che kín */}
+            <rect x={364} y={56} width={164} height={92} rx={10} fill="#64748B" stroke="#0F2942" strokeWidth={1.5} />
+            <rect x={384} y={66} width={124} height={28} rx={4} fill="#BAE6FD" />
+            <rect x={378} y={108} width={28} height={12} rx={2} fill="#DC2626" />
+            <rect x={486} y={108} width={28} height={12} rx={2} fill="#DC2626" />
+            {/* Capo cắt che mất bánh sau */}
+            <path d="M 328 140 Q 446 130 564 140 L 564 156 L 328 156 Z" fill="#0F2942" />
+            <text x={446} y={176} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B91C1C">
+              Khuất sạch bánh sau & biển số/cản sau sát mũi
+            </text>
+            <text x={446} y={192} textAnchor="middle" fontSize={10} fill="#7F1D1D">
+              Dễ va khi xe trước trôi dốc hoặc phải lùi mới thoát
+            </text>
+          </g>
+        </svg>
+      );
+
+    case 'roundabout-yield-vn':
+      return (
+        <svg viewBox="0 0 600 228" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* Nền đường & đảo tròn */}
+          <rect x={140} y={12} width={320} height={204} rx={12} fill="#475569" />
+          <circle cx={300} cy={114} r={76} fill="#334155" stroke="#F8FAFC" strokeWidth={2} strokeDasharray="8 6" />
+          <circle cx={300} cy={114} r={34} fill="#16A34A" stroke="#DCFCE7" strokeWidth={4} />
+          <text x={300} y={110} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#FFFFFF">
+            ĐẢO TRÒN
+          </text>
+          <text x={300} y={124} textAnchor="middle" fontSize={8.5} fill="#DCFCE7">
+            Ngược kim ĐH
+          </text>
+
+          {/* Xe đang đi trong vòng xuyến (ưu tiên từ TRÁI) */}
+          <CarRect x={244} y={136} w={42} h={20} fill="#DC2626" label="TRONG" angle={48} dir="right" />
+          {/* Xe của bạn chuẩn bị vào từ dưới */}
+          <CarRect x={324} y={196} w={42} h={20} fill="#0284C7" label="BẠN" angle={-90} dir="right" />
+          {/* Mũi tên nhường */}
+          <path d="M 272 162 Q 300 174 316 172" fill="none" stroke="#FACC15" strokeWidth={3} strokeDasharray="5 3" />
+          {/* Biển R.303 minh họa */}
+          <circle cx={380} cy={176} r={14} fill="#0284C7" stroke="#FFFFFF" strokeWidth={2} />
+          <text x={380} y={180} textAnchor="middle" fontSize={8.5} fontWeight={700} fill="#FFFFFF">
+            R.303
+          </text>
+
+          {/* Khung luật trái/phải */}
+          <rect x={14} y={16} width={118} height={92} rx={8} fill="#ECFDF5" stroke="#047857" strokeWidth={2} />
+          <text x={73} y={36} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#065F46">
+            CÓ R.303
+          </text>
+          <text x={73} y={54} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#0F2942">
+            Nhường BÊN TRÁI
+          </text>
+          <text x={73} y={72} textAnchor="middle" fontSize={9.5} fill="#334155">
+            (xe đang chạy
+          </text>
+          <text x={73} y={85} textAnchor="middle" fontSize={9.5} fill="#334155">
+            trong vòng xuyến)
+          </text>
+          <text x={73} y={100} textAnchor="middle" fontSize={8.5} fill="#047857" fontWeight={700}>
+            Điều 22 Luật 36/2024
+          </text>
+
+          <rect x={14} y={120} width={118} height={92} rx={8} fill="#FFF7ED" stroke="#D95F02" strokeWidth={2} />
+          <text x={73} y={140} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B84E00">
+            KHÔNG CÓ R.303
+          </text>
+          <text x={73} y={158} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#0F2942">
+            Nhường BÊN PHẢI
+          </text>
+          <text x={73} y={176} textAnchor="middle" fontSize={9.5} fill="#334155">
+            (quy tắc giao lộ
+          </text>
+          <text x={73} y={189} textAnchor="middle" fontSize={9.5} fill="#334155">
+            đồng cấp tại VN)
+          </text>
+
+          {/* Khung thoát vòng */}
+          <rect x={468} y={16} width={118} height={196} rx={8} fill="#F0F9FF" stroke="#0369A1" strokeWidth={2} />
+          <text x={527} y={40} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#075985">
+            QUY TẮC THOÁT
+          </text>
+          <text x={527} y={66} textAnchor="middle" fontSize={9.5} fontWeight={600} fill="#0F2942">
+            1. Chọn làn sớm
+          </text>
+          <text x={527} y={84} textAnchor="middle" fontSize={9.5} fill="#334155">
+            trước khi vào vòng
+          </text>
+          <text x={527} y={110} textAnchor="middle" fontSize={9.5} fontWeight={600} fill="#0F2942">
+            2. Bật xi nhan phải
+          </text>
+          <text x={527} y={128} textAnchor="middle" fontSize={9.5} fill="#334155">
+            nhìn gương + điểm mù
+          </text>
+          <text x={527} y={154} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#B91C1C">
+            ✕ Không cắt chéo
+          </text>
+          <text x={527} y={170} textAnchor="middle" fontSize={9.5} fill="#7F1D1D">
+            2–3 làn ra lối thoát
+          </text>
+          <text x={527} y={196} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#047857">
+            Lỡ lối → thêm 1 vòng
+          </text>
+        </svg>
+      );
+
+    case 'emergency-brake-straight':
+      return (
+        <svg viewBox="0 0 600 220" className="w-full h-auto rounded-lg bg-white border border-slate-200">
+          {/* ĐÚNG */}
+          <g>
+            <rect x={20} y={16} width={268} height={188} rx={10} fill="#ECFDF5" stroke="#047857" strokeWidth={2} />
+            <text x={154} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#065F46">
+              ✓ ĐÚNG: Phanh thẳng + giữ làn
+            </text>
+            <rect x={36} y={50} width={236} height={102} rx={6} fill="#334155" />
+            <line x1={36} y1={101} x2={272} y2={101} stroke="#FACC15" strokeWidth={2} strokeDasharray="10 8" />
+            {/* Xe tạt ngang */}
+            <CarRect x={198} y={118} w={46} h={22} fill="#F97316" label="XE TẠT" angle={-28} dir="left" />
+            {/* Quỹ đạo phanh thẳng */}
+            <line x1={94} y1={128} x2={166} y2={128} stroke="#34D399" strokeWidth={4} />
+            <CarRect x={76} y={128} w={50} h={22} fill="#0284C7" label="BẠN" dir="right" />
+            <text x={154} y={172} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#065F46">
+              Giữ thẳng vô lăng · Phanh dứt khoát
+            </text>
+            <text x={154} y={189} textAnchor="middle" fontSize={10} fill="#334155">
+              Đạp thêm CÔN sát lúc dừng hẳn để không chết máy
+            </text>
+          </g>
+
+          {/* SAI */}
+          <g>
+            <rect x={312} y={16} width={268} height={188} rx={10} fill="#FEF2F2" stroke="#DC2626" strokeWidth={2} />
+            <text x={446} y={38} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#B91C1C">
+              ✕ SAI: Giật lái sang làn ngược chiều
+            </text>
+            <rect x={328} y={50} width={236} height={102} rx={6} fill="#334155" />
+            <line x1={328} y1={101} x2={564} y2={101} stroke="#FACC15" strokeWidth={2} strokeDasharray="10 8" />
+            {/* Xe ngược chiều */}
+            <CarRect x={498} y={76} w={48} h={22} fill="#DC2626" label="NGƯỢC" dir="left" />
+            {/* Đường giật lái nguy hiểm */}
+            <path d="M 380 128 Q 426 128, 444 76" fill="none" stroke="#FCA5A5" strokeWidth={4} strokeDasharray="6 4" />
+            <CarRect x={368} y={128} w={48} h={22} fill="#0284C7" label="BẠN" angle={-18} dir="right" />
+            <text x={446} y={172} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#B91C1C">
+              Không nhìn gương mà bẻ lái trái đột ngột
+            </text>
+            <text x={446} y={189} textAnchor="middle" fontSize={10} fill="#7F1D1D">
+              Nguy cơ trượt lật hoặc đâm trực diện làn đối diện
+            </text>
+          </g>
         </svg>
       );
   }

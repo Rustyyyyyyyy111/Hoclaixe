@@ -550,8 +550,8 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                           <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                             <span
                               className={`px-2 py-0.5 rounded text-[11px] font-semibold shadow-sm ${
-                                media.origin === 'real-photo'
-                                  ? 'bg-pass-700 text-white'
+                                media.origin === 'unverified-photo'
+                                  ? 'bg-safety-600 text-white'
                                   : 'bg-guide-700 text-white'
                               }`}
                             >
@@ -708,8 +708,8 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                           </span>
                           <span
                             className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
-                              media.origin === 'real-photo'
-                                ? 'bg-pass-50 text-pass-700'
+                              media.origin === 'unverified-photo'
+                                ? 'bg-safety-50 text-safety-700'
                                 : 'bg-guide-50 text-guide-700'
                             }`}
                           >
@@ -741,8 +741,8 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                           <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                             <span
                               className={`px-2 py-0.5 rounded text-[11px] font-semibold shadow-sm ${
-                                media.origin === 'real-photo'
-                                  ? 'bg-pass-700 text-white'
+                                media.origin === 'unverified-photo'
+                                  ? 'bg-safety-600 text-white'
                                   : 'bg-guide-700 text-white'
                               }`}
                             >

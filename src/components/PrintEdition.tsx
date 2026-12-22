@@ -45,7 +45,7 @@ const LAMP_COLOR_HEX: Record<string, string> = {
 };
 
 const ALL_IMG_KEYS = Object.keys(TEXTBOOK_IMAGES) as TextbookImageKey[];
-const REAL_PHOTO_COUNT = ALL_IMG_KEYS.filter((k) => IMAGE_ORIGIN_BY_KEY[k] === 'real-photo').length;
+const REAL_PHOTO_COUNT = ALL_IMG_KEYS.filter((k) => IMAGE_ORIGIN_BY_KEY[k] === 'unverified-photo').length;
 const AI_SIM_COUNT = ALL_IMG_KEYS.filter((k) => IMAGE_ORIGIN_BY_KEY[k] === 'ai-simulated').length;
 
 interface PrintEditionProps {
