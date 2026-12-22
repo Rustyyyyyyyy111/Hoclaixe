@@ -7,7 +7,7 @@ export const CHAPTER_5: Chapter = {
   shortTitle: 'Kỹ thuật căn xe',
   group: 'Căn xe',
   recommendedWeek: 'Tuần 3–4',
-  summary: '19 bài học thực chiến kèm bộ 7 ảnh chụp thực tế đã kiểm duyệt (Loại A, C, D — người lái nam cao 1,75 m ngồi xe số sàn đời cũ), các ô chờ ảnh chụp thật, cẩm nang mẹo căn xe không cần thấy capo và 10 bài tập hiệu chuẩn khách quan trên sân tập.',
+  summary: '19 bài học thực chiến kèm bộ 7 ảnh chụp thực tế đã kiểm duyệt (Loại A, C, D — người lái nam cao 1,75 m ngồi xe số sàn đời cũ), ảnh mô phỏng AI & sơ đồ kỹ thuật đã kiểm duyệt, cẩm nang mẹo căn xe không cần thấy capo và 10 bài tập hiệu chuẩn khách quan trên sân tập.',
   objectives: [
     'Hiểu chính xác tầm nhìn thực tế từ mắt người lái lệch trái (không mặc định phải thấy mép capo hay mép phải capo).',
     'Phân biệt rõ 4 loại hình: A (mắt người lái), B (vùng tầm nhìn & che khuất), C (qua gương chiếu hậu), D (chụp từ bên ngoài đối chiếu).',

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Camera, Eye, EyeOff, MapPin } from 'lucide-react';
 import { FIGURE_VIEW_TYPE_LABEL, FigureDef, FigureViewType } from '../../types/textbook';
-import { TEXTBOOK_IMAGES } from '../../data/assets';
+import { IMAGE_ORIGIN_BY_KEY, IMAGE_ORIGIN_LABEL, TEXTBOOK_IMAGES } from '../../data/assets';
 import { getFigureById } from '../../data/figures';
 
 interface TechnicalDiagramProps {
@@ -245,6 +245,11 @@ export const TechnicalDiagram: React.FC<TechnicalDiagramProps> = ({ figureId, co
               onError={() => setImgFailed(true)}
               className="w-full h-auto block object-cover"
             />
+            {IMAGE_ORIGIN_BY_KEY[fig.photoKey] === 'ai-simulated' && (
+              <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-navy-900/85 text-white text-[11px] font-medium pointer-events-none">
+                {IMAGE_ORIGIN_LABEL['ai-simulated']}
+              </span>
+            )}
             {showOverlay && hasOverlay && <RealPhotoReferenceOverlay photoKey={fig.photoKey} />}
           </div>
         </div>

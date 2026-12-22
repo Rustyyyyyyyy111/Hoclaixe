@@ -204,6 +204,7 @@ export const RealAlignmentPrintSheet: React.FC = () => (
             <img
               src={TEXTBOOK_IMAGES[scene.photoKey]}
               alt={scene.title}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover block"
             />
             <RealPhotoReferenceOverlay photoKey={scene.photoKey} />

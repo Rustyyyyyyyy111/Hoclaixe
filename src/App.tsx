@@ -1342,7 +1342,7 @@ export default function App() {
                 <p className="text-xs text-slate-500 mb-1">Dàn trang in khổ A4 dọc chuẩn xuất bản</p>
                 <h1 className="text-3xl font-bold text-navy-900">Xuất bản giáo trình PDF</h1>
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Bản in sử dụng dàn trang chuyên biệt giữ độ sắc nét cao cho toàn bộ ảnh chụp thực tế (kèm đường kẻ tham chiếu) và ô chờ ảnh bổ sung, font Unicode tiếng Việt đầy đủ, tự động tạo bìa sách, mục lục, danh mục hình ảnh, đầu/chân trang và số trang khi bạn chọn <strong>“Lưu dưới dạng PDF”</strong> trong hộp thoại in của trình duyệt.
+                  Bản in sử dụng dàn trang chuyên biệt giữ độ sắc nét cao cho toàn bộ ảnh chụp thực tế, ảnh mô phỏng AI đã kiểm duyệt (kèm đường kẻ tham chiếu) và sơ đồ từ trên cao, font Unicode tiếng Việt đầy đủ, tự động tạo bìa sách, mục lục, danh mục hình ảnh, đầu/chân trang và số trang khi bạn chọn <strong>“Lưu dưới dạng PDF”</strong> trong hộp thoại in của trình duyệt.
                 </p>
               </div>
 

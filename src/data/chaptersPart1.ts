@@ -24,7 +24,7 @@ export const CHAPTERS_PART_1: Chapter[] = [
           'Hiểu sự khác biệt ngắn gọn giữa xe tập lái của trung tâm và xe cá nhân.',
         ],
         knowledge: [
-          'xe ô tô số sàn phổ thông là dòng xe 4 cửa, 5 chỗ cỡ nhỏ (dạng xe sedan có cốp sau riêng), dẫn động cầu trước — nghĩa là lực máy kéo hai bánh trước để xe di chuyển.',
+          'Xe ô tô số sàn phổ thông là dòng xe 4 cửa, 5 chỗ cỡ nhỏ (dạng xe sedan có cốp sau riêng), dẫn động cầu trước — nghĩa là lực máy kéo hai bánh trước để xe di chuyển.',
           'Các bộ phận bên ngoài cần nhớ: nắp khoang động cơ (capo), kính chắn gió trước (kính lái), trụ A (hai cột khung kính trước), gương chiếu hậu trái – phải, cụm đèn chiếu sáng trước, đèn xi nhan, cản trước/sau, bốn bánh xe và nắp bình xăng.',
           'Xe tập lái thường được gắn thêm bàn đạp phanh phụ (và đôi khi côn phụ) bên ghế giáo viên, biển “TẬP LÁI” trước/sau và thiết bị chấm điểm khi vào sân thi.',
         ],
@@ -49,10 +49,10 @@ export const CHAPTERS_PART_1: Chapter[] = [
           {
             id: 'q-1-1-1',
             category: 'Kỹ thuật',
-            question: 'Xe xe ô tô số sàn phổ thông dẫn động cầu nào?',
+            question: 'Xe ô tô số sàn phổ thông dẫn động cầu nào?',
             options: ['Cầu trước (hai bánh trước kéo xe)', 'Cầu sau (hai bánh sau đẩy xe)', 'Dẫn động bốn bánh toàn thời gian', 'Tùy từng số mới đổi cầu'],
             correctIndex: 0,
-            explanation: 'xe số sàn phổ thông là dòng xe sedan cỡ nhỏ dẫn động cầu trước, giúp khoang nội thất gọn và ổn định khi đi đường bằng hay đường mưa trơn vừa phải.',
+            explanation: 'Xe số sàn phổ thông là dòng xe sedan cỡ nhỏ dẫn động cầu trước, giúp khoang nội thất gọn và ổn định khi đi đường bằng hay đường mưa trơn vừa phải.',
           },
           {
             id: 'q-1-1-2',

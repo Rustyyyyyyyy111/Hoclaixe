@@ -250,6 +250,8 @@ export interface HazardScenario {
   prevention: string;
   safeDrillWithInstructor: string;
   relatedFigureId?: string;
+  imageKey?: TextbookImageKey;
+  imageNote?: string;
 }
 
 export interface InteractiveScenario {
@@ -269,6 +271,8 @@ export interface InteractiveScenario {
   difficulty: 'Cơ bản' | 'Trung bình' | 'Khó';
   title: string;
   figureId?: string;
+  imageKey?: TextbookImageKey;
+  imageNote?: string;
   shotBrief: string;
   egoPosition: string;
   surroundings: string;
@@ -401,7 +405,16 @@ export type TopDownDiagramId =
   | 'roundabout'
   | 'overtakeAbort'
   | 'narrowOncoming'
-  | 'intersectionGiveWay';
+  | 'intersectionGiveWay'
+  | 'laneChangeBlindSpot'
+  | 'mountainHairpin'
+  | 'wetBrakingDistance'
+  | 'floodedRoadAvoid'
+  | 'emergencyPullOver'
+  | 'trafficLightStop'
+  | 'parkedDoorHazard'
+  | 'motorbikeSandwich'
+  | 'creepTrafficQueue';
 
 export interface OverlayAnnotation {
   kind: 'arrow' | 'circle' | 'label' | 'zone';

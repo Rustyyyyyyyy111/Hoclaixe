@@ -554,7 +554,7 @@ export const LessonReader: React.FC<LessonReaderProps> = ({
             {/* 5. Hình minh họa */}
             {lesson.figureIds.length > 0 && (
               <section className="mt-8">
-                <h2 className="text-lg font-bold text-navy-900 mb-1">4. Ảnh chụp thực tế & Ô chờ ảnh bổ sung</h2>
+                <h2 className="text-lg font-bold text-navy-900 mb-1">4. Hình ảnh minh họa giáo trình</h2>
                 {lesson.figureIds.map((fid) => (
                   <TechnicalDiagram key={fid} figureId={fid} />
                 ))}

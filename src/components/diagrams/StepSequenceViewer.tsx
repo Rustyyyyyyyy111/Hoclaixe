@@ -161,6 +161,55 @@ const FrameMedia: React.FC<{
 }> = ({ frame, showOverlay, onZoom }) => {
   const [failed, setFailed] = useState(false);
 
+  const hasPhoto =
+    (frame.sourceKind === 'real-photo' || frame.sourceKind === 'ai-simulated') &&
+    Boolean(frame.imageKey) &&
+    !failed;
+
+  if (hasPhoto && frame.imageKey && frame.diagramId) {
+    const aspect = frame.aspect ?? '16:9';
+    return (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
+        <div className="relative w-full overflow-hidden rounded border border-slate-200 bg-slate-100 flex flex-col justify-center">
+          <img
+            src={TEXTBOOK_IMAGES[frame.imageKey]}
+            alt={`Bước ${frame.stepNumber}: ${frame.title}`}
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className="w-full h-full min-h-[210px] block object-cover"
+          />
+          {showOverlay && <OverlayLayer annotations={frame.overlays} aspect={aspect} />}
+          <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+            <span className="px-2.5 py-1 rounded bg-navy-900/90 text-white text-xs font-bold tabular-nums">
+              Bước {frame.stepNumber}
+            </span>
+            <span className="px-2.5 py-1 rounded bg-navy-900/85 text-white text-[11px] font-medium">
+              {VISUAL_SOURCE_LABEL[frame.sourceKind]}
+            </span>
+          </div>
+          {onZoom && (
+            <button
+              type="button"
+              onClick={onZoom}
+              aria-label="Phóng to ảnh bước này"
+              className="print:hidden absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-2 rounded bg-white/95 text-navy-900 text-xs font-semibold shadow-sm border border-slate-300 hover:bg-white cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+              Phóng to
+            </button>
+          )}
+        </div>
+        <div className="flex flex-col justify-center rounded border border-slate-200 bg-white overflow-hidden">
+          <TopDownTrajectoryDiagram
+            diagramId={frame.diagramId}
+            caption={undefined}
+            compact
+          />
+        </div>
+      </div>
+    );
+  }
+
   if (frame.sourceKind === 'top-down-diagram' && frame.diagramId) {
     return (
       <TopDownTrajectoryDiagram
@@ -171,11 +220,7 @@ const FrameMedia: React.FC<{
     );
   }
 
-  if (
-    (frame.sourceKind === 'real-photo' || frame.sourceKind === 'ai-simulated') &&
-    frame.imageKey &&
-    !failed
-  ) {
+  if (hasPhoto && frame.imageKey) {
     const aspect = frame.aspect ?? '4:3';
     return (
       <div className="relative w-full overflow-hidden rounded border border-slate-200 bg-slate-100">

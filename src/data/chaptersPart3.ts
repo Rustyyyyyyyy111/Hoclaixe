@@ -551,7 +551,7 @@ export const CHAPTERS_PART_3: Chapter[] = [
           'Làm bài kiểm tra tổng hợp cuối Chương 16 ngay bên dưới.',
           'Mở mục Phụ lục → Danh mục kiểm tra → Tự đánh giá khả năng lái độc lập để chấm từng tiêu chí.',
           'Với bất kỳ mục nào dưới 80% hoặc còn lúng túng: quay lại đọc đúng chương tương ứng và tập thêm 1–2 buổi cùng giáo viên.',
-          'Chúc mừng bạn đã hoàn thành trọn vẹn lộ trình học lái xe ô tô số sàn xe số sàn phổ thông!',
+          'Chúc mừng bạn đã hoàn thành trọn vẹn lộ trình học lái xe ô tô số sàn phổ thông!',
         ],
         practiceExercise: 'Thực hiện 1 chuyến “thi thử tổng hợp” dài 45 phút cùng giáo viên gồm đủ: đường phố, đề-pa dốc, vòng xuyến, lùi chuồng và ghép ngang.',
         recommendedReps: '1–2 chuyến tổng duyệt cuối khóa',

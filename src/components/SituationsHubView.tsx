@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Camera,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -11,6 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  HazardScenario,
   InteractiveScenario,
   KNOWLEDGE_BASIS_LABEL,
   KnowledgeBasis,
@@ -19,9 +19,98 @@ import { HAZARD_SCENARIOS_30 } from '../data/partG';
 import { EXPERIENCED_DRIVER_TIPS_29 } from '../data/partH';
 import { INTERACTIVE_SCENARIOS_150 } from '../data/scenariosIndex';
 import { SCENARIO_CATEGORIES_10 } from '../data/masteryFramework';
+import { FIGURES } from '../data/figures';
+import {
+  HAZARD_FALLBACK_IMAGE_BY_ID,
+  IMAGE_ORIGIN_BY_KEY,
+  IMAGE_ORIGIN_LABEL,
+  SCENARIO_CATEGORY_FALLBACK_IMAGE,
+  TEXTBOOK_IMAGES,
+  TextbookImageKey,
+  TextbookImageOrigin,
+} from '../data/assets';
 import { TechnicalDiagram } from './diagrams/TechnicalDiagram';
 import { StepSequenceViewer } from './diagrams/StepSequenceViewer';
 import { MANDATORY_SITUATIONS_33, getSequenceById } from '../data/visualSequences';
+
+interface ResolvedScenarioMedia {
+  imageKey: TextbookImageKey;
+  src: string;
+  origin: TextbookImageOrigin;
+  originLabel: string;
+  isDedicated: boolean;
+  note?: string;
+}
+
+function resolveScenarioMedia(sc: InteractiveScenario): ResolvedScenarioMedia {
+  if (sc.imageKey) {
+    const origin = IMAGE_ORIGIN_BY_KEY[sc.imageKey];
+    return {
+      imageKey: sc.imageKey,
+      src: TEXTBOOK_IMAGES[sc.imageKey],
+      origin,
+      originLabel: IMAGE_ORIGIN_LABEL[origin],
+      isDedicated: true,
+      note: sc.imageNote,
+    };
+  }
+  const figKey = sc.figureId ? FIGURES[sc.figureId]?.photoKey : undefined;
+  if (figKey) {
+    const origin = IMAGE_ORIGIN_BY_KEY[figKey];
+    return {
+      imageKey: figKey,
+      src: TEXTBOOK_IMAGES[figKey],
+      origin,
+      originLabel: IMAGE_ORIGIN_LABEL[origin],
+      isDedicated: true,
+      note: sc.imageNote,
+    };
+  }
+  const fallbackKey = SCENARIO_CATEGORY_FALLBACK_IMAGE[sc.category] || 'eyeStraight';
+  const origin = IMAGE_ORIGIN_BY_KEY[fallbackKey];
+  return {
+    imageKey: fallbackKey,
+    src: TEXTBOOK_IMAGES[fallbackKey],
+    origin,
+    originLabel: IMAGE_ORIGIN_LABEL[origin],
+    isDedicated: false,
+  };
+}
+
+function resolveHazardMedia(h: HazardScenario): ResolvedScenarioMedia {
+  if (h.imageKey) {
+    const origin = IMAGE_ORIGIN_BY_KEY[h.imageKey];
+    return {
+      imageKey: h.imageKey,
+      src: TEXTBOOK_IMAGES[h.imageKey],
+      origin,
+      originLabel: IMAGE_ORIGIN_LABEL[origin],
+      isDedicated: true,
+      note: h.imageNote,
+    };
+  }
+  const figKey = h.relatedFigureId ? FIGURES[h.relatedFigureId]?.photoKey : undefined;
+  if (figKey) {
+    const origin = IMAGE_ORIGIN_BY_KEY[figKey];
+    return {
+      imageKey: figKey,
+      src: TEXTBOOK_IMAGES[figKey],
+      origin,
+      originLabel: IMAGE_ORIGIN_LABEL[origin],
+      isDedicated: true,
+      note: h.imageNote,
+    };
+  }
+  const fallbackKey = HAZARD_FALLBACK_IMAGE_BY_ID[h.id] || 'seqEmergencyPullover';
+  const origin = IMAGE_ORIGIN_BY_KEY[fallbackKey];
+  return {
+    imageKey: fallbackKey,
+    src: TEXTBOOK_IMAGES[fallbackKey],
+    origin,
+    originLabel: IMAGE_ORIGIN_LABEL[origin],
+    isDedicated: false,
+  };
+}
 
 interface SituationsHubViewProps {
   scenarioAnswers: Record<string, number>;
@@ -211,8 +300,7 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                 Bảng kiểm soát 33 tình huống giao thông bắt buộc (Nhóm 6)
               </h2>
               <span className="text-xs text-slate-600 tabular-nums">
-                {MANDATORY_SITUATIONS_33.filter((s) => s.status === 'diagram-ready').length} đã có sơ đồ từ trên cao ·{' '}
-                {MANDATORY_SITUATIONS_33.filter((s) => s.status === 'pending-images').length} chờ lượt ảnh Nhóm 6
+                {MANDATORY_SITUATIONS_33.filter((s) => s.status === 'diagram-ready').length}/{MANDATORY_SITUATIONS_33.length} đã có ảnh & sơ đồ từ trên cao
               </span>
             </div>
             <div className="overflow-x-auto">
@@ -247,7 +335,7 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                             row.status === 'diagram-ready' ? 'text-guide-700' : 'text-slate-500'
                           }`}
                         >
-                          {row.status === 'diagram-ready' ? 'Có sơ đồ Góc 4' : 'Chờ ảnh Nhóm 6'}
+                          {row.status === 'diagram-ready' ? 'Đã có ảnh & sơ đồ' : 'Đang bổ sung'}
                         </span>
                       </td>
                       <td className="py-2.5 px-3 text-slate-700 leading-relaxed">{row.keyAction}</td>
@@ -439,8 +527,8 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                   </div>
                 </div>
 
-                {/* Minh họa trung thực: ảnh thật nếu khớp, không thì mô tả chữ + shotBrief */}
-                {activeScenario.figureId ? (
+                {/* Minh họa trung thực kèm nhãn nguồn ảnh thật / ảnh mô phỏng AI */}
+                {activeScenario.figureId && FIGURES[activeScenario.figureId]?.photoKey ? (
                   <div className="space-y-2">
                     <TechnicalDiagram figureId={activeScenario.figureId} compact />
                     <p className="text-[11px] text-slate-500">
@@ -448,15 +536,44 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                     </p>
                   </div>
                 ) : (
-                  <div className="p-4 bg-slate-50 border border-dashed border-slate-300 rounded-md flex gap-3 items-start">
-                    <Camera className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-                    <div className="text-xs leading-relaxed text-slate-600">
-                      <div className="font-semibold text-navy-900 mb-0.5">
-                        Ô chờ ảnh chụp thực tế (không dùng ảnh giả hoặc SVG thay thế)
-                      </div>
-                      <div>{activeScenario.shotBrief}</div>
-                    </div>
-                  </div>
+                  (() => {
+                    const media = resolveScenarioMedia(activeScenario);
+                    return (
+                      <figure className="overflow-hidden rounded-md border border-slate-200 bg-slate-50">
+                        <div className="relative bg-slate-900">
+                          <img
+                            src={media.src}
+                            alt={activeScenario.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-56 sm:h-64 object-cover"
+                          />
+                          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[11px] font-semibold shadow-sm ${
+                                media.origin === 'real-photo'
+                                  ? 'bg-pass-700 text-white'
+                                  : 'bg-guide-700 text-white'
+                              }`}
+                            >
+                              {media.originLabel}
+                            </span>
+                            {!media.isDedicated && (
+                              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-navy-900/85 text-white shadow-sm">
+                                Ảnh minh họa chủ đề · {activeScenario.category}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <figcaption className="px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-600 border-t border-slate-200">
+                          <span className="font-semibold text-navy-900">Bối cảnh mô tả: </span>
+                          {activeScenario.shotBrief}
+                          {media.note && (
+                            <span className="block mt-1 text-safety-700">{media.note}</span>
+                          )}
+                        </figcaption>
+                      </figure>
+                    );
+                  })()
                 )}
 
                 {/* Bối cảnh 2 dòng rõ ràng */}
@@ -569,20 +686,39 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
           <div className="space-y-3">
             {filteredHazards.map((h) => {
               const isOpen = expandedHazardId === h.id;
+              const media = resolveHazardMedia(h);
               return (
                 <article key={h.id} className="bg-white border border-slate-200 rounded-md overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setExpandedHazardId(isOpen ? null : h.id)}
-                    className="w-full text-left px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 cursor-pointer"
+                    className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 cursor-pointer"
                   >
-                    <div className="flex items-baseline gap-3 min-w-0">
-                      <span className="font-mono text-xs font-bold text-safety-600 tabular-nums shrink-0">
-                        G.{String(h.order).padStart(2, '0')}
-                      </span>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={media.src}
+                        alt={h.title}
+                        referrerPolicy="no-referrer"
+                        className="w-20 h-12 object-cover rounded border border-slate-200 shrink-0 bg-slate-100"
+                      />
                       <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-navy-900">{h.title}</h3>
-                        <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">{h.context}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-bold text-safety-600 tabular-nums shrink-0">
+                            G.{String(h.order).padStart(2, '0')}
+                          </span>
+                          <span
+                            className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                              media.origin === 'real-photo'
+                                ? 'bg-pass-50 text-pass-700'
+                                : 'bg-guide-50 text-guide-700'
+                            }`}
+                          >
+                            {media.originLabel}
+                            {!media.isDedicated ? ' · chủ đề' : ''}
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-bold text-navy-900 mt-0.5">{h.title}</h3>
+                        <p className="text-xs text-slate-600 line-clamp-1">{h.context}</p>
                       </div>
                     </div>
                     {isOpen ? (
@@ -593,7 +729,38 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-2 border-t border-slate-100 space-y-4 text-xs leading-relaxed">
+                    <div className="px-5 pb-5 pt-3 border-t border-slate-100 space-y-4 text-xs leading-relaxed">
+                      <figure className="overflow-hidden rounded border border-slate-200 bg-slate-50">
+                        <div className="relative bg-slate-900">
+                          <img
+                            src={media.src}
+                            alt={h.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-56 sm:h-64 object-cover"
+                          />
+                          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[11px] font-semibold shadow-sm ${
+                                media.origin === 'real-photo'
+                                  ? 'bg-pass-700 text-white'
+                                  : 'bg-guide-700 text-white'
+                              }`}
+                            >
+                              {media.originLabel}
+                            </span>
+                            {!media.isDedicated && (
+                              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-navy-900/85 text-white shadow-sm">
+                                Ảnh minh họa tạm · chờ ảnh riêng
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {media.note && (
+                          <figcaption className="px-3.5 py-2 text-[11px] text-safety-700 border-t border-slate-200">
+                            {media.note}
+                          </figcaption>
+                        )}
+                      </figure>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div className="p-3 bg-slate-50 border border-slate-200 rounded">
                           <div className="font-bold text-navy-900 mb-1">1. Bối cảnh</div>
@@ -756,23 +923,41 @@ export const PartGPrintSheet: React.FC = () => (
       Lưu ý an toàn: Không tự thử nghiệm tình huống nguy hiểm trên đường công cộng; mọi bài tập khó phải thực hiện cùng giáo viên ở khu vực an toàn.
     </p>
     <div className="space-y-3">
-      {HAZARD_SCENARIOS_30.map((h) => (
-        <div key={h.id} className="p-2.5 border border-slate-300 rounded text-[7.9pt] leading-snug print-avoid-break">
-          <div className="font-bold text-[9pt] text-navy-900 mb-1">
-            G.{String(h.order).padStart(2, '0')} — {h.title}
+      {HAZARD_SCENARIOS_30.map((h) => {
+        const media = resolveHazardMedia(h);
+        return (
+          <div key={h.id} className="p-2.5 border border-slate-300 rounded text-[7.9pt] leading-snug print-avoid-break">
+            <div className="flex gap-3 items-start">
+              <div className="w-28 shrink-0">
+                <img
+                  src={media.src}
+                  alt={h.title}
+                  referrerPolicy="no-referrer"
+                  className="w-28 h-[68px] object-cover rounded border border-slate-200"
+                />
+                <div className="text-[6.2pt] text-slate-500 mt-0.5 text-center leading-tight">
+                  {media.originLabel}{!media.isDedicated ? ' (chủ đề)' : ''}
+                </div>
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-bold text-[9pt] text-navy-900 mb-1">
+                  G.{String(h.order).padStart(2, '0')} — {h.title}
+                </div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                  <div><strong>Bối cảnh:</strong> {h.context}</div>
+                  <div><strong>Rủi ro chính:</strong> {h.mainRisk}</div>
+                  <div><strong>Dấu hiệu sớm:</strong> {h.earlySigns.join('; ')}</div>
+                  <div><strong>Xử lý ngay:</strong> {h.immediateActions.join(' → ')}</div>
+                  <div className="text-safety-700"><strong>Không được làm:</strong> {h.neverDo.join('; ')}</div>
+                  <div><strong>Bảo vệ người khác:</strong> {h.protectOthers}</div>
+                  <div><strong>Phòng ngừa:</strong> {h.prevention}</div>
+                  <div><strong>Luyện an toàn:</strong> {h.safeDrillWithInstructor}</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-            <div><strong>Bối cảnh:</strong> {h.context}</div>
-            <div><strong>Rủi ro chính:</strong> {h.mainRisk}</div>
-            <div><strong>Dấu hiệu sớm:</strong> {h.earlySigns.join('; ')}</div>
-            <div><strong>Xử lý ngay:</strong> {h.immediateActions.join(' → ')}</div>
-            <div className="text-safety-700"><strong>Không được làm:</strong> {h.neverDo.join('; ')}</div>
-            <div><strong>Bảo vệ người khác:</strong> {h.protectOthers}</div>
-            <div><strong>Phòng ngừa:</strong> {h.prevention}</div>
-            <div><strong>Luyện an toàn:</strong> {h.safeDrillWithInstructor}</div>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </div>
 );
@@ -814,28 +999,46 @@ export const PartIPrintSheet: React.FC<{ includeAnswers: boolean }> = ({ include
       Phần I: Bộ 150 tình huống luyện tập thực tế (10 nhóm)
     </h2>
     <div className="space-y-2">
-      {INTERACTIVE_SCENARIOS_150.map((sc) => (
-        <div key={sc.id} className="p-2 border border-slate-300 rounded text-[7.6pt] leading-snug print-avoid-break">
-          <div className="font-bold text-navy-900">
-            #{String(sc.order).padStart(3, '0')} [{sc.category} · {sc.difficulty}] {sc.title}
-          </div>
-          <div className="text-slate-600 mt-0.5">
-            {sc.egoPosition} {sc.surroundings}
-          </div>
-          <div className="font-medium mt-0.5">{sc.question}</div>
-          <div className="grid grid-cols-2 gap-x-3 mt-0.5 text-slate-700">
-            {sc.options.map((opt, idx) => (
-              <div key={idx}>{['A', 'B', 'C', 'D'][idx]}. {opt}</div>
-            ))}
-          </div>
-          {includeAnswers && (
-            <div className="mt-1 text-pass-700">
-              <strong>Đáp án {['A', 'B', 'C', 'D'][sc.correctIndex]}:</strong> {sc.explanation}{' '}
-              <span className="text-navy-900">({sc.memoryTip})</span>
+      {INTERACTIVE_SCENARIOS_150.map((sc) => {
+        const media = resolveScenarioMedia(sc);
+        return (
+          <div key={sc.id} className="p-2 border border-slate-300 rounded text-[7.6pt] leading-snug print-avoid-break">
+            <div className="flex gap-2.5 items-start">
+              <div className="w-24 shrink-0">
+                <img
+                  src={media.src}
+                  alt={sc.title}
+                  referrerPolicy="no-referrer"
+                  className="w-24 h-[58px] object-cover rounded border border-slate-200"
+                />
+                <div className="text-[6pt] text-slate-500 mt-0.5 text-center leading-tight">
+                  {media.originLabel}{!media.isDedicated ? ' (chủ đề)' : ''}
+                </div>
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-bold text-navy-900">
+                  #{String(sc.order).padStart(3, '0')} [{sc.category} · {sc.difficulty}] {sc.title}
+                </div>
+                <div className="text-slate-600 mt-0.5">
+                  {sc.egoPosition} {sc.surroundings}
+                </div>
+                <div className="font-medium mt-0.5">{sc.question}</div>
+                <div className="grid grid-cols-2 gap-x-3 mt-0.5 text-slate-700">
+                  {sc.options.map((opt, idx) => (
+                    <div key={idx}>{['A', 'B', 'C', 'D'][idx]}. {opt}</div>
+                  ))}
+                </div>
+                {includeAnswers && (
+                  <div className="mt-1 text-pass-700">
+                    <strong>Đáp án {['A', 'B', 'C', 'D'][sc.correctIndex]}:</strong> {sc.explanation}{' '}
+                    <span className="text-navy-900">({sc.memoryTip})</span>
+                  </div>
+                )}
+              </div>
             </div>
-          )}
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </div>
   </div>
 );

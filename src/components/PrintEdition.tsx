@@ -18,7 +18,12 @@ import {
   TRAFFIC_SIGNS,
 } from '../data/curriculum';
 import { FIGURES_LIST } from '../data/figures';
-import { TEXTBOOK_IMAGES } from '../data/assets';
+import {
+  IMAGE_ORIGIN_BY_KEY,
+  IMAGE_ORIGIN_LABEL,
+  TEXTBOOK_IMAGES,
+  TextbookImageKey,
+} from '../data/assets';
 import { TechnicalDiagram } from './diagrams/TechnicalDiagram';
 import { RealAlignmentPrintSheet } from './RealAlignmentGallery';
 import { AlignmentTipsPrintSheet } from './AlignmentTipsHandbook';
@@ -38,6 +43,10 @@ const LAMP_COLOR_HEX: Record<string, string> = {
   green: '#047857',
   blue: '#0369A1',
 };
+
+const ALL_IMG_KEYS = Object.keys(TEXTBOOK_IMAGES) as TextbookImageKey[];
+const REAL_PHOTO_COUNT = ALL_IMG_KEYS.filter((k) => IMAGE_ORIGIN_BY_KEY[k] === 'real-photo').length;
+const AI_SIM_COUNT = ALL_IMG_KEYS.filter((k) => IMAGE_ORIGIN_BY_KEY[k] === 'ai-simulated').length;
 
 interface PrintEditionProps {
   scope: PrintScope;
@@ -415,6 +424,7 @@ export const PrintEdition: React.FC<PrintEditionProps> = ({
             <img
               src={TEXTBOOK_IMAGES.coverYard}
               alt="Xe sedan số sàn đời cũ trên sân tập lái Việt Nam"
+              referrerPolicy="no-referrer"
               className="w-full h-[135mm] object-cover"
             />
           </div>
@@ -439,7 +449,7 @@ export const PrintEdition: React.FC<PrintEditionProps> = ({
               Lời giới thiệu & Hướng dẫn sử dụng giáo trình
             </h2>
             <p className="text-[10pt] leading-relaxed text-slate-800 mb-2">
-              Bộ giáo trình này được biên soạn dành riêng cho người trưởng thành hoàn toàn mới (tham chiếu người lái nam cao khoảng 1,75 m), thực hành trên các dòng <strong>xe ô tô số sàn phổ thông</strong> — thường gặp xe sedan đời cũ tại các trung tâm dạy lái Việt Nam. Giáo trình loại bỏ hoàn toàn hình vẽ giả lập và ảnh quảng cáo sai phối cảnh, chỉ giữ các ảnh chụp thật đã kiểm duyệt cùng ô chờ ảnh có hướng dẫn chụp rõ ràng.
+              Bộ giáo trình này được biên soạn dành riêng cho người trưởng thành hoàn toàn mới (tham chiếu người lái nam cao khoảng 1,75 m), thực hành trên các dòng <strong>xe ô tô số sàn phổ thông</strong> — thường gặp xe sedan đời cũ tại các trung tâm dạy lái Việt Nam. Giáo trình kết hợp <strong>{REAL_PHOTO_COUNT} ảnh chụp thực tế</strong> đã kiểm duyệt, <strong>{AI_SIM_COUNT} ảnh mô phỏng AI</strong> đã kiểm duyệt cấu tạo (luôn gắn rõ nhãn nguồn) cùng <strong>20 sơ đồ kỹ thuật từ trên cao</strong>.
             </p>
             <p className="text-[10pt] leading-relaxed text-slate-800">
               <strong>Lưu ý an toàn quan trọng:</strong> Tuyệt đối không tự lái xe trên đường công cộng khi chưa được cấp giấy phép lái xe hạng B hợp lệ. Các bài thực hành trên đường dốc, đường đông, mưa ngập hoặc tình huống nguy hiểm phải được thực hiện cùng giáo viên hướng dẫn.
@@ -464,18 +474,25 @@ export const PrintEdition: React.FC<PrintEditionProps> = ({
 
           <div>
             <h2 className="text-[14pt] font-bold text-navy-900 border-b border-slate-300 pb-1.5 mb-2">
-              Danh mục ảnh chụp thực tế & Ô chờ ảnh bổ sung (Loại A · B · C · D)
+              Danh mục hình ảnh minh họa giáo trình ({FIGURES_LIST.length} mục · Loại A · B · C · D)
             </h2>
             <div className="grid grid-cols-1 gap-0.5 text-[8.6pt]">
-              {FIGURES_LIST.map((f) => (
-                <div key={f.id} className="flex justify-between py-0.5 border-b border-slate-100">
-                  <span>
-                    <strong className="font-mono text-safety-600 mr-1.5">{f.code}:</strong>
-                    {f.title}
-                  </span>
-                  <span className="text-slate-500 shrink-0 ml-2">Chương {f.chapterNumber}</span>
-                </div>
-              ))}
+              {FIGURES_LIST.map((f) => {
+                const originLabel = f.photoKey
+                  ? IMAGE_ORIGIN_LABEL[IMAGE_ORIGIN_BY_KEY[f.photoKey]]
+                  : 'Chưa có ảnh';
+                return (
+                  <div key={f.id} className="flex justify-between py-0.5 border-b border-slate-100">
+                    <span>
+                      <strong className="font-mono text-safety-600 mr-1.5">{f.code}:</strong>
+                      {f.title}
+                    </span>
+                    <span className="text-slate-500 shrink-0 ml-2">
+                      Loại {f.viewType} · {originLabel} · Ch.{f.chapterNumber}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

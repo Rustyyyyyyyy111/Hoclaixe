@@ -526,7 +526,7 @@ export const PART_A_CHAPTERS: Chapter[] = [
           'Nhìn TRƯỚC khi vào khe: ước lượng bề rộng trống bằng 1,5 lần bề rộng đầu xe. Trong lúc đi qua khe: tập trung vào góc cản trước và mép gương ngoài hai bên. Sau khi gương qua cột: kiểm tra thân sau/lốp sau trong gương.',
         realExample:
           'Đi qua đoạn đường có 2 hàng ô tô đỗ đối xứng, khe hở chỉ còn khoảng 2,4 m. Tài xế hạ tốc xuống số 1 (5–8 km/h), canh mép trái cách xe đỗ bên trái ~20 cm rồi liếc gương phải thấy dư ~20 cm nên đi qua gọn gàng không va chạm.',
-        figureIds: ['fig-5-narrow-gap', 'fig-5-gate-entry', 'fig-5-gate-entry'],
+        figureIds: ['fig-5-narrow-gap', 'fig-5-gate-entry'],
         steps: [
           'Dừng hoặc giảm tốc sâu trước khi lọt vào khe hẹp/cổng.',
           'Ước lượng trực quan xem khe trống có lớn hơn bề rộng xe kèm 2 gương tối thiểu 40–50 cm không.',

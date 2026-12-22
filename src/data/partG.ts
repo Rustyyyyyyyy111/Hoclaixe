@@ -117,6 +117,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Không lấn sang dòng xe đối diện hay vỉa hè.',
     prevention: 'Giảm tốc độ trước khi vào khúc cua đường ướt, vệt cát sỏi xây dựng và nắp thép công trình trời mưa.',
     safeDrillWithInstructor: 'Chỉ luyện kỹ năng kiểm soát độ bám trên sân trơn chuyên dụng với giáo viên — tuyệt đối không tự thử trên đường phố.',
+    imageKey: 'hzSkidWetRoad',
   },
   {
     id: 'hz-09',
@@ -130,6 +131,8 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Bật đèn cảnh báo, đặt tam giác phản quang/vật cảnh báo cách sau xe an toàn (nhất là ban đêm/đường trường), cho mọi người rời khỏi xe ra phía ngoài lan can an toàn.',
     prevention: 'Kiểm tra gai lốp, vết phồng/nứt thành lốp và áp suất lốp đúng tem định kỳ trước mỗi chuyến đi xa.',
     safeDrillWithInstructor: 'Tập nắm giữ vô lăng 9h–3h và thực hành thao tác thay lốp dự phòng/kích xe đúng điểm chịu lực tại sân.',
+    imageKey: 'hzFlatTireHighway',
+    imageNote: 'Ảnh mô phỏng AI minh họa lốp trước phải xẹp và bật đèn cảnh báo (ngoài thực tế hãy đưa xe vào hẳn lề rộng sau hộ lan, tránh dừng sát làn xe máy).',
   },
   {
     id: 'hz-10',
@@ -143,6 +146,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Bật đèn cảnh báo khẩn cấp, bấm còi liên tục báo hiệu cho xe phía trước và người đi đường tránh ra.',
     prevention: 'Đổ đèo bằng số thấp và phanh ngắt quãng; kiểm tra dầu phanh, má phanh định kỳ tại xưởng uy tín.',
     safeDrillWithInstructor: 'Tập cảm giác phanh động cơ từng số và cách kéo phanh tay từ tốn có giữ nút ở tốc độ rất thấp trên sân vắng.',
+    imageKey: 'hzBrakeFadeSmoke',
   },
   {
     id: 'hz-11',
@@ -156,6 +160,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Bật đèn cảnh báo khẩn cấp và còi cảnh báo khi đang điều xe tấp lề.',
     prevention: 'Cố định chắc chắn thảm lót sàn có móc gài, không chồng hai lớp thảm, không để chai nước dưới sàn ghế lái.',
     safeDrillWithInstructor: 'Tập phản xạ “Đạp côn + Đẩy cần số về N” không cần nhìn khi giáo viên hô tình huống giả định lúc xe đỗ.',
+    imageKey: 'hzMatJamThreePedals',
   },
   {
     id: 'hz-12',
@@ -169,6 +174,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Đèn cảnh báo giúp các xe khác biết ngay xe bạn đang có sự cố thay vì cố ý đứng chặn.',
     prevention: 'Thành thạo điểm bắt côn và không vội vàng phóng theo đèn vừa chuyển xanh.',
     safeDrillWithInstructor: 'Luyện kịch bản “tắt máy giả định – bật hazard – côn – đề – thoát đi” dưới 5 giây trong sân tập.',
+    imageKey: 'figIntersection',
   },
   {
     id: 'hz-13',
@@ -196,6 +202,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Cảnh báo các xe khác phía sau không đi tiếp vào vùng ngập sâu.',
     prevention: 'Không vượt qua đoạn ngập cao quá nửa bánh xe sedan; tắt A/C và đi chậm số 1 nếu ngập nông.',
     safeDrillWithInstructor: 'Ghi nhớ quy trình nhận diện điểm cao/thấp đường phố hay ngập quanh khu vực sinh sống.',
+    imageKey: 'seqFloodedRoadKnee',
   },
   {
     id: 'hz-15',
@@ -251,6 +258,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Bật đèn cảnh báo nhắc xe sau giảm tốc; không dừng đột ngột ngay giữa làn đường cao tốc/quốc lộ để nhặt đồ rơi.',
     prevention: 'Giữ tầm nhìn xa và không bám sát đuôi xe tải chở vật liệu xây dựng không che bạt kín.',
     safeDrillWithInstructor: 'Tập kỹ năng quét gương đồng thời khi giảm tốc trên đoạn đường thẳng rộng.',
+    imageKey: 'hzFallenCargoRoad',
   },
   {
     id: 'hz-19',
@@ -264,6 +272,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Tránh gây tai nạn liên hoàn cho xe sau và người dân hai bên đường.',
     prevention: 'Giảm tốc độ qua đường làng, khu chăn thả, đặc biệt chập tối khi mắt khó phân biệt động vật sẫm màu.',
     safeDrillWithInstructor: 'Thảo luận quyết định ưu tiên “phanh thẳng thay vì đánh lái né” khi chạy đường trường cùng giáo viên.',
+    imageKey: 'hzCattleCrossing',
   },
   {
     id: 'hz-20',
@@ -277,6 +286,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Giảm tốc để kịp dừng nếu có xe đạp/người đi bộ ở mép phải sau vùng lóa.',
     prevention: 'Giữ sạch cả mặt trong và mặt ngoài kính lái; kiểm tra cần gạt mưa tốt; dùng lẫy chống chói gương chiếu hậu trong xe.',
     safeDrillWithInstructor: 'Tập định hướng theo vạch kẻ phải trong 1 buổi chạy tối cùng giáo viên.',
+    imageKey: 'seqNightGlare',
   },
   {
     id: 'hz-21',
@@ -290,6 +300,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Nếu tầm nhìn dưới 5–10 m không thể đi tiếp, tấp hẳn ra bãi rộng ngoài lề đường và bật đèn cảnh báo.',
     prevention: 'Xem dự báo thời tiết trước chuyến đi đèo, mang theo khăn sạch và kiểm tra gạt mưa/sấy kính.',
     safeDrillWithInstructor: 'Nhận biết vị trí công tắc đèn sương mù và sấy kính trước khi rời sân.',
+    imageKey: 'hzThickFogPass',
   },
   {
     id: 'hz-22',
@@ -303,6 +314,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Đứng xa đầu xe, bật đèn cảnh báo và đặt vật cảnh báo nếu dừng ven quốc lộ.',
     prevention: 'Kiểm tra mực nước làm mát, dây curoa và quạt két nước định kỳ trước khi đi xa hoặc leo đèo.',
     safeDrillWithInstructor: 'Chỉ nhận diện chính xác bình nước làm mát phụ và đèn nhiệt độ trên táp-lô khi máy nguội.',
+    imageKey: 'hzEngineOverheatSteam',
   },
   {
     id: 'hz-23',
@@ -316,6 +328,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Đặt cảnh báo đủ xa sau xe và đưa người trên xe đứng phía sau dải hộ lan an toàn.',
     prevention: 'Tập thói quen đổ xăng khi kim còn khoảng **1/4 bình**, không đợi cạn đáy (cặn bẩn và nóng bơm xăng).',
     safeDrillWithInstructor: 'Ghi nhớ hướng mũi tên nhỏ cạnh biểu tượng trụ xăng trên táp-lô để biết nắp bình xăng nằm bên trái hay phải.',
+    imageKey: 'hzFuelTriangleBehind',
   },
   {
     id: 'hz-24',
@@ -329,6 +342,8 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Đừng dừng giữa làn xe chạy để ngó bánh xe.',
     prevention: 'Kiểm tra ngoại quan lốp và bảo dưỡng hệ thống lái/cân bằng động bánh xe định kỳ.',
     safeDrillWithInstructor: 'Nhận biết dấu hiệu cơ bản của lốp non/phồng và cách kiểm tra ốc bánh khi xe đỗ.',
+    imageKey: 'hzTireBulgeInspect',
+    imageNote: 'Ảnh mô phỏng AI minh họa kiểm tra vết phồng thành lốp phía trước sau khi đã đưa xe vào bãi đỗ phẳng an toàn.',
   },
   {
     id: 'hz-25',
@@ -342,6 +357,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Bật đèn cảnh báo khẩn cấp khi xe buộc phải giảm tốc chậm để tấp lề.',
     prevention: 'Tra cứu và học thuộc nhóm đèn đỏ/vàng ngay từ Chương 15 (Phụ lục đèn cảnh báo táp-lô).',
     safeDrillWithInstructor: 'Quan sát toàn bộ đèn sáng lên khi bật khóa ON trên xe thực hành trước khi đề nổ.',
+    imageKey: 'hzDashboardRedWarnings',
   },
   {
     id: 'hz-26',
@@ -355,6 +371,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Nếu bắt buộc phải tra địa chỉ phức tạp hoặc nghe cuộc gọi quan trọng, tấp vào lề đỗ hợp lệ rồi mới thao tác.',
     prevention: 'Cài sẵn lộ trình bản đồ dẫn đường (bật chỉ dẫn giọng nói) TRƯỚC khi khởi hành; bật chế độ không làm phiền khi lái xe.',
     safeDrillWithInstructor: 'Thực hành bài chỉ nghe hướng dẫn giọng nói mà không nhìn màn hình khi tập lái ngoài phố.',
+    imageKey: 'hzPhoneDriftSameDir',
   },
   {
     id: 'hz-27',
@@ -396,6 +413,7 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Đặt cảnh báo nếu xe chắn ngang làn để ngăn xe khác lao vào hiện trường.',
     prevention: 'Luôn nhường nhịn trong giao thông chật hẹp và trang bị camera hành trình giúp minh bạch tình huống.',
     safeDrillWithInstructor: 'Ôn lại quy trình ứng xử và số điện thoại khẩn cấp (113 Công an, 114 Cứu hỏa, 115 Cấp cứu).',
+    imageKey: 'seqEmergencyPullover',
   },
   {
     id: 'hz-30',
@@ -409,5 +427,6 @@ export const HAZARD_SCENARIOS_30: HazardScenario[] = [
     protectOthers: 'Mạng sống của bạn, hành khách trên xe và người đi đường không thể đánh đổi bằng 20 phút ngủ ngắn.',
     prevention: 'Ngủ đủ giấc trước chuyến đi xa, đặt lịch nghỉ giải lao mỗi 2 giờ hoặc 150 km; hạn chế lái xe từ 01h–05h sáng nếu không quen.',
     safeDrillWithInstructor: 'Lập thói quen đánh giá mức tỉnh táo của bản thân theo thang 1–10 trước khi nhận vô lăng mỗi chuyến đi.',
+    imageKey: 'hzNightRestStopBreak',
   },
 ];

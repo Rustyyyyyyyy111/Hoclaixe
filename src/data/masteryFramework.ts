@@ -472,7 +472,7 @@ export const EXPANSION_ROADMAP_ITEMS: ExpansionBatchItem[] = [
     code: 'Phần I',
     batch: 3,
     title: 'Chế độ học tương tác 150 tình huống thực tế (10 nhóm)',
-    scope: '150 câu tình huống (Đô thị, Đường trường, Giao lộ, Vòng xuyến, Vượt xe, Đường hẹp, Dốc, Ban đêm, Mưa trơn, Khẩn cấp) dùng ảnh thật có sẵn + mô tả chữ & ô chờ ảnh trung thực.',
+    scope: '150 câu tình huống (Đô thị, Đường trường, Giao lộ, Vòng xuyến, Vượt xe, Đường hẹp, Dốc, Ban đêm, Mưa trơn, Khẩn cấp) kèm ảnh minh họa và nhãn nguồn rõ ràng (ảnh chụp thực tế / ảnh mô phỏng AI).',
   },
 ];
 
