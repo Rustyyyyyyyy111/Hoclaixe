@@ -126,7 +126,7 @@ export const STUDY_PLAN_10_WEEKS: WeekPlan[] = [
   },
   {
     week: 8,
-    title: 'Thực chiến giao thông đô thị Việt Nam',
+    title: 'Giao thông đô thị Việt Nam',
     goal: 'Di chuyển điềm tĩnh, an toàn trong đường đông xe máy, vòng xuyến và giao lộ phức tạp.',
     chapterNumbers: [12],
     theoryFocus: 'Quy tắc nhường vòng xuyến, đọc dấu hiệu xe máy tạt đầu, điểm mù xe buýt và xe tải.',

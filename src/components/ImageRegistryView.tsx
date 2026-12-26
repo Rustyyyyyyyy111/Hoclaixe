@@ -33,10 +33,10 @@ export const ImageRegistryView: React.FC<ImageRegistryViewProps> = ({
       <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#0F2942]">
-            Sổ đăng ký & Kiểm duyệt hình ảnh 1–1
+            Sổ đăng ký & Kiểm duyệt hình ảnh
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Ghi nhận trung thực nguồn gốc ảnh (không gắn nhãn &quot;ảnh chụp thật&quot; khi chưa xác minh), các ảnh tạm loại vì lỗi trực quan và thay thế bằng sơ đồ vector chuẩn.
+            Ghi nhận rõ nguồn gốc ảnh (không gắn nhãn &quot;ảnh chụp thật&quot; khi chưa xác minh), các ảnh tạm loại vì lỗi và thay bằng hình minh họa.
           </p>
         </div>
         <button
@@ -63,7 +63,7 @@ export const ImageRegistryView: React.FC<ImageRegistryViewProps> = ({
             <AlertTriangle className="w-5 h-5" />
           )}
           {audit.passed
-            ? 'ĐẠT KIỂM DUYỆT 1–1: 0 ảnh lặp · 0 ảnh tạm loại còn gắn bài · 0 sai lệch'
+            ? 'ĐẠT KIỂM DUYỆT: không ảnh lặp · không sai lệch'
             : `Phát hiện ${audit.duplicateUsages.length} ảnh lặp / ${audit.registryMismatches.length} sai lệch`}
         </div>
         <div className="text-xs sm:text-sm font-mono tabular-nums flex flex-wrap gap-3">
@@ -72,7 +72,7 @@ export const ImageRegistryView: React.FC<ImageRegistryViewProps> = ({
           <span className="text-[#B91C1C]">Tạm loại: {audit.heldOutCount}</span>
           <span>Chưa xác minh chụp thật: {audit.unverifiedPhotoCount}</span>
           <span>Mô phỏng AI: {audit.aiSimulatedCount}</span>
-          <span>Sơ đồ vector: {audit.diagramLessonCount} bài</span>
+          <span>Hình minh họa: {audit.diagramLessonCount} bài</span>
         </div>
       </div>
 
@@ -134,7 +134,7 @@ export const ImageRegistryView: React.FC<ImageRegistryViewProps> = ({
               <th className="px-3 py-2.5">Góc máy</th>
               <th className="px-3 py-2.5">Nguồn</th>
               <th className="px-3 py-2.5">Trạng thái</th>
-              <th className="px-3 py-2.5">Gắn bài (1–1)</th>
+              <th className="px-3 py-2.5">Gắn bài</th>
             </tr>
           </thead>
           <tbody>

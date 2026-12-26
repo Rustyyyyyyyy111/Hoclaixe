@@ -96,7 +96,7 @@ export const AuditReportView: React.FC<AuditReportViewProps> = ({
             {counts['SAI']} bài · {AUDIT_METADATA.heldOutImages} ảnh
           </div>
           <div className="text-xs text-[#991B1B] mt-0.5">
-            +{AUDIT_METADATA.newVectorDiagramsAdded} sơ đồ vector mới
+            +{AUDIT_METADATA.newVectorDiagramsAdded} hình minh họa mới
           </div>
         </div>
         <div className="rounded-xl border border-[#FDBA74] bg-[#FFF7ED] p-3.5">

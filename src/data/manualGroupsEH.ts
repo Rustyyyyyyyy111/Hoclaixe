@@ -374,7 +374,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Ôn tổng hợp các bài sát hạch trên sân tập trước ngày thi cùng giáo viên.',
     imageIds: ['figSahinhOverview'],
     imageCaptions: {
-      figSahinhOverview: 'Mỗi bài sa hình đều rèn trực tiếp một kỹ năng lái thực chiến trên đường thật.',
+      figSahinhOverview: 'Mỗi bài sa hình đều rèn trực tiếp một kỹ năng lái trên đường thật.',
     },
     diagramId: 'sahinh-overview-map',
   },
@@ -679,7 +679,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
     practiceGuide: 'Tập bằng cọc tiêu mô phỏng 2 xe trên sân vắng cùng giáo viên trước khi ghép giữa xe thật.',
     imageIds: ['seqParallelParkV3'],
     imageCaptions: {
-      seqParallelParkV3: 'Góc lùi chéo giúp đuôi xe trắng vào khe trống. (Lưu ý nhỏ: xe đen phía trước đang quay ngược đầu — xem sơ đồ vector chuẩn bên dưới.)',
+      seqParallelParkV3: 'Góc lùi chéo giúp đuôi xe trắng vào khe trống. (Lưu ý nhỏ: xe đen phía trước đang quay ngược đầu — xem hình minh họa bên dưới.)',
     },
     diagramId: 'parallel-park-steps',
   },
@@ -752,7 +752,7 @@ export const LESSONS_E_TO_H: PracticalLesson[] = [
       effectiveDate: 'Hiệu lực 01/01/2025 (kiểm tra 22/12/2026)',
       status: 'verified',
     },
-    safetyDisclaimer: 'Đã gỡ ảnh cũ không khớp nội dung (ảnh chụp người lái cầm điện thoại trong xe mình thay vì tình huống phanh gấp/xe tạt đầu). Xem sơ đồ phản xạ vector ở trên.',
+    safetyDisclaimer: 'Đã gỡ ảnh cũ không khớp nội dung (ảnh chụp người lái cầm điện thoại trong xe mình thay vì tình huống phanh gấp/xe tạt đầu). Xem hình minh họa ở trên.',
   },
   {
     id: 'h-02',

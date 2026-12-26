@@ -19,7 +19,7 @@ export function renderGroupEHPovUpgrades(id: string): React.ReactNode | null {
       return (
         <SplitViewFrame
           povTitle="Trái · Góc nhìn ghế lái giữa dòng xe máy"
-          topTitle="Phải · Vùng đệm an toàn quanh xe (Top-down)"
+          topTitle="Phải · Vùng đệm an toàn quanh xe"
           povCaption="Nhìn xa thẳng trước, giữ tốc độ đều — tuyệt đối không giật lái khi xe máy đi sát hai bên."
           topCaption="Vùng đỏ = hai bên hông dễ va quẹt · Vùng xanh = đệm phanh phía trước."
           povContent={

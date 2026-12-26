@@ -73,7 +73,14 @@ export function renderGroupADCoreSplit(id: string): React.ReactNode | null {
                       showRoadLines
                       horizonY={74}
                       roadFill="#475569"
-                      leftMirrorContent={<rect x={10} y={118} width={18} height={11} rx={2} fill={DC.danger} />}
+                      leftMirrorContent={
+                        <g transform="translate(18, 125) scale(0.45)">
+                          <rect x={-18} y={-12} width={36} height={22} rx={5} fill="#DC2626" stroke="#0F172A" strokeWidth={1.6} />
+                          <path d="M -13 -12 L -9 -22 L 9 -22 L 13 -12 Z" fill="#93C5FD" />
+                          <circle cx={-11} cy={-2} r={3.5} fill="#FEF08A" />
+                          <circle cx={11} cy={-2} r={3.5} fill="#FEF08A" />
+                        </g>
+                      }
                     >
                       <polygon points="82,74 258,74 340,152 0,152" fill="#334155" />
                       <PovSedan x={170} y={96} scale={0.72} bodyColor="#64748B" rear lightsOn />

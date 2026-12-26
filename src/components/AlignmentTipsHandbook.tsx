@@ -51,7 +51,7 @@ export const AlignmentTipsHandbook: React.FC = () => {
           Tổng hợp kinh nghiệm thực tế · {totalTips} mẹo cho xe số sàn phổ thông
         </p>
         <h2 className="text-xl sm:text-2xl font-bold text-navy-900">
-          Cẩm nang mẹo căn xe thực chiến tại Việt Nam
+          Mẹo căn xe trên đường Việt Nam
         </h2>
         <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
           Áp dụng chung cho các dòng xe số sàn phổ thông (nhất là sedan đời cũ tại trường dạy lái). Tuyệt đối không dùng một mốc cố định trên cần gạt mưa cho mọi xe khác nhau.
@@ -152,7 +152,7 @@ export const AlignmentTipsPrintSheet: React.FC = () => (
   <div className="space-y-4">
     <div className="border-b border-slate-300 pb-2">
       <h3 className="text-[13pt] font-bold text-navy-900">
-        Cẩm nang mẹo căn xe thực chiến (xe số sàn phổ thông tại Việt Nam)
+        Mẹo căn xe (xe số sàn phổ thông tại Việt Nam)
       </h3>
       <p className="text-[8.5pt] text-slate-600 mt-0.5">
         Không ép nâng ghế quá cao, không cúi người tìm mép capo phải và không dùng một điểm cố định trên cần gạt mưa cho mọi xe.

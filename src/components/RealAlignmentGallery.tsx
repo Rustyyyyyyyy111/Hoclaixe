@@ -40,7 +40,7 @@ export const RealAlignmentGallery: React.FC<RealAlignmentGalleryProps> = ({
       <div className="px-5 py-4 bg-navy-900 text-white flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className={`${compact ? 'text-sm' : 'text-base'} font-semibold leading-snug`}>
-            Bộ 7 ảnh chụp thực tế đã kiểm duyệt phối cảnh (Loại A · C · D)
+            Bộ 7 ảnh chụp thực tế (Loại A · C · D)
           </h3>
           <p className="text-xs text-slate-300 mt-0.5">
             Đặt máy đúng tầm mắt nam 1,75 m trên xe số sàn đời cũ tại Việt Nam — không phóng đại tầm nhìn, không tự ý làm lộ mép phải capo.
@@ -178,7 +178,7 @@ export const RealAlignmentPrintSheet: React.FC = () => (
   <div className="space-y-4">
     <div className="border-b border-slate-300 pb-2">
       <h3 className="text-[13pt] font-bold text-navy-900">
-        Bộ 7 ảnh chụp thực tế phối cảnh căn xe (Loại A · Loại C · Loại D)
+        Bộ 7 ảnh chụp thực tế căn xe (Loại A · Loại C · Loại D)
       </h3>
       <p className="text-[8.5pt] text-slate-600 mt-0.5">
         Mọi ảnh đều đã qua kiểm duyệt: góc nhìn nam 1,75 m ngồi ghế trái xe số sàn đời cũ, không làm lộ mép phải capo giả tạo. Luôn đối chiếu bằng bài tập đo thực tế trên sân.

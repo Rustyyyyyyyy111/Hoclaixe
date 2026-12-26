@@ -284,7 +284,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Kiểm tra 6 điểm quanh xe trước khi lên lái',
+        'Kiểm tra 6 điểm quanh xe trước khi lên lái',
         118,
         'Đi một vòng ngược chiều kim đồng hồ: lốp non, vật cản gầm, gương gập, đèn nứt, vết rò dầu.',
         (x, y, w, h) => {
@@ -312,7 +312,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Tư thế ngồi chuẩn (khoảng chân & cổ tay 12h)',
+        'Tư thế ngồi chuẩn (khoảng chân & cổ tay 12h)',
         118,
         'Đạp hết côn gối vẫn hơi chùng (~120 độ). Lưng thẳng, cổ tay chạm tự nhiên đỉnh vô lăng 12h.',
         (x, y, w, h) => {
@@ -340,7 +340,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Bố trí 3 bàn đạp & quy tắc chân trái - chân phải',
+        'Bố trí 3 bàn đạp & quy tắc chân trái - chân phải',
         118,
         'Chân TRÁI chỉ dùng CÔN (xong gác bàn nghỉ). Chân PHẢI xoay gót luân phiên giữa PHANH và GA.',
         (x, y, w, h) => {
@@ -365,7 +365,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Hộp số sàn chữ H (số 1-5 và số lùi R)',
+        'Hộp số sàn chữ H (số 1-5 và số lùi R)',
         118,
         'Dừng hẳn xe mới vào số R. Vị trí số R có thể khác tùy hãng xe (kéo lẫy/ấn xuống/bên trái số 1).',
         (x, y, w, h) => {
@@ -397,7 +397,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Phân biệt đèn cảnh báo taplo ĐỎ vs VÀNG',
+        'Phân biệt đèn cảnh báo taplo ĐỎ vs VÀNG',
         96,
         'Đèn ĐỎ = nguy hiểm (dừng kiểm tra sớm). Đèn VÀNG = cần kiểm tra kỹ thuật sớm, không chủ quan bỏ qua.',
         (x, y, w, h) => {
@@ -455,7 +455,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Chu kỳ bò chậm trong dòng tắc đường (số 1)',
+        'Chu kỳ bò chậm trong dòng tắc đường (số 1)',
         96,
         'Không rà côn liên tục giữ xe đứng yên trên dốc — dừng quá 5 giây thì đạp phanh giữ xe (hoặc kéo phanh tay).',
         (x, y, w, h) => {
@@ -491,7 +491,7 @@ export function drawExtendedDiagramPdf(
       return drawStepFramesPdf(
         doc,
         ctx,
-        'SƠ ĐỒ SPLIT-VIEW · Tự hiệu chuẩn 3 điểm căn bằng chai nước / cọc mềm',
+        'Tự hiệu chuẩn 3 điểm căn bằng chai nước / cọc mềm',
         [
           {
             title: 'Khung 1 · Căn tâm bánh TRÁI & bánh PHẢI bằng 2 chai nước rỗng (đường vắng)',
@@ -532,7 +532,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Canh bánh TRÁI giữ đúng làn đường',
         'Đường ngắm màu vàng chỉ là điểm tham chiếu theo ghế lái của riêng bạn; luôn đối chiếu gương trái.',
-        'TRÁI - Góc nhìn từ ghế lái (POV)',
+        'TRÁI - Góc nhìn từ ghế lái',
         'PHẢI - Nhìn từ trên xuống (4 bánh xe)',
         (x, y, w, h) => {
           doc.lineWidth(2.5).strokeColor(P.sight);
@@ -560,13 +560,23 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Tránh xe bên phải: "QUA GƯƠNG LÀ QUA THÂN" (đi thẳng)',
         'Gương là điểm rộng nhất của sedan khi đi thẳng; lách chậm, nhớ kiểm tra cả khi xe đang đánh lái.',
-        'TRÁI - POV ngang hông xe đỗ bên phải',
-        'PHẢI - Độ hở ngang gương phải (Top-down)',
+        'TRÁI - Ngang hông xe đỗ bên phải',
+        'PHẢI - Độ hở ngang gương phải',
         (x, y, w, h) => {
-          doc.roundedRect(x + w * 0.65, y + h * 0.4, 56, 36, 4).fill('#64748B');
-          doc.font('Bold').fontSize(7).fillColor(P.white).text('XE PHẢI', x + w * 0.65, y + h * 0.54, { width: 56, align: 'center', lineBreak: false });
+          const cx = x + w * 0.72;
+          const gy = y + h * 0.62;
+          doc.save().translate(cx, gy);
+          doc.save().fillOpacity(0.4).ellipse(0, 2, 26, 4.5).fill('#020617').restore();
+          doc.roundedRect(-22, -6, 8, 7, 1.5).fill('#0F172A');
+          doc.roundedRect(14, -6, 8, 7, 1.5).fill('#0F172A');
+          doc.roundedRect(-24, -22, 48, 17, 3.5).fillAndStroke('#64748B', '#0F172A');
+          doc.polygon([-17, -22], [-11, -34], [11, -34], [17, -22]).fillAndStroke('#64748B', '#0F172A');
+          doc.polygon([-13, -23], [-9, -31], [9, -31], [13, -23]).fill('#CBD5E1');
+          doc.roundedRect(-21, -17, 7, 4, 1).fill('#B91C1C');
+          doc.roundedRect(14, -17, 7, 4, 1).fill('#B91C1C');
+          doc.restore();
           doc.lineWidth(2).strokeColor(P.safe);
-          doc.moveTo(x + w * 0.63, y + h * 0.42).lineTo(x + w * 0.63, y + h * 0.72).stroke();
+          doc.moveTo(x + w * 0.61, y + h * 0.42).lineTo(x + w * 0.61, y + h * 0.66).stroke();
         },
         (x, y, w, h) => {
           doc.rect(x + 14, y + 6, w - 28, h - 12).fill(P.road);
@@ -585,12 +595,22 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Nhường xe ngược chiều đường hẹp & đường dốc (Điều 17)',
         'Theo Luật 36/2024/QH15: xe xuống dốc phải nhường đường cho xe đang lên dốc; xe gần chỗ tránh nhường trước.',
-        'TRÁI - POV xe đối diện ở đoạn hẹp',
-        'PHẢI - Vị trí né vào hốc rộng (Top-down)',
+        'TRÁI - Xe đối diện ở đoạn hẹp',
+        'PHẢI - Vị trí né vào hốc rộng',
         (x, y, w, h) => {
-          doc.roundedRect(x + w * 0.34, y + h * 0.38, 62, 34, 4).fill(P.danger);
-          doc.font('Bold').fontSize(7).fillColor(P.white).text('NGƯỢC CHIỀU', x + w * 0.34, y + h * 0.52, { width: 62, align: 'center', lineBreak: false });
-          doc.font('Bold').fontSize(7.5).fillColor(P.sight).text('Giảm tốc, né phải!', x + w * 0.52, y + h * 0.24, { width: 95, lineBreak: false });
+          const cx = x + w * 0.46;
+          const gy = y + h * 0.58;
+          doc.save().translate(cx, gy);
+          doc.save().fillOpacity(0.4).ellipse(0, 2, 26, 4.5).fill('#020617').restore();
+          doc.roundedRect(-22, -6, 8, 7, 1.5).fill('#0F172A');
+          doc.roundedRect(14, -6, 8, 7, 1.5).fill('#0F172A');
+          doc.roundedRect(-24, -22, 48, 17, 3.5).fillAndStroke(P.danger, '#0F172A');
+          doc.polygon([-17, -22], [-11, -34], [11, -34], [17, -22]).fillAndStroke(P.danger, '#0F172A');
+          doc.polygon([-13, -23], [-9, -31], [9, -31], [13, -23]).fill('#CBD5E1');
+          doc.roundedRect(-21, -17, 7, 4, 1).fill('#FEF08A');
+          doc.roundedRect(14, -17, 7, 4, 1).fill('#FEF08A');
+          doc.restore();
+          doc.font('Bold').fontSize(7.5).fillColor(P.sight).text('Giảm tốc, né phải!', x + w * 0.54, y + h * 0.24, { width: 95, lineBreak: false });
         },
         (x, y, w, h) => {
           doc.rect(x + 28, y + 6, w - 56, h - 12).fill(P.road);
@@ -606,7 +626,7 @@ export function drawExtendedDiagramPdf(
       return drawStepFramesPdf(
         doc,
         ctx,
-        'SƠ ĐỒ SPLIT-VIEW · Độ cắt cua trong bánh sau & mốc vai / trụ B',
+        'Độ cắt cua trong bánh sau & mốc vai / trụ B',
         [
           {
             title: 'Khung 1 · Tiến thẳng cho tới khi VAI / TRỤ B ngang góc bó vỉa',
@@ -648,8 +668,8 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Rẽ trái mở rộng qua sát tâm giao lộ',
         'Không cắt chéo sớm sang làn ngược chiều; tiến gần tâm giao lộ mới đánh lái mượt về đúng làn.',
-        'TRÁI - POV rẽ trái có trụ A che khuất',
-        'PHẢI - Quỹ đạo ôm qua tâm (Top-down)',
+        'TRÁI - Rẽ trái có trụ A che khuất',
+        'PHẢI - Quỹ đạo ôm qua tâm',
         (x, y, w, h) => {
           doc.polygon([x + 10, y + 10], [x + 48, y + 10], [x + 34, y + h * 0.7], [x + 10, y + h * 0.7]).fill(P.danger);
           doc.font('Bold').fontSize(7).fillColor(P.sight).text('Nghiêng đầu qua trụ A!', x + 48, y + 26, { width: 120 });
@@ -682,7 +702,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Đi giữa dòng xe máy tại Việt Nam',
         'Nhìn xa giữ tốc độ đều và chừa khoảng thoát 2 bên — tuyệt đối không đánh lái né gấp sang làn bên.',
-        'TRÁI - POV xe máy kẹp 2 bên hông',
+        'TRÁI - Xe máy kẹp 2 bên hông',
         'PHẢI - Đệm phanh & vùng hông nguy hiểm',
         (x, y, w, h) => {
           doc.roundedRect(x + w * 0.2, y + h * 0.48, 12, 22, 3).fill(P.safety);
@@ -707,7 +727,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Qua cổng trường / chợ đông (giảm tốc <20 km/h)',
         'Xe đỗ và hàng quán tạo vùng khuất sát mũi xe — luôn đặt sẵn chân chờ bàn phanh.',
-        'TRÁI - POV cổng trường khuất tầm nhìn',
+        'TRÁI - Cổng trường khuất tầm nhìn',
         'PHẢI - Vùng khuất người lao ra bất ngờ',
         (x, y, w, h) => {
           doc.roundedRect(x + w * 0.64, y + h * 0.34, 58, 38, 3).fill('#94A3B8');
@@ -771,7 +791,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Tránh vùng mở cửa xe đỗ & nhường xe buýt rời trạm',
         'Giữ khoảng hở >=1 m cạnh xe đỗ phòng mở cửa bất ngờ; nhường xe buýt bật xi nhan trái rời trạm.',
-        'TRÁI - POV hàng xe đỗ sát lề phải',
+        'TRÁI - Hàng xe đỗ sát lề phải',
         'PHẢI - Vùng mở cửa nguy hiểm',
         (x, y, w, h) => {
           doc.roundedRect(x + w * 0.62, y + h * 0.36, 62, 38, 4).fill('#64748B');
@@ -808,7 +828,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Vạch vàng tim đường vs vạch trắng mũi tên cùng chiều',
+        'Vạch vàng tim đường vs vạch trắng mũi tên cùng chiều',
         96,
         'Chọn đúng làn theo mũi tên từ cách giao lộ 50-100 m; tuyệt đối không đè vạch liền vàng/trắng để chuyển làn.',
         (x, y, w, h) => {
@@ -819,7 +839,7 @@ export function drawExtendedDiagramPdf(
           doc.moveTo(x + 8, y + 60).lineTo(x + w - 8, y + 60).stroke();
           doc.undash();
           doc.font('Bold').fontSize(8.5).fillColor(P.sight).text('VẠCH VÀNG chia 2 chiều ngược nhau (liền: CẤM đè/vượt)', x + 22, y + 16, { width: 420 });
-          doc.font('Bold').fontSize(8.5).fillColor(P.white).text('Làn đi thẳng  |  Vạch TRẮNG chia cùng chiều', x + 22, y + 42, { width: 320 });
+          doc.font('Bold').fontSize(8.5).fillColor(P.white).text('Làn đi thẳng | Vạch TRẮNG chia cùng chiều', x + 22, y + 42, { width: 320 });
           doc.font('Bold').fontSize(8.5).fillColor('#7DD3FC').text('Làn rẽ phải (chọn làn sớm trước ngã tư)', x + 22, y + 66, { width: 320 });
         },
       );
@@ -830,7 +850,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Chạy đêm 18h00-06h00 & tránh xe tải không đèn hậu',
         'Điều 20 Luật 36/2024/QH15: bật đèn chiếu sáng từ 18h00-06h00; tốc độ phải dừng kịp trong tầm đèn.',
-        'TRÁI - POV trong chùm đèn chiếu gần',
+        'TRÁI - Trong chùm đèn chiếu gần',
         'PHẢI - Khoảng dừng trong vùng sáng đèn',
         (x, y, w, h) => {
           doc.polygon([x + w * 0.3, y + h * 0.72], [x + w * 0.7, y + h * 0.72], [x + w * 0.85, y + h * 0.44], [x + w * 0.15, y + h * 0.44]).fill('#FEF08A');
@@ -902,7 +922,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · 3 nguyên tắc vàng khi lùi xe số sàn',
+        '3 nguyên tắc vàng khi lùi xe số sàn',
         96,
         'Đánh lái lùi chậm rãi bằng rà côn nhẹ; dừng hẳn xe mới vào số R.',
         (x, y, w, h) => {
@@ -972,7 +992,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Nhường người đi bộ khi xe làn bên dừng đột ngột',
         'Không vượt mù qua vạch đi bộ khi xe làn bên cạnh đã dừng lại nhường đường (phạt nặng theo NĐ 168/2024).',
-        'TRÁI - POV vạch đi bộ bị che khuất',
+        'TRÁI - Vạch đi bộ bị che khuất',
         'PHẢI - Dừng chờ ngang xe bên cạnh',
         (x, y, w, h) => {
           doc.rect(x + w * 0.18, y + h * 0.4, 46, 32).fill('#64748B');
@@ -995,7 +1015,7 @@ export function drawExtendedDiagramPdf(
         ctx,
         'SPLIT-VIEW · Tránh chói đèn pha đối diện ban đêm',
         'Không nhìn thẳng đèn pha ngược chiều: hạ pha (đèn cốt), giảm ga và nhìn chếch xuống mép vạch phải.',
-        'TRÁI - POV đèn pha chói ngược chiều',
+        'TRÁI - Đèn pha chói ngược chiều',
         'PHẢI - Chuyển điểm nhìn về mép lề phải',
         (x, y, w, h) => {
           doc.circle(x + w * 0.3, y + h * 0.52, 16).fill('#FEF9C3');
@@ -1018,7 +1038,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Mưa lớn, sương mù & khói rơm rạ giảm tầm nhìn',
+        'Mưa lớn, sương mù & khói rơm rạ giảm tầm nhìn',
         96,
         'Tuyệt đối KHÔNG bật đèn pha chiếu xa trong sương/mưa dày vì ánh sáng phản ngược gây lóa mù.',
         (x, y, w, h) => {
@@ -1041,7 +1061,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Phòng & thoát trượt nước (aquaplaning)',
+        'Phòng & thoát trượt nước (aquaplaning)',
         96,
         'Khi vô lăng nhẹ bẫng trên vũng nước: nhả ga từ từ, giữ thẳng lái chờ lốp tự bám lại.',
         (x, y, w, h) => {
@@ -1060,7 +1080,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Mực nước ngập an toàn vs nguy cơ thủy kích',
+        'Mực nước ngập an toàn vs nguy cơ thủy kích',
         106,
         'Chết máy giữa nước sâu: TUYỆT ĐỐI KHÔNG ĐỀ LẠI để tránh cong tay biên (thủy kích).',
         (x, y, w, h) => {
@@ -1111,7 +1131,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Quá nhiệt động cơ (tuyệt đối KHÔNG mở nắp két nóng)',
+        'Quá nhiệt động cơ (tuyệt đối KHÔNG mở nắp két nóng)',
         96,
         'Nhiệt độ nước làm mát đang sôi có áp suất cao — mở nắp sớm sẽ phụt hơi gây bỏng nặng.',
         (x, y, w, h) => {
@@ -1146,7 +1166,7 @@ export function drawExtendedDiagramPdf(
       return drawSimplePanelPdf(
         doc,
         ctx,
-        'SƠ ĐỒ VECTOR · Chu kỳ tỉnh táo & xử lý buồn ngủ đường dài',
+        'Chu kỳ tỉnh táo & xử lý buồn ngủ đường dài',
         96,
         'Cà phê hay mở kính không thay thế được giấc ngủ — buồn ngủ phải vào trạm nghỉ chợp mắt 15-20 phút.',
         (x, y, w, h) => {

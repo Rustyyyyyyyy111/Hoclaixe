@@ -9,7 +9,7 @@ export const PART_D_CHAPTERS: Chapter[] = [
     title: 'Đi qua chợ, trường học và khu dân cư',
     shortTitle: 'Chợ, trường học & khu dân cư',
     group: 'Phần D · Đô thị VN',
-    recommendedWeek: 'Tuần 8 (Thực chiến)',
+    recommendedWeek: 'Tuần 8 (Thực hành đường phố)',
     summary:
       'Phòng ngừa chủ động trước 12 nguy cơ đô thị đặc thù Việt Nam: chợ đông, tan trường, người đi bộ băng ngang, trẻ em chạy ra đường, xe máy dừng đột ngột, mở cửa xe, xe giao hàng, ngược chiều, nhiều ngõ nhỏ và vật nuôi.',
     objectives: [
@@ -126,7 +126,7 @@ export const PART_D_CHAPTERS: Chapter[] = [
     title: 'Đèn đỏ, giao lộ và giao thông đông đúc',
     shortTitle: 'Đèn đỏ & giao lộ',
     group: 'Phần D · Đô thị VN',
-    recommendedWeek: 'Tuần 8 (Thực chiến)',
+    recommendedWeek: 'Tuần 8 (Thực hành đường phố)',
     summary:
       'Dừng trước vạch đèn đỏ, đèn xanh nhưng giao lộ tắc, đèn vàng, đèn hỏng, có CSGT điều khiển, xe sau bấm còi, xe máy len 2 bên, xe nhánh lao ra, rẽ trái/phải, quay đầu, bị chắn lối và nhường xe ưu tiên (Điều 27 Luật 36/2024/QH15).',
     objectives: [
@@ -252,7 +252,7 @@ export const PART_D_CHAPTERS: Chapter[] = [
     title: 'Vòng xuyến và vòng xoay',
     shortTitle: 'Vòng xuyến & vòng xoay',
     group: 'Phần D · Đô thị VN',
-    recommendedWeek: 'Tuần 8 (Thực chiến)',
+    recommendedWeek: 'Tuần 8 (Thực hành đường phố)',
     summary:
       'Phân biệt vòng xuyến có báo hiệu (nhường bên trái), vòng xoay có đèn tín hiệu và nút giao không báo hiệu (nhường bên phải) theo Khoản 2 Điều 22 Luật 36/2024/QH15; chọn làn, bật xi nhan và xử lý khi lỡ lối ra.',
     objectives: [
@@ -372,7 +372,7 @@ export const PART_D_CHAPTERS: Chapter[] = [
     title: 'Kẹt xe và đi chậm bằng xe số sàn',
     shortTitle: 'Kẹt xe & đi chậm',
     group: 'Phần D · Đô thị VN',
-    recommendedWeek: 'Tuần 8 (Thực chiến)',
+    recommendedWeek: 'Tuần 8 (Thực hành đường phố)',
     summary:
       'Đi số 1–2 trong dòng xe chậm, khi nào dùng côn vs nhả hết côn, tránh rà nửa côn kéo dài gây cháy côn, giữ khoảng cách chống xe máy chen, dừng/khởi hành liên tục và khi nào nên giữ nguyên vị trí.',
     objectives: [
@@ -484,7 +484,7 @@ export const PART_D_CHAPTERS: Chapter[] = [
     group: 'Phần D · Đô thị VN',
     recommendedWeek: 'Tuần 8–9',
     summary:
-      'Quy tắc thực chiến qua đường có xe đỗ hai bên, cổng nhà, ngõ cụt, tường sát hai bên, cầu hẹp, lùi vào nhà, quay đầu trong ngõ và kỹ thuật sử dụng người hỗ trợ bên ngoài đúng tín hiệu an toàn.',
+      'Quy tắc qua đường có xe đỗ hai bên, cổng nhà, ngõ cụt, tường sát hai bên, cầu hẹp, lùi vào nhà, quay đầu trong ngõ và kỹ thuật sử dụng người hỗ trợ bên ngoài đúng tín hiệu an toàn.',
     objectives: [
       'Phối hợp an toàn với người hỗ trợ bên ngoài bằng quy ước tay rõ ràng.',
       'Chủ động dừng lại quan sát thay vì cố đi qua khoảng trống không chắc chắn.',

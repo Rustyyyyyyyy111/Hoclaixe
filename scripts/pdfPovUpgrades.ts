@@ -363,8 +363,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/5 · Dừng ngang dốc, bị xe sau bám sát đuôi',
-            povTitle: 'POV ghế lái nhìn dốc lên',
-            topTitle: 'Top-down · Phanh tay giữ xe',
+            povTitle: 'Ghế lái nhìn dốc lên',
+            topTitle: 'Từ trên xuống · Phanh tay giữ xe',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.25, y + h * 0.24], [x + w * 0.75, y + h * 0.24], [x + w * 0.9, y + h * 0.65], [x + w * 0.1, y + h * 0.65]).fill(P.roadLight);
               drawPovSedanPdf(doc, x + w * 0.5, y + h * 0.43, 0.72, '#0369A1', true);
@@ -388,8 +388,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/5 · Tìm điểm bắt côn & mớm ga (chống trôi)',
-            povTitle: 'POV chuẩn bị nhả phanh tay',
-            topTitle: 'Top-down · Lực bám giữ dốc',
+            povTitle: 'Chuẩn bị nhả phanh tay',
+            topTitle: 'Từ trên xuống · Lực bám giữ dốc',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.25, y + h * 0.24], [x + w * 0.75, y + h * 0.24], [x + w * 0.9, y + h * 0.65], [x + w * 0.1, y + h * 0.65]).fill(P.roadLight);
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -414,8 +414,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/5 · Hạ phanh tay dứt khoát & bò lên đỉnh dốc',
-            povTitle: 'POV vượt dốc êm',
-            topTitle: 'Top-down · Thoát xa xe sau',
+            povTitle: 'Vượt dốc êm',
+            topTitle: 'Từ trên xuống · Thoát xa xe sau',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.28, y + h * 0.28], [x + w * 0.72, y + h * 0.28], [x + w * 0.9, y + h * 0.65], [x + w * 0.1, y + h * 0.65]).fill(P.roadLight);
               doc.lineWidth(2.4).strokeColor('#34D399');
@@ -438,8 +438,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 4/5 · Xuống dốc / hầm chung cư hẹp: số thấp & rà phanh nhịp',
-            povTitle: 'POV cửa hầm có vạch giảm tốc',
-            topTitle: 'Top-down · Theo Điều 17 Luật 36/2024',
+            povTitle: 'Cửa hầm có vạch giảm tốc',
+            topTitle: 'Từ trên xuống · Theo Điều 17 Luật 36/2024',
             povFn: (x, y, w, h) => {
               doc.rect(x, y, w, h * 0.65).fill('#334155');
               doc.polygon([x + 14, y + h * 0.25], [x + w - 14, y + h * 0.25], [x + w - 6, y + h * 0.65], [x + 6, y + h * 0.65]).fill('#475569');
@@ -467,8 +467,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 5/5 · Cua gắt đáy hầm chung cư: mở rộng vòng ngoài',
-            povTitle: 'POV gương phải thấy cột góc trong',
-            topTitle: 'Top-down · Tránh cắt cua trong quẹt cột',
+            povTitle: 'Gương phải thấy cột góc trong',
+            topTitle: 'Từ trên xuống · Tránh cắt cua trong quẹt cột',
             povFn: (x, y, w, h) => {
               doc.rect(x, y, w, h * 0.65).fill('#334155');
               doc.polygon([x + 18, y + h * 0.3], [x + w - 12, y + h * 0.3], [x + w - 2, y + h * 0.65], [x + 8, y + h * 0.65]).fill('#475569');
@@ -506,8 +506,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/4 · Đặt 3 chai nước / cọc mềm trên sân vắng',
-            povTitle: 'POV thấy 3 mốc đặt trước xe',
-            topTitle: 'Top-down · Bố trí đúng bề rộng xe',
+            povTitle: 'Thấy 3 mốc đặt trước xe',
+            topTitle: 'Từ trên xuống · Bố trí đúng bề rộng xe',
             povFn: (x, y, w, h) => {
               drawPovBottlePdf(doc, x + w * 0.34, y + h * 0.56, 0.9, '#0284C7');
               drawPovBottlePdf(doc, x + w * 0.5, y + h * 0.45, 0.72, '#DC2626');
@@ -530,8 +530,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/4 · Hiệu chuẩn bánh trước TRÁI',
-            povTitle: 'POV tia ngắm qua chân kính trái',
-            topTitle: 'Top-down · Bánh trái đi đúng tâm chai',
+            povTitle: 'Tia ngắm qua chân kính trái',
+            topTitle: 'Từ trên xuống · Bánh trái đi đúng tâm chai',
             povFn: (x, y, w, h) => {
               drawPovBottlePdf(doc, x + w * 0.34, y + h * 0.58, 0.95, '#0284C7');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -554,8 +554,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/4 · Hiệu chuẩn bánh trước PHẢI',
-            povTitle: 'POV tia ngắm qua khoảng giữa-phải capo',
-            topTitle: 'Top-down · Bánh phải sát chai',
+            povTitle: 'Tia ngắm qua khoảng giữa-phải capo',
+            topTitle: 'Từ trên xuống · Bánh phải sát chai',
             povFn: (x, y, w, h) => {
               drawPovBottlePdf(doc, x + w * 0.67, y + h * 0.58, 0.95, '#059669');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -577,8 +577,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 4/4 · Hiệu chuẩn khoảng dừng mũi xe',
-            povTitle: 'POV vừa khuất đáy chai dưới capo',
-            topTitle: 'Top-down · Vùng mù trước cản trước',
+            povTitle: 'Vừa khuất đáy chai dưới capo',
+            topTitle: 'Từ trên xuống · Vùng mù trước cản trước',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.14, y + h * 0.56, w * 0.72, 2.5).fill('#FACC15');
               drawPovBottlePdf(doc, x + w * 0.5, y + h * 0.56, 0.9, '#DC2626');
@@ -609,8 +609,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/3 · Tránh ổ gà / hố sụt: cho lọt giữa 2 bánh hoặc lách êm',
-            povTitle: 'POV ổ gà nằm phía trước trái',
-            topTitle: 'Top-down · Quỹ đạo né giữ 2 bánh an toàn',
+            povTitle: 'Ổ gà nằm phía trước trái',
+            topTitle: 'Từ trên xuống · Quỹ đạo né giữ 2 bánh an toàn',
             povFn: (x, y, w, h) => {
               drawPovPotholePdf(doc, x + w * 0.36, y + h * 0.54, 14, 4.5);
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -634,8 +634,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/3 · Nắp cống hở / sụt lún bên trái',
-            povTitle: 'POV né hẳn vệt bánh trái khỏi mép cống',
-            topTitle: 'Top-down · Chừa lề an toàn bên trái',
+            povTitle: 'Né hẳn vệt bánh trái khỏi mép cống',
+            topTitle: 'Từ trên xuống · Chừa lề an toàn bên trái',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.26, y + h * 0.5, 18, 6).fillAndStroke('#1E293B', '#EF4444');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -657,8 +657,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/3 · Qua gờ giảm tốc: thẳng lái & giảm tốc trước gờ',
-            povTitle: 'POV vạch gờ giảm tốc vuông góc phía trước',
-            topTitle: 'Top-down · Giảm tốc rồi nhả phanh trước gờ',
+            povTitle: 'Vạch gờ giảm tốc vuông góc phía trước',
+            topTitle: 'Từ trên xuống · Giảm tốc rồi nhả phanh trước gờ',
             povFn: (x, y, w, h) => {
               for (let i = 0; i < 6; i++) {
                 doc.rect(x + w * (0.17 + i * 0.11), y + h * 0.5, w * 0.08, 7).fill(i % 2 === 0 ? '#FACC15' : '#334155');
@@ -689,7 +689,7 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/4 · Đọc ĐÚNG gương phải (so sánh Đúng vs Sai)',
-            povTitle: 'POV có gương phải đúng chiều thực tế',
+            povTitle: 'Có gương phải đúng chiều thực tế',
             topTitle: 'So sánh bố cục gương phải ĐÚNG / SAI',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.72, y + h * 0.37], [x + w * 0.96, y + h * 0.37], [x + w * 0.98, y + h * 0.65], [x + w * 0.84, y + h * 0.65]).fill('#CBD5E1');
@@ -727,8 +727,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/4 · Tránh hố ga / cống rãnh mép phải',
-            povTitle: 'POV gương phải thấy hố ga sát lề',
-            topTitle: 'Top-down · Chừa biên phải >= 30 cm',
+            povTitle: 'Gương phải thấy hố ga sát lề',
+            topTitle: 'Từ trên xuống · Chừa biên phải >= 30 cm',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.72, y + h * 0.37], [x + w * 0.98, y + h * 0.37], [x + w * 0.98, y + h * 0.65], [x + w * 0.84, y + h * 0.65]).fill('#CBD5E1');
               doc.rect(x + w * 0.69, y + h * 0.52, 16, 6).fillAndStroke('#0F172A', P.danger);
@@ -746,8 +746,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/4 · Leo lề cao: tiếp cận CHÉO ~30–45° (KHÔNG vuông góc)',
-            povTitle: 'POV bánh trước phải chạm lề trước',
-            topTitle: 'Top-down · Góc chéo 30–45° an toàn',
+            povTitle: 'Bánh trước phải chạm lề trước',
+            topTitle: 'Từ trên xuống · Góc chéo 30–45° an toàn',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.64, y + h * 0.42], [x + w, y + h * 0.42], [x + w, y + h * 0.65], [x + w * 0.54, y + h * 0.65]).fill('#CBD5E1');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -769,8 +769,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 4/4 · Xuống lề chéo chậm & rà phanh đều',
-            povTitle: 'POV nhìn dốc xuống mặt đường',
-            topTitle: 'Top-down · Từng bánh lăn xuống êm',
+            povTitle: 'Nhìn dốc xuống mặt đường',
+            topTitle: 'Từ trên xuống · Từng bánh lăn xuống êm',
             povFn: (x, y, w, h) => {
               doc.polygon([x + 0, y + h * 0.4], [x + w * 0.48, y + h * 0.4], [x + w * 0.34, y + h * 0.65], [x, y + h * 0.65]).fill('#CBD5E1');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -801,8 +801,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/3 · Tiếp cận thẳng khe hẹp giữa 2 xe đỗ',
-            povTitle: 'POV căn giữa khe hẹp phía trước',
-            topTitle: 'Top-down · Đưa xe thẳng trước khi lọt',
+            povTitle: 'Căn giữa khe hẹp phía trước',
+            topTitle: 'Từ trên xuống · Đưa xe thẳng trước khi lọt',
             povFn: (x, y, w, h) => {
               drawPovSedanPdf(doc, x + w * 0.22, y + h * 0.55, 0.8, '#64748B');
               drawPovSedanPdf(doc, x + w * 0.78, y + h * 0.55, 0.8, '#64748B');
@@ -823,8 +823,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/3 · Đúng khi đi thẳng: "Qua gương là qua thân"',
-            povTitle: 'POV hai gương có khe hở đều',
-            topTitle: 'Top-down · Khe xanh an toàn hai hông',
+            povTitle: 'Hai gương có khe hở đều',
+            topTitle: 'Từ trên xuống · Khe xanh an toàn hai hông',
             povFn: (x, y, w, h) => {
               drawPovSedanPdf(doc, x + w * 0.16, y + h * 0.61, 0.9, '#64748B');
               drawPovSedanPdf(doc, x + w * 0.84, y + h * 0.61, 0.9, '#64748B');
@@ -849,8 +849,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/3 · Ngoại lệ: đang đánh lái cua -> bánh sau cắt trong!',
-            povTitle: 'POV đánh lái sát xe đỗ dễ quẹt hông',
-            topTitle: 'Top-down · Vùng đỏ quẹt hông sau',
+            povTitle: 'Đánh lái sát xe đỗ dễ quẹt hông',
+            topTitle: 'Từ trên xuống · Vùng đỏ quẹt hông sau',
             povFn: (x, y, w, h) => {
               drawPovSedanPdf(doc, x + w * 0.78, y + h * 0.58, 0.88, '#64748B');
               doc.lineWidth(2).strokeColor(P.danger).dash(4, { space: 3 });
@@ -884,8 +884,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/3 · Tránh ô tô ngược chiều đường hẹp bằng',
-            povTitle: 'POV xe đối diện tiến vào đoạn hẹp',
-            topTitle: 'Top-down · Xe có chướng ngại nhường trước',
+            povTitle: 'Xe đối diện tiến vào đoạn hẹp',
+            topTitle: 'Từ trên xuống · Xe có chướng ngại nhường trước',
             povFn: (x, y, w, h) => {
               drawPovSedanPdf(doc, x + w * 0.44, y + h * 0.48, 0.72, '#DC2626', false, true);
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -904,8 +904,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/3 · Đường hẹp có xe máy ngược chiều lấn sang',
-            povTitle: 'POV chừa biên an toàn cho xe máy lách',
-            topTitle: 'Top-down · Không ép sát xe máy vào lề',
+            povTitle: 'Chừa biên an toàn cho xe máy lách',
+            topTitle: 'Từ trên xuống · Không ép sát xe máy vào lề',
             povFn: (x, y, w, h) => {
               drawPovMotorbikePdf(doc, x + w * 0.3, y + h * 0.54, 0.88, '#D95F02');
               drawPovSedanPdf(doc, x + w * 0.78, y + h * 0.52, 0.65, '#64748B');
@@ -924,8 +924,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/3 · Gặp nhau trên đường dốc (Điều 17 Luật 36/2024)',
-            povTitle: 'POV xe ngược chiều đang leo dốc',
-            topTitle: 'Top-down · Xuống dốc PHẢI nhường lên dốc',
+            povTitle: 'Xe ngược chiều đang leo dốc',
+            topTitle: 'Từ trên xuống · Xuống dốc PHẢI nhường lên dốc',
             povFn: (x, y, w, h) => {
               drawPovSedanPdf(doc, x + w * 0.48, y + h * 0.44, 0.75, '#047857', false, true);
             },
@@ -952,8 +952,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/3 · Tiến thẳng chờ vai / trụ B ngang góc cua',
-            povTitle: 'POV nhìn góc vỉa hè qua kính phụ',
-            topTitle: 'Top-down · Chưa đánh lái sớm',
+            povTitle: 'Nhìn góc vỉa hè qua kính phụ',
+            topTitle: 'Từ trên xuống · Chưa đánh lái sớm',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.66, y + h * 0.4], [x + w, y + h * 0.4], [x + w, y + h * 0.65], [x + w * 0.72, y + h * 0.65]).fill('#CBD5E1');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -974,8 +974,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/3 · Đánh lái phải mượt — bánh sau vẫn cách góc an toàn',
-            povTitle: 'POV mũi xe mở vào ngõ mới',
-            topTitle: 'Top-down · Vệt bánh sau cắt nhỏ hơn bánh trước',
+            povTitle: 'Mũi xe mở vào ngõ mới',
+            topTitle: 'Từ trên xuống · Vệt bánh sau cắt nhỏ hơn bánh trước',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.14, y + h * 0.42], [x + w * 0.88, y + h * 0.42], [x + w * 0.96, y + h * 0.65], [x + w * 0.28, y + h * 0.65]).fill(P.roadLight);
               doc.lineWidth(2).strokeColor('#34D399').moveTo(x + w * 0.5, y + h * 0.63).lineTo(x + w * 0.64, y + h * 0.45).stroke();
@@ -995,8 +995,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/3 · Hậu quả đánh lái sớm (SAI): leo lề / quẹt hông phải',
-            povTitle: 'POV mũi xe chéo sát bó vỉa quá sớm',
-            topTitle: 'Top-down · Bánh sau đè thẳng góc vỉa đỏ',
+            povTitle: 'Mũi xe chéo sát bó vỉa quá sớm',
+            topTitle: 'Từ trên xuống · Bánh sau đè thẳng góc vỉa đỏ',
             povFn: (x, y, w, h) => {
               doc.polygon([x + w * 0.56, y + h * 0.46], [x + w, y + h * 0.46], [x + w, y + h * 0.65], [x + w * 0.42, y + h * 0.65]).fill('#CBD5E1');
               doc.lineWidth(2).strokeColor(P.danger).dash(4, { space: 3 });
@@ -1025,8 +1025,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'D-04 · Rẽ trái mở rộng qua sát tâm giao lộ (tránh cắt chéo làn ngược)',
-        'POV ghế lái ôm qua tâm ngã tư',
-        'Top-down · Đường xanh đúng vs đỏ cắt góc',
+        'Ghế lái ôm qua tâm ngã tư',
+        'Từ trên xuống · Đường xanh đúng vs đỏ cắt góc',
         (x, y, w, h) => {
           doc.polygon([x + w * 0.16, y + h * 0.4], [x + w * 0.84, y + h * 0.4], [x + w * 0.96, y + h * 0.65], [x + w * 0.04, y + h * 0.65]).fill(P.roadLight);
           drawPovSedanPdf(doc, x + w * 0.68, y + h * 0.47, 0.56, '#64748B', false, true);
@@ -1064,8 +1064,8 @@ export function drawPovUpgradesPdf(
         [
           {
             header: 'Khung 1/3 · Mở rộng góc ngoài trước khi rẽ vào cổng',
-            povTitle: 'POV nhìn rộng thấy trọn 2 trụ cổng',
-            topTitle: 'Top-down · Tránh ôm sát trụ bên trong',
+            povTitle: 'Nhìn rộng thấy trọn 2 trụ cổng',
+            topTitle: 'Từ trên xuống · Tránh ôm sát trụ bên trong',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.28, y + h * 0.28, 12, h * 0.37).fillAndStroke('#94A3B8', '#0F172A');
               doc.rect(x + w * 0.68, y + h * 0.28, 12, h * 0.37).fillAndStroke('#94A3B8', '#0F172A');
@@ -1088,8 +1088,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/3 · Vào chậm số 1, canh trụ trong qua gương',
-            povTitle: 'POV mũi xe hướng thẳng tâm cổng',
-            topTitle: 'Top-down · Canh cả mũi ngoài lẫn hông trong',
+            povTitle: 'Mũi xe hướng thẳng tâm cổng',
+            topTitle: 'Từ trên xuống · Canh cả mũi ngoài lẫn hông trong',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.2, y + h * 0.28, 13, h * 0.37).fillAndStroke('#94A3B8', '#0F172A');
               doc.rect(x + w * 0.76, y + h * 0.28, 13, h * 0.37).fillAndStroke('#94A3B8', '#0F172A');
@@ -1111,8 +1111,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/3 · Trả thẳng lái ngay khi thân xe song song ngõ',
-            povTitle: 'POV ngõ hẹp cân xứng hai bên gương',
-            topTitle: 'Top-down · Đuôi xe lọt hẳn qua trụ cổng',
+            povTitle: 'Ngõ hẹp cân xứng hai bên gương',
+            topTitle: 'Từ trên xuống · Đuôi xe lọt hẳn qua trụ cổng',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.14, y + h * 0.25, 10, h * 0.4).fill('#94A3B8');
               doc.rect(x + w * 0.86 - 10, y + h * 0.25, 10, h * 0.4).fill('#94A3B8');
@@ -1138,12 +1138,12 @@ export function drawPovUpgradesPdf(
       return drawMultiFramePdf(
         doc,
         ctx,
-        'D-06 · Quay đầu thực chiến: 1 đỏ, 3 đỏ chữ K, phố đông & cấm quay đầu (5 khung)',
+        'D-06 · Quay đầu xe: 1 đỏ, 3 đỏ chữ K, phố đông & cấm quay đầu (5 khung)',
         [
           {
             header: 'Khung 1/5 · Quay đầu 1 đỏ (đường rộng >= 3 làn, vạch đứt)',
-            povTitle: 'POV nhìn thoáng cả 2 chiều trước khi quay',
-            topTitle: 'Top-down · Đánh hết lái 1 vòng mượt',
+            povTitle: 'Nhìn thoáng cả 2 chiều trước khi quay',
+            topTitle: 'Từ trên xuống · Đánh hết lái 1 vòng mượt',
             povFn: (x, y, w, h) => {
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
               doc.moveTo(x + w * 0.52, y + h * 0.64).quadraticCurveTo(x + w * 0.26, y + h * 0.54, x + w * 0.16, y + h * 0.42).stroke();
@@ -1166,8 +1166,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 2/5 · Quay đầu 3 đỏ / chữ K (đường hẹp 2 làn)',
-            povTitle: 'POV dừng hẳn trước mỗi lần đổi số 1 <-> R',
-            topTitle: 'Top-down · Đỏ 1 tiến -> Đỏ 2 lùi -> Đỏ 3 thoát',
+            povTitle: 'Dừng hẳn trước mỗi lần đổi số 1 <-> R',
+            topTitle: 'Từ trên xuống · Đỏ 1 tiến -> Đỏ 2 lùi -> Đỏ 3 thoát',
             povFn: (x, y, w, h) => {
               doc.rect(x + 8, y + h * 0.36, w - 16, 4).fill('#CBD5E1');
               doc.lineWidth(2).strokeColor(P.sight).dash(4, { space: 3 });
@@ -1199,8 +1199,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 3/5 · Quay đầu nơi phố đông / xe máy luồn lách',
-            povTitle: 'POV dừng chờ xe máy thoáng rồi mới nhích',
-            topTitle: 'Top-down · Côn-phanh nhích từng mét',
+            povTitle: 'Dừng chờ xe máy thoáng rồi mới nhích',
+            topTitle: 'Từ trên xuống · Côn-phanh nhích từng mét',
             povFn: (x, y, w, h) => {
               drawPovMotorbikePdf(doc, x + w * 0.28, y + h * 0.56, 0.85, '#D95F02');
               drawPovMotorbikePdf(doc, x + w * 0.72, y + h * 0.56, 0.85, '#0284C7');
@@ -1220,8 +1220,8 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 4/5 · Nơi tầm nhìn bị che khuất: KHÔNG quay — đi tiếp!',
-            povTitle: 'POV khuất sau xe tải / khúc cua / đỉnh dốc',
-            topTitle: 'Top-down · Vùng mù đỏ -> đi tìm chỗ thoáng',
+            povTitle: 'Khuất sau xe tải / khúc cua / đỉnh dốc',
+            topTitle: 'Từ trên xuống · Vùng mù đỏ -> đi tìm chỗ thoáng',
             povFn: (x, y, w, h) => {
               doc.rect(x + w * 0.24, y + h * 0.26, w * 0.52, h * 0.34).fillAndStroke('#475569', '#0F172A');
               doc.lineWidth(2.4).strokeColor(P.danger);
@@ -1243,7 +1243,7 @@ export function drawPovUpgradesPdf(
           },
           {
             header: 'Khung 5/5 · 8 vị trí CẤM quay đầu (Điều 15 Luật 36/2024/QH15)',
-            povTitle: 'POV kiểm tra biển báo & vạch đường',
+            povTitle: 'Kiểm tra biển báo & vạch đường',
             topTitle: 'Bảng kiểm nhanh 8 vị trí cấm quay đầu',
             povFn: (x, y, w, h) => {
               // Biển cấm quay đầu tròn viền đỏ
@@ -1284,8 +1284,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'E-01 · Đi giữa dòng xe máy Việt Nam (vùng đệm 2 hông)',
-        'POV nhìn xa giữa dòng xe máy',
-        'Top-down · Vùng đệm xanh hai bên thân xe',
+        'Nhìn xa giữa dòng xe máy',
+        'Từ trên xuống · Vùng đệm xanh hai bên thân xe',
         (x, y, w, h) => {
           drawPovMotorbikePdf(doc, x + w * 0.25, y + h * 0.56, 0.9, '#D95F02');
           drawPovMotorbikePdf(doc, x + w * 0.76, y + h * 0.56, 0.9, '#0284C7');
@@ -1314,8 +1314,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'E-02 · Qua cổng trường / chợ đông (giảm tốc <20 km/h, thủ phanh)',
-        'POV vùng khuất cạnh xe đỗ ven cổng',
-        'Top-down · Vùng mù đỏ tiềm ẩn người lao ra',
+        'Vùng khuất cạnh xe đỗ ven cổng',
+        'Từ trên xuống · Vùng mù đỏ tiềm ẩn người lao ra',
         (x, y, w, h) => {
           drawPovSedanPdf(doc, x + w * 0.74, y + h * 0.54, 0.85, '#64748B');
           doc.circle(x + w * 0.57, y + h * 0.49, 4.5).fill(P.danger);
@@ -1343,8 +1343,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'E-07 · Tránh vùng mở cửa xe đỗ (>=1 m) & nhường xe buýt rời trạm',
-        'POV xe đỗ ven phải & xe buýt xi nhan',
-        'Top-down · Vùng đỏ cửa mở bất ngờ',
+        'Xe đỗ ven phải & xe buýt xi nhan',
+        'Từ trên xuống · Vùng đỏ cửa mở bất ngờ',
         (x, y, w, h) => {
           drawPovSedanPdf(doc, x + w * 0.78, y + h * 0.58, 0.85, '#64748B');
           doc.rect(x + w * 0.61, y + h * 0.48, 12, 5).fill(P.danger);
@@ -1372,8 +1372,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'E-10 · Chạy đêm 18h00–06h00 & phòng xe tối không đèn hậu',
-        'POV tầm đèn cốt trong đêm tối',
-        'Top-down · Tốc độ phải phanh kịp tầm đèn',
+        'Tầm đèn cốt trong đêm tối',
+        'Từ trên xuống · Tốc độ phải phanh kịp tầm đèn',
         (x, y, w, h) => {
           doc.fillOpacity(0.26);
           doc.polygon([x + w * 0.28, y + h * 0.65], [x + w * 0.72, y + h * 0.65], [x + w * 0.84, y + h * 0.32], [x + w * 0.16, y + h * 0.32]).fill('#FEF08A');
@@ -1401,8 +1401,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'H-02 · Nhường người đi bộ khi xe làn bên dừng đột ngột',
-        'POV xe làn phải dừng trước vạch sọc',
-        'Top-down · CẤM vượt mù qua vạch đi bộ',
+        'Xe làn phải dừng trước vạch sọc',
+        'Từ trên xuống · CẤM vượt mù qua vạch đi bộ',
         (x, y, w, h) => {
           for (let i = 0; i < 6; i++) {
             doc.rect(x + w * (0.16 + i * 0.12), y + h * 0.53, w * 0.08, 7).fill('#F8FAFC');
@@ -1431,8 +1431,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'H-03 · Chống chói đèn pha đối diện bằng cách nhìn mép phải',
-        'POV nhìn chếch xuống vạch lề phải',
-        'Top-down · Tránh nhìn thẳng nguồn pha',
+        'Nhìn chếch xuống vạch lề phải',
+        'Từ trên xuống · Tránh nhìn thẳng nguồn pha',
         (x, y, w, h) => {
           drawPovSedanPdf(doc, x + w * 0.36, y + h * 0.46, 0.74, '#334155', false, true);
           doc.fillOpacity(0.42);
@@ -1461,8 +1461,8 @@ export function drawPovUpgradesPdf(
         doc,
         ctx,
         'H-04 · Mưa lớn, sương mù & khói rơm rạ giảm tầm nhìn',
-        'POV đèn cốt + sương mù (KHÔNG bật pha)',
-        'Top-down · Phanh kịp trong vùng nhìn thấy',
+        'Đèn cốt + sương mù (KHÔNG bật pha)',
+        'Từ trên xuống · Phanh kịp trong vùng nhìn thấy',
         (x, y, w, h) => {
           doc.fillOpacity(0.5);
           doc.rect(x, y, w, h * 0.65).fill('#CBD5E1');

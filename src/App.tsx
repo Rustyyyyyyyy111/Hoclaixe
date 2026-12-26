@@ -1,9 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  BookMarked,
   CheckCircle2,
   ClipboardCheck,
+  Compass,
   FileDown,
   Image as ImageIcon,
+  Layers,
   Menu,
   Search,
   X,
@@ -19,6 +22,9 @@ import {
 import { PracticalLessonView } from './components/PracticalLessonView';
 import { ImageRegistryView } from './components/ImageRegistryView';
 import { AuditReportView } from './components/AuditReportView';
+import { RealWorldScenariosView } from './components/RealWorldScenariosView';
+import { Handbook120View } from './components/Handbook120View';
+import { MasteryKView } from './components/MasteryKView';
 import type { ManualGroupId, PracticalLesson } from './types/manual';
 
 const STORAGE_KEY = 'sosan-practical-manual-v1';
@@ -60,6 +66,9 @@ export function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showRegistry, setShowRegistry] = useState(false);
   const [showAuditReport, setShowAuditReport] = useState(false);
+  const [showScenarios, setShowScenarios] = useState(false);
+  const [showHandbook120, setShowHandbook120] = useState(false);
+  const [showMasteryK, setShowMasteryK] = useState(false);
 
   useEffect(() => {
     try {
@@ -93,6 +102,9 @@ export function App() {
     setActiveLessonId(lesson.id);
     setShowRegistry(false);
     setShowAuditReport(false);
+    setShowScenarios(false);
+    setShowHandbook120(false);
+    setShowMasteryK(false);
     setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -119,7 +131,7 @@ export function App() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm kỹ năng, lỗi, mẹo..."
-            aria-label="Tìm bài học thực chiến"
+            aria-label="Tìm bài học"
             className="w-full pl-8 pr-7 py-2 rounded-lg border border-slate-300 bg-white text-sm text-[#0F2942] placeholder:text-slate-400 focus:outline-none focus:border-[#0369A1]"
           />
           {searchQuery && (
@@ -209,7 +221,7 @@ export function App() {
           MANUAL_GROUPS.map((group) => {
             const lessons = getLessonsByGroup(group.id);
             const isActiveGroup =
-              group.id === activeLesson.groupId && !showRegistry && !showAuditReport;
+              group.id === activeLesson.groupId && !showRegistry && !showAuditReport && !showScenarios;
             const groupDone = lessons.filter((l) => completedIds.includes(l.id)).length;
             return (
               <div key={group.id} className="mb-1">
@@ -270,6 +282,67 @@ export function App() {
             );
           })
         )}
+        <div className="pt-2 mt-2 border-t border-slate-200 space-y-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setShowScenarios(true);
+              setShowHandbook120(false);
+              setShowRegistry(false);
+              setShowAuditReport(false);
+              setDrawerOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`w-full text-left px-2.5 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer transition-colors ${
+              showScenarios
+                ? 'bg-[#0F2942] text-white font-bold'
+                : 'bg-[#FFF7ED] text-[#9A3412] hover:bg-[#FFEDD5] font-semibold'
+            }`}
+          >
+            <Compass className="w-4 h-4 shrink-0" />
+            <span className="text-sm leading-tight">6 nhóm tình huống thực tế</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowHandbook120(true);
+              setShowMasteryK(false);
+              setShowScenarios(false);
+              setShowRegistry(false);
+              setShowAuditReport(false);
+              setDrawerOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`w-full text-left px-2.5 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer transition-colors ${
+              showHandbook120
+                ? 'bg-[#0F2942] text-white font-bold'
+                : 'bg-[#F0F9FF] text-[#075985] hover:bg-[#E0F2FE] font-semibold'
+            }`}
+          >
+            <BookMarked className="w-4 h-4 shrink-0" />
+            <span className="text-sm leading-tight">Cẩm nang 6 chương (120 bài)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowMasteryK(true);
+              setShowHandbook120(false);
+              setShowScenarios(false);
+              setShowRegistry(false);
+              setShowAuditReport(false);
+              setDrawerOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`w-full text-left px-2.5 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer transition-colors ${
+              showMasteryK
+                ? 'bg-[#0F2942] text-white font-bold'
+                : 'bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5] font-semibold'
+            }`}
+          >
+            <Layers className="w-4 h-4 shrink-0" />
+            <span className="text-sm leading-tight">6 chuyên đề K1–K6 (104 bài)</span>
+          </button>
+        </div>
       </nav>
     </div>
   );
@@ -289,10 +362,10 @@ export function App() {
           </button>
           <div className="min-w-0">
             <div className="text-sm sm:text-base font-bold text-[#0F2942] truncate leading-tight">
-              Cẩm Nang Lái Xe Số Sàn Thực Chiến
+              Cẩm Nang Lái Xe Số Sàn
             </div>
             <div className="hidden sm:block text-[11px] text-slate-500 truncate">
-              8 nhóm A–H · Đã đối chiếu luật 2025 · Bản PDF chữ lớn 14–16 pt
+              8 nhóm A–H · Học theo từng bước
             </div>
           </div>
         </div>
@@ -301,10 +374,31 @@ export function App() {
           <button
             type="button"
             onClick={() => {
-              setShowAuditReport((s) => !s);
+              setShowScenarios((s) => !s);
+              setShowHandbook120(false);
+              setShowMasteryK(false);
+              setShowAuditReport(false);
               setShowRegistry(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer whitespace-nowrap shrink-0 ${
+              showScenarios
+                ? 'bg-[#0F2942] border-[#0F2942] text-white'
+                : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <Compass className="w-4 h-4" />
+            <span className="hidden md:inline">Tình huống thực tế</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowAuditReport((s) => !s);
+              setShowRegistry(false);
+              setShowScenarios(false);
+              setShowHandbook120(false);
+              setShowMasteryK(false);
+            }}
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer whitespace-nowrap shrink-0 ${
               showAuditReport
                 ? 'bg-[#E8EFF6] border-[#0F2942] text-[#0F2942]'
                 : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
@@ -318,15 +412,18 @@ export function App() {
             onClick={() => {
               setShowRegistry((s) => !s);
               setShowAuditReport(false);
+              setShowScenarios(false);
+              setShowHandbook120(false);
+              setShowMasteryK(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer whitespace-nowrap shrink-0 ${
               showRegistry
                 ? 'bg-[#E8EFF6] border-[#0F2942] text-[#0F2942]'
                 : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
             }`}
           >
             <ImageIcon className="w-4 h-4" />
-            <span className="hidden sm:inline">Kho ảnh 1–1</span>
+            <span className="hidden sm:inline">Kho ảnh</span>
           </button>
           <a
             href={PDF_URL}
@@ -334,7 +431,7 @@ export function App() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D95F02] text-white text-xs sm:text-sm font-semibold hover:bg-[#B84E00]"
           >
             <FileDown className="w-4 h-4" />
-            <span>Tải PDF chữ lớn</span>
+            <span>Tải PDF</span>
           </a>
         </div>
       </header>
@@ -371,7 +468,108 @@ export function App() {
 
         {/* Vùng đọc chính */}
         <main className="flex-1 min-w-0">
-          {showAuditReport ? (
+          {/* Thanh chuyển phân hệ Tầng 1 */}
+          {!showAuditReport && !showRegistry && (
+            <div className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 overflow-x-auto">
+              <div className="flex items-center gap-1 h-11 min-w-max">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowScenarios(false);
+                    setShowHandbook120(false);
+                    setShowMasteryK(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    !showScenarios && !showHandbook120 && !showMasteryK
+                      ? 'bg-[#0F2942] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  Kỹ năng A–H (67 bài)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowScenarios(true);
+                    setShowHandbook120(false);
+                    setShowMasteryK(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    showScenarios
+                      ? 'bg-[#0F2942] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  Tình huống thực tế (6 nhóm)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowHandbook120(true);
+                    setShowScenarios(false);
+                    setShowMasteryK(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    showHandbook120
+                      ? 'bg-[#0F2942] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  Cẩm nang 6 chương (120 tình huống)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowMasteryK(true);
+                    setShowHandbook120(false);
+                    setShowScenarios(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    showMasteryK
+                      ? 'bg-[#0F2942] text-white'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  6 chuyên đề K1–K6 (104 bài)
+                </button>
+              </div>
+            </div>
+          )}
+
+          {showMasteryK ? (
+            <MasteryKView
+              onClose={() => setShowMasteryK(false)}
+              onJumpToManualLesson={(id) => {
+                const target = getLessonById(id);
+                if (target) handleSelectLesson(target);
+              }}
+              onOpenRealWorld={() => {
+                setShowMasteryK(false);
+                setShowScenarios(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenHandbook120={() => {
+                setShowMasteryK(false);
+                setShowHandbook120(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          ) : showHandbook120 ? (
+            <Handbook120View
+              onClose={() => setShowHandbook120(false)}
+              onOpenManualLesson={(id) => {
+                const target = getLessonById(id);
+                if (target) handleSelectLesson(target);
+              }}
+              onOpenRealWorld={() => {
+                setShowHandbook120(false);
+                setShowScenarios(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          ) : showScenarios ? (
+            <RealWorldScenariosView onClose={() => setShowScenarios(false)} />
+          ) : showAuditReport ? (
             <AuditReportView
               onClose={() => setShowAuditReport(false)}
               onJumpToLesson={(id) => {

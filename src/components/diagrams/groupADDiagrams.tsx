@@ -2,6 +2,7 @@ import React from 'react';
 import {
   DC,
   PovCabinShell,
+  PovSedan,
   SafetyLegend,
   SplitViewFrame,
   StepStripViewer,
@@ -641,9 +642,9 @@ export function renderGroupADDiagram(id: string): React.ReactNode | null {
           dependentNote='Quy tắc "qua gương là qua thân" chỉ đúng khi đi thẳng và không chở hàng nhô ngang.'
           povContent={
             <PovCabinShell showLeftMirror={true} showRightMirror={true}>
-              {/* 2 trụ cổng / xe đỗ 2 bên */}
-              <rect x={28} y={66} width={34} height={82} fill={DC.danger} opacity={0.85} />
-              <rect x={258} y={66} width={34} height={82} fill={DC.danger} opacity={0.85} />
+              {/* 2 xe đỗ 2 bên đường hẹp */}
+              <PovSedan x={54} y={126} scale={0.86} bodyColor="#64748B" rear />
+              <PovSedan x={286} y={126} scale={0.86} bodyColor="#64748B" rear />
               {/* Khe đi thẳng giữa */}
               <line x1={160} y1={94} x2={160} y2={138} stroke="#34D399" strokeWidth={3} strokeDasharray="5 3" />
               <line x1={74} y1={110} x2={160} y2={110} stroke={DC.sight} strokeWidth={2} strokeDasharray="4 3" />

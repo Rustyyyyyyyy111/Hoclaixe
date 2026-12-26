@@ -24,8 +24,8 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'motorbike-sandwich-split':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV ghế lái giữa dòng xe máy"
-          topTitle="PHẢI · Vùng đệm an toàn quanh xe (Top-down)"
+          povTitle="TRÁI · Góc nhìn ghế lái giữa dòng xe máy"
+          topTitle="PHẢI · Vùng đệm an toàn quanh xe"
           povContent={
             <PovCabinShell showLeftMirror showRightMirror>
               {/* Làn đường */}
@@ -77,7 +77,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'school-market-blindzone':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV qua cổng trường / chợ đông"
+          povTitle="TRÁI · Qua cổng trường / chợ đông"
           topTitle="PHẢI · Vùng khuất người lao ra bất ngờ"
           povContent={
             <PovCabinShell showLeftMirror={false} showRightMirror>
@@ -289,7 +289,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'parked-door-bus-split':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV dãy xe đỗ & xe buýt sát lề phải"
+          povTitle="TRÁI · Dãy xe đỗ & xe buýt sát lề phải"
           topTitle="PHẢI · Vùng mở cửa nguy hiểm (1–1,5 m)"
           povContent={
             <PovCabinShell showLeftMirror showRightMirror>
@@ -385,7 +385,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'night-highway-unlit':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV đường tối (18h00–06h00 · Điều 20)"
+          povTitle="TRÁI · Đường tối (18h00–06h00 · Điều 20)"
           topTitle="PHẢI · Vật cản không đèn hậu trong vùng chiếu gần"
           povContent={
             <PovCabinShell skyFill="#0F172A" roadFill="#1E293B" showLeftMirror={false} showRightMirror={false}>
@@ -705,7 +705,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'pedestrian-child-cross':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV vạch đi bộ (xe làn bên dừng đột ngột)"
+          povTitle="TRÁI · Vạch đi bộ (xe làn bên dừng đột ngột)"
           topTitle="PHẢI · Quy tắc nhường người đi bộ (NĐ 168/2024)"
           povContent={
             <PovCabinShell showLeftMirror={false} showRightMirror>
@@ -742,7 +742,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'night-glare-avert':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV tránh chói đèn pha đối diện"
+          povTitle="TRÁI · Tránh chói đèn pha đối diện"
           topTitle="PHẢI · Chuyển điểm nhìn sang mép lề phải"
           povContent={
             <PovCabinShell skyFill="#0F172A" roadFill="#1E293B" showLeftMirror={false} showRightMirror={false}>
@@ -778,7 +778,7 @@ export function renderGroupEHDiagram(id: string): React.ReactNode | null {
     case 'fog-rain-smoke-pov':
       return (
         <SplitViewFrame
-          povTitle="TRÁI · POV mưa lớn / sương mù / khói rơm rạ"
+          povTitle="TRÁI · Mưa lớn / sương mù / khói rơm rạ"
           topTitle="PHẢI · Quy tắc sống còn khi tầm nhìn dưới 50 m"
           povContent={
             <PovCabinShell skyFill="#CBD5E1" roadFill="#64748B" showLeftMirror={false} showRightMirror={false}>

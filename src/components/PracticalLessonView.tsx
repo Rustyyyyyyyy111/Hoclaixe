@@ -184,8 +184,8 @@ export const PracticalLessonView: React.FC<PracticalLessonViewProps> = ({
           >
             <span>
               {showDetailedDiagram
-                ? 'Ẩn sơ đồ POV / Top-down chi tiết'
-                : 'Xem sơ đồ POV / Top-down chi tiết'}
+                ? 'Ẩn hình minh họa chi tiết'
+                : 'Xem hình minh họa chi tiết'}
             </span>
             <ChevronDown
               className={`w-4 h-4 text-slate-500 transition-transform ${

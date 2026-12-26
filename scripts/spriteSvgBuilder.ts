@@ -87,6 +87,12 @@ export const SPRITE_META: Record<SpriteId, { category: SpriteCategory; alt: stri
   pov_night_glare: { category: 'pov', alt: 'Nhìn mép phải tránh chói đèn pha' },
   pov_fog_rain: { category: 'pov', alt: 'Tầm nhìn hạn chế mưa sương khói' },
   pov_flood_check: { category: 'pov', alt: 'Đánh giá mực nước ngập trước khi qua' },
+  pov_truck_blindspot: { category: 'pov', alt: 'Đi song song xe tải lớn và vùng mù bên phải' },
+  pov_oncoming_encroach: { category: 'pov', alt: 'Xe đối diện lấn làn ở khúc cua hoặc vượt ẩu' },
+  pov_blocked_lane: { category: 'pov', alt: 'Làn đường phía trước bị chắn bởi xe đỗ hoặc công trình' },
+  pov_motorbike_cutin: { category: 'pov', alt: 'Xe máy tạt đầu đột ngột từ bên phải' },
+  pov_parking_exit_blind: { category: 'pov', alt: 'Ra khỏi chuồng khi bị 2 xe che tầm nhìn' },
+  pov_bridge_narrow: { category: 'pov', alt: 'Qua cầu hẹp và nắp cống trơn trượt' },
   // Top-down
   top_u_turn_1: { category: 'top', alt: 'Quay đầu 1 đỏ đường rộng' },
   top_u_turn_k: { category: 'top', alt: 'Quay đầu 3 đỏ chữ K đường hẹp' },
@@ -111,6 +117,12 @@ export const SPRITE_META: Record<SpriteId, { category: SpriteCategory; alt: stri
   top_following_gap: { category: 'top', alt: 'Giữ khoảng cách an toàn phía trước' },
   top_speed_bump: { category: 'top', alt: 'Thẳng lái qua gờ giảm tốc' },
   top_railway_5m: { category: 'top', alt: 'Dừng cách ray đường sắt 5 m' },
+  top_uturn_median: { category: 'top', alt: 'Quay đầu chỗ mở dải phân cách' },
+  top_oncoming_truck_wind: { category: 'top', alt: 'Tránh xe tải/container tạo gió và văng nước' },
+  top_lane_blocked_bypass: { category: 'top', alt: 'Vòng tránh xe đỗ hoặc công trình chắn làn' },
+  top_motorbike_roundabout: { category: 'top', alt: 'Xe máy kẹp 2 bên khi vào cua hoặc vòng xuyến' },
+  top_multilane_merge: { category: 'top', alt: 'Chuyển làn nhiều lớp từng bước an toàn' },
+  top_reverse_tight_moto: { category: 'top', alt: 'Lùi vào chỗ hẹp có xe máy chắn góc' },
   // Checks
   check_walkaround: { category: 'check', alt: 'Đi vòng kiểm tra 6 điểm quanh xe' },
   check_seat_posture: { category: 'check', alt: 'Tư thế ngồi chuẩn cổ tay 12 giờ' },
@@ -424,6 +436,45 @@ function povMini(
   `;
 }
 
+/** Xe sedan phối cảnh nhỏ gọn cho POV sprite (có bóng đổ, bánh xe chạm đất, kính, đèn) */
+function povCarMini(
+  cx: number,
+  groundY: number,
+  scale = 1,
+  body = '#64748B',
+  rear = true,
+  lightsOn = false,
+): string {
+  const s = scale;
+  const lamp = rear ? (lightsOn ? '#EF4444' : '#B91C1C') : lightsOn ? '#FEF08A' : '#E2E8F0';
+  return `<g transform="translate(${cx},${groundY}) scale(${s})">
+    <ellipse cx="0" cy="1" rx="20" ry="3.4" fill="${C.dark}" opacity="0.42"/>
+    <rect x="-17" y="-5" width="6.2" height="5.5" rx="1.2" fill="${C.dark}"/>
+    <rect x="10.8" y="-5" width="6.2" height="5.5" rx="1.2" fill="${C.dark}"/>
+    <rect x="-18.5" y="-17.5" width="37" height="13.5" rx="3" fill="${body}" stroke="${C.dark}" stroke-width="0.9"/>
+    <path d="M-13.5,-17.5 L-9,-27 L9,-27 L13.5,-17.5 Z" fill="${body}" stroke="${C.dark}" stroke-width="0.9"/>
+    <path d="M-10.5,-18 L-7.2,-25 L7.2,-25 L10.5,-18 Z" fill="#CBD5E1" opacity="0.88"/>
+    <rect x="-16.5" y="-14" width="6" height="3.2" rx="1" fill="${lamp}"/>
+    <rect x="10.5" y="-14" width="6" height="3.2" rx="1" fill="${lamp}"/>
+    <rect x="-5" y="-11" width="10" height="3.5" rx="0.8" fill="#F8FAFC" opacity="0.9"/>
+  </g>`;
+}
+
+/** Xe van/buýt nhỏ phối cảnh cho góc khuất cổng trường/chợ */
+function povVanMini(cx: number, groundY: number, scale = 1, body = '#64748B'): string {
+  const s = scale;
+  return `<g transform="translate(${cx},${groundY}) scale(${s})">
+    <ellipse cx="0" cy="1" rx="22" ry="3.6" fill="${C.dark}" opacity="0.42"/>
+    <rect x="-18" y="-5.5" width="6.8" height="6" rx="1.2" fill="${C.dark}"/>
+    <rect x="11.2" y="-5.5" width="6.8" height="6" rx="1.2" fill="${C.dark}"/>
+    <rect x="-19" y="-31" width="38" height="26.5" rx="3.5" fill="${body}" stroke="${C.dark}" stroke-width="0.9"/>
+    <rect x="-15.5" y="-27.5" width="31" height="10.5" rx="1.8" fill="#CBD5E1" opacity="0.88"/>
+    <rect x="-16.5" y="-13" width="6" height="3.4" rx="1" fill="#B91C1C"/>
+    <rect x="10.5" y="-13" width="6" height="3.4" rx="1" fill="#B91C1C"/>
+    <rect x="-5" y="-11" width="10" height="3.5" rx="0.8" fill="#F8FAFC" opacity="0.9"/>
+  </g>`;
+}
+
 /** Hàm xuất SVG tĩnh cho từng spriteId */
 export function buildSpriteSvg(id: SpriteId): string {
   switch (id) {
@@ -557,15 +608,15 @@ export function buildSpriteSvg(id: SpriteId): string {
     case 'pov_front_stop_wheels':
       return wrap(
         povMini(
-          `<ellipse cx="80" cy="64" rx="24" ry="3.5" fill="${C.dark}" opacity="0.38"/><rect x="63" y="56" width="6.5" height="8" rx="1.4" fill="${C.dark}"/><rect x="90.5" y="56" width="6.5" height="8" rx="1.4" fill="${C.dark}"/><rect x="60" y="38" width="40" height="19" rx="4" fill="#64748B"/><rect x="66" y="28" width="28" height="11" rx="2.5" fill="#94A3B8"/>`,
+          povCarMini(80, 64, 1.05, '#64748B', true, true),
           `<line x1="48" y1="68" x2="112" y2="68" stroke="${C.green}" stroke-width="2.4" stroke-dasharray="5 3"/>`,
         ),
       );
     case 'pov_hill_tailgate':
       return wrap(
         povMini(
-          `<polygon points="48,30 112,30 136,82 24,82" fill="${C.roadLight}"/><line x1="80" y1="30" x2="80" y2="82" stroke="${C.yellow}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.8"/><rect x="64" y="38" width="32" height="14" rx="3.5" fill="${C.blue}"/><rect x="69" y="30" width="22" height="9" rx="2.5" fill="#93C5FD"/>`,
-          arrow(80, 77, 80, 56, C.green, 3),
+          `<polygon points="48,30 112,30 136,82 24,82" fill="${C.roadLight}"/><line x1="80" y1="30" x2="80" y2="82" stroke="${C.yellow}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.8"/>${povCarMini(80, 56, 0.85, C.blue, true, true)}`,
+          arrow(80, 77, 80, 58, C.green, 3),
           { hideLaneLines: true },
         ),
       );
@@ -586,15 +637,15 @@ export function buildSpriteSvg(id: SpriteId): string {
     case 'pov_narrow_gap':
       return wrap(
         povMini(
-          `<rect x="30" y="42" width="26" height="32" rx="4" fill="#64748B" stroke="${C.dark}" stroke-width="1.1"/><rect x="104" y="42" width="26" height="32" rx="4" fill="#64748B" stroke="${C.dark}" stroke-width="1.1"/>`,
+          `${povCarMini(42, 74, 0.86, '#64748B', true, false)}${povCarMini(118, 74, 0.86, '#64748B', true, false)}`,
           arrow(80, 77, 80, 46, C.green, 3.2),
         ),
       );
     case 'pov_blind_spot_school':
       return wrap(
         povMini(
-          `<rect x="98" y="40" width="32" height="30" rx="4" fill="#64748B"/><circle cx="88" cy="56" r="5" fill="${C.red}"/><rect x="84" y="61" width="8" height="12" rx="2" fill="${C.amber}"/>`,
-          `<line x1="80" y1="78" x2="80" y2="52" stroke="${C.red}" stroke-width="2.6" stroke-dasharray="4 3"/>`,
+          `${povVanMini(112, 73, 0.9, '#64748B')}<ellipse cx="86" cy="73" rx="5.5" ry="1.8" fill="${C.dark}" opacity="0.4"/><circle cx="86" cy="56" r="4.5" fill="${C.red}"/><rect x="82.5" y="60.5" width="7" height="12" rx="2" fill="${C.amber}"/>`,
+          `<line x1="76" y1="78" x2="76" y2="52" stroke="${C.red}" stroke-width="2.6" stroke-dasharray="4 3"/>`,
         ),
       );
     case 'pov_pedestrian_stop':
@@ -607,7 +658,7 @@ export function buildSpriteSvg(id: SpriteId): string {
     case 'pov_night_glare':
       return wrap(
         povMini(
-          `<circle cx="58" cy="47" r="15" fill="${C.yellow}" opacity="0.55"/><circle cx="58" cy="47" r="5" fill="${C.white}"/>`,
+          `<circle cx="58" cy="47" r="15" fill="${C.yellow}" opacity="0.5"/><circle cx="58" cy="47" r="5" fill="${C.white}"/>${povCarMini(58, 59, 0.72, '#334155', false, true)}`,
           arrow(84, 77, 122, 58, C.green, 3.2),
           { sky: '#0F172A', road: '#1E293B' },
         ),
@@ -615,8 +666,8 @@ export function buildSpriteSvg(id: SpriteId): string {
     case 'pov_fog_rain':
       return wrap(
         povMini(
-          `<polygon points="48,80 112,80 128,43 32,43" fill="${C.yellow}" opacity="0.28"/><rect x="65" y="42" width="30" height="14" rx="3" fill="#64748B" opacity="0.7"/>`,
-          arrow(80, 77, 80, 56, C.yellow, 2.8),
+          `<polygon points="48,80 112,80 128,43 32,43" fill="${C.yellow}" opacity="0.24"/>${povCarMini(80, 58, 0.78, '#64748B', true, true)}<rect x="20" y="34" width="120" height="44" fill="#CBD5E1" opacity="0.28"/>`,
+          arrow(80, 77, 80, 58, C.yellow, 2.8),
           { sky: '#94A3B8', road: '#64748B' },
         ),
       );
@@ -625,6 +676,48 @@ export function buildSpriteSvg(id: SpriteId): string {
         povMini(
           `<rect x="0" y="54" width="160" height="30" fill="#38BDF8" opacity="0.78"/><line x1="28" y1="64" x2="132" y2="64" stroke="${C.white}" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="80" y1="36" x2="80" y2="54" stroke="${C.red}" stroke-width="2.4"/>`,
           `<line x1="50" y1="54" x2="110" y2="54" stroke="${C.red}" stroke-width="2.2" stroke-dasharray="4 3"/>`,
+        ),
+      );
+    case 'pov_truck_blindspot':
+      return wrap(
+        povMini(
+          `<polygon points="88,43 134,43 128,74 80,74" fill="${C.red}" opacity="0.24"/>${povVanMini(112, 71, 1.05, '#475569')}`,
+          arrow(64, 76, 64, 48, C.green, 3) + `<line x1="84" y1="74" x2="94" y2="48" stroke="${C.red}" stroke-width="2.2" stroke-dasharray="4 3"/>`,
+        ),
+      );
+    case 'pov_oncoming_encroach':
+      return wrap(
+        povMini(
+          `<circle cx="70" cy="49" r="10" fill="${C.yellow}" opacity="0.35"/>${povCarMini(70, 62, 0.92, C.red, false, true)}`,
+          arrow(90, 77, 118, 60, C.green, 3.2),
+        ),
+      );
+    case 'pov_blocked_lane':
+      return wrap(
+        povMini(
+          `${povCarMini(92, 65, 0.92, '#64748B', true, true)}<polygon points="74,69 78,56 82,69" fill="${C.amber}" stroke="${C.white}" stroke-width="0.6"/>`,
+          `<path d="M84,78 Q70,66 56,50" fill="none" stroke="${C.amber}" stroke-width="3"/>` + arrow(64, 59, 54, 47, C.amber, 3),
+        ),
+      );
+    case 'pov_motorbike_cutin':
+      return wrap(
+        povMini(
+          `<ellipse cx="96" cy="70" rx="8" ry="2.4" fill="${C.dark}" opacity="0.4"/><rect x="93" y="61" width="6" height="9" rx="2" fill="${C.dark}"/><rect x="90" y="51" width="12" height="11" rx="3" fill="${C.amber}" stroke="${C.dark}" stroke-width="0.8"/><circle cx="96" cy="46" r="4.2" fill="${C.navy}"/>` + arrow(112, 58, 80, 62, C.red, 2.8),
+          `<line x1="40" y1="74" x2="120" y2="74" stroke="${C.red}" stroke-width="2.4"/>`,
+        ),
+      );
+    case 'pov_parking_exit_blind':
+      return wrap(
+        povMini(
+          `${povVanMini(42, 73, 0.95, '#64748B')}${povVanMini(118, 73, 0.95, '#475569')}`,
+          arrow(80, 77, 80, 48, C.amber, 3) + arrow(66, 62, 50, 58, C.red, 2.2) + arrow(94, 62, 110, 58, C.red, 2.2),
+        ),
+      );
+    case 'pov_bridge_narrow':
+      return wrap(
+        povMini(
+          `<line x1="36" y1="68" x2="62" y2="43" stroke="#94A3B8" stroke-width="3"/><line x1="124" y1="68" x2="98" y2="43" stroke="#94A3B8" stroke-width="3"/><ellipse cx="92" cy="65" rx="9" ry="3.5" fill="#64748B" stroke="${C.amber}" stroke-width="1.2"/>`,
+          arrow(72, 77, 74, 48, C.green, 3),
         ),
       );
 
@@ -675,6 +768,18 @@ export function buildSpriteSvg(id: SpriteId): string {
       return wrap(`<rect x="28" y="10" width="104" height="100" fill="${C.road}"/><g><rect x="28" y="42" width="20" height="12" fill="${C.yellow}"/><rect x="48" y="42" width="20" height="12" fill="${C.slate}"/><rect x="68" y="42" width="20" height="12" fill="${C.yellow}"/><rect x="88" y="42" width="20" height="12" fill="${C.slate}"/><rect x="108" y="42" width="24" height="12" fill="${C.yellow}"/></g>${miniCar(80, 82, 22, 36, C.green)}`);
     case 'top_railway_5m':
       return wrap(`<rect x="10" y="24" width="140" height="18" fill="#64748B"/><line x1="10" y1="28" x2="150" y2="28" stroke="${C.white}" stroke-width="3"/><line x1="10" y1="38" x2="150" y2="38" stroke="${C.white}" stroke-width="3"/><line x1="30" y1="62" x2="130" y2="62" stroke="${C.red}" stroke-width="3"/>${miniCar(80, 88, 22, 36, C.green)}<line x1="80" y1="44" x2="80" y2="60" stroke="${C.yellow}" stroke-width="2.5"/>`);
+    case 'top_uturn_median':
+      return wrap(`<rect x="12" y="16" width="136" height="88" rx="6" fill="${C.road}"/><rect x="12" y="56" width="46" height="8" fill="#CBD5E1"/><rect x="102" y="56" width="46" height="8" fill="#CBD5E1"/><path d="M36,80 L76,80 Q96,60 76,40 L34,40" fill="none" stroke="${C.green}" stroke-width="4"/>${arrow(48, 40, 28, 40, C.green, 3.5)}${miniCar(46, 80, 18, 28, C.blue, 90)}${miniCar(126, 36, 18, 28, C.red, -90)}`);
+    case 'top_oncoming_truck_wind':
+      return wrap(`<rect x="16" y="10" width="128" height="100" fill="${C.road}"/><line x1="80" y1="10" x2="80" y2="110" stroke="${C.yellow}" stroke-width="2" stroke-dasharray="6 5"/><rect x="34" y="22" width="28" height="54" rx="4" fill="#475569" stroke="${C.dark}" stroke-width="1.5"/>${miniCar(108, 76, 20, 34, C.green)}<path d="M68,42 Q80,50 92,42 M68,62 Q80,70 92,62" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>`);
+    case 'top_lane_blocked_bypass':
+      return wrap(`<rect x="16" y="10" width="128" height="100" fill="${C.road}"/><line x1="80" y1="10" x2="80" y2="110" stroke="${C.yellow}" stroke-width="2" stroke-dasharray="6 5"/>${miniCar(106, 56, 20, 34, '#64748B')}<polygon points="90,74 96,64 102,74" fill="${C.amber}"/><path d="M106,96 Q90,78 68,60 Q64,38 102,22" fill="none" stroke="${C.green}" stroke-width="3.5" stroke-dasharray="5 3"/>${miniCar(106, 94, 18, 28, C.blue)}`);
+    case 'top_motorbike_roundabout':
+      return wrap(`<rect x="12" y="12" width="136" height="96" fill="${C.road}"/><circle cx="80" cy="48" r="24" fill="${C.blue}" opacity="0.85"/>${miniCar(80, 92, 22, 34, C.green)}<circle cx="52" cy="86" r="6" fill="${C.amber}"/><circle cx="108" cy="86" r="6" fill="${C.amber}"/>${arrow(52, 78, 60, 56, C.red, 2.8)}${arrow(108, 78, 100, 56, C.red, 2.8)}`);
+    case 'top_multilane_merge':
+      return wrap(`<rect x="10" y="18" width="140" height="84" rx="6" fill="${C.road}"/><line x1="10" y1="46" x2="150" y2="46" stroke="${C.white}" stroke-width="1.5" stroke-dasharray="6 5"/><line x1="10" y1="74" x2="150" y2="74" stroke="${C.white}" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M24,88 L56,88 Q70,88 76,60 L98,60 Q112,60 120,32 L142,32" fill="none" stroke="${C.green}" stroke-width="3.5"/>${miniCar(36, 88, 16, 26, C.blue, 90)}${miniCar(88, 60, 16, 26, C.amber, 90)}`);
+    case 'top_reverse_tight_moto':
+      return wrap(`<rect x="14" y="12" width="132" height="96" fill="${C.roadLight}"/><rect x="52" y="16" width="56" height="54" fill="none" stroke="${C.green}" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="114" cy="64" r="7" fill="${C.amber}"/><path d="M40,94 Q78,94 80,46" fill="none" stroke="${C.amber}" stroke-width="3.5" stroke-dasharray="5 3"/>${miniCar(80, 44, 22, 36, C.blue)}`);
 
     /* ==================== CHECKS & SAFETY ==================== */
     case 'check_walkaround':

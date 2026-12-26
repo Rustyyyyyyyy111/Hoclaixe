@@ -85,7 +85,7 @@ export const StoryboardStrip: React.FC<{ spec: StoryboardLessonSpec }> = ({ spec
     <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
         <span className="text-sm font-semibold text-[#0F2942]">
-          Storyboard thao tác · {count} khung hành động
+          Các bước thao tác · {count} bước
         </span>
         <span className="text-xs text-slate-500">
           Chi tiết xem mục Cách làm bên dưới

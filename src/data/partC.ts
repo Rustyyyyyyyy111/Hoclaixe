@@ -9,7 +9,7 @@ export const PART_C_CHAPTERS: Chapter[] = [
     title: 'Chuẩn bị trước khi đi đường trường',
     shortTitle: 'Chuẩn bị đường trường',
     group: 'Phần C · Đường trường',
-    recommendedWeek: 'Tuần 8 (Thực chiến)',
+    recommendedWeek: 'Tuần 8 (Thực hành đường phố)',
     summary:
       'Kiểm tra lốp, phanh, dầu/nước làm mát, đèn/gạt mưa/kính, chỉnh ghế gương dây an toàn, xếp hành lý, lập lộ trình, xem thời tiết và nhận biết dấu hiệu xe không đủ điều kiện vận hành.',
     objectives: [

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import {
   computePovLayout,
@@ -82,7 +82,7 @@ export const SplitViewFrame: React.FC<{
   dependentNote?: string;
   legend?: ('safe' | 'danger' | 'sight' | 'path')[];
 }> = ({
-  povTitle = 'Trái · Góc nhìn ghế lái (POV)',
+  povTitle = 'Trái · Góc nhìn ghế lái',
   topTitle = 'Phải · Nhìn từ trên xuống (4 bánh xe)',
   povCaption,
   topCaption,
@@ -136,8 +136,9 @@ export const SplitViewFrame: React.FC<{
  * - TUYỆT ĐỐI KHÔNG chèn chữ dài hay nhãn đè lên gương, cần gạt mưa hay xe phía trước!
  */
 /** Gương chiếu hậu NGOÀI TRÁI — hàm SVG ĐỘC LẬP (tuyệt đối không lật mirror), nằm 100% NGOÀI trụ A */
-const LeftExteriorMirrorSvg: React.FC<{ m: MirrorBox; content?: React.ReactNode }> = ({
+const LeftExteriorMirrorSvg: React.FC<{ m: MirrorBox; clipId: string; content?: React.ReactNode }> = ({
   m,
+  clipId,
   content,
 }) => (
   <g>
@@ -151,11 +152,11 @@ const LeftExteriorMirrorSvg: React.FC<{ m: MirrorBox; content?: React.ReactNode 
       strokeLinejoin="round"
     />
     <defs>
-      <clipPath id="povLeftExtMirrorClip">
+      <clipPath id={clipId}>
         <polygon points={ptsToSvg(m.glassPoly)} />
       </clipPath>
     </defs>
-    <g clipPath="url(#povLeftExtMirrorClip)">
+    <g clipPath={`url(#${clipId})`}>
       <rect
         x={m.glassRect.x - 1}
         y={m.glassRect.y - 1}
@@ -193,8 +194,9 @@ const LeftExteriorMirrorSvg: React.FC<{ m: MirrorBox; content?: React.ReactNode 
 );
 
 /** Gương chiếu hậu NGOÀI PHẢI — hàm SVG ĐỘC LẬP (tuyệt đối không lật mirror), nằm 100% NGOÀI trụ A */
-const RightExteriorMirrorSvg: React.FC<{ m: MirrorBox; content?: React.ReactNode }> = ({
+const RightExteriorMirrorSvg: React.FC<{ m: MirrorBox; clipId: string; content?: React.ReactNode }> = ({
   m,
+  clipId,
   content,
 }) => (
   <g>
@@ -208,11 +210,11 @@ const RightExteriorMirrorSvg: React.FC<{ m: MirrorBox; content?: React.ReactNode
       strokeLinejoin="round"
     />
     <defs>
-      <clipPath id="povRightExtMirrorClip">
+      <clipPath id={clipId}>
         <polygon points={ptsToSvg(m.glassPoly)} />
       </clipPath>
     </defs>
-    <g clipPath="url(#povRightExtMirrorClip)">
+    <g clipPath={`url(#${clipId})`}>
       <rect
         x={m.glassRect.x - 1}
         y={m.glassRect.y - 1}
@@ -276,6 +278,9 @@ export const PovCabinShell: React.FC<{
   showRoadLines = false,
   children,
 }) => {
+  const uid = useId().replace(/:/g, '');
+  const leftClipId = `povLeftExtMirrorClip_${uid}`;
+  const rightClipId = `povRightExtMirrorClip_${uid}`;
   const g = computePovLayout(0, 0, 340, 246, horizonY / 246);
   const wl = g.wheel;
 
@@ -492,8 +497,12 @@ export const PovCabinShell: React.FC<{
       />
 
       {/* 4. Hai gương chiếu hậu NGOÀI trái/phải neo vào chân gương ngoài trụ A (100% NGOÀI kính lái) */}
-      {showLeftMirror && <LeftExteriorMirrorSvg m={g.leftMirror} content={leftMirrorContent} />}
-      {showRightMirror && <RightExteriorMirrorSvg m={g.rightMirror} content={rightMirrorContent} />}
+      {showLeftMirror && (
+        <LeftExteriorMirrorSvg m={g.leftMirror} clipId={leftClipId} content={leftMirrorContent} />
+      )}
+      {showRightMirror && (
+        <RightExteriorMirrorSvg m={g.rightMirror} clipId={rightClipId} content={rightMirrorContent} />
+      )}
 
       {/* 5. Lớp mũi tên & đường dẫn hướng TRÊN CÙNG */}
       {overlayContent}

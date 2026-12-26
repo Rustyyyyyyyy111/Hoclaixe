@@ -779,7 +779,7 @@ export const VISUAL_SEQUENCES: VisualSequence[] = [
     lessonIds: [],
     goal: 'Hiểu quy luật bánh sau luôn đi hẹp hơn bánh trước (cắt cua) để mở đủ góc khi rẽ phải, vào cổng nhà và quay đầu chữ U.',
     status: 'partial',
-    statusNote: 'Đã có 4 sơ đồ kỹ thuật từ trên cao (Góc 4) + 1 ảnh POV mô phỏng AI cảnh giác xe máy sát lề phải',
+    statusNote: 'Đã có 4 sơ đồ kỹ thuật từ trên cao (Góc 4) + 1 ảnh góc nhìn ghế lái mô phỏng AI cảnh giác xe máy sát lề phải',
     topDownDiagramId: 'rightTurn',
     topDownCaption: 'Quy tắc vàng: Bánh sau luôn cắt vòng trong so với vết bánh trước. Khi rẽ phải hoặc vào cổng, tiến đủ sâu mới đánh lái để tránh cạ sườn xe và ép xe máy sát lề.',
     frames: [
@@ -1064,7 +1064,7 @@ export const VISUAL_SEQUENCES: VisualSequence[] = [
     lessonIds: [],
     goal: 'Biết từ bỏ ý định vượt khi tầm nhìn bị xe tải che khuất trong mưa tối và luôn giữ khoảng cách phanh gấp đôi khi mặt đường ướt.',
     status: 'illustrated',
-    statusNote: 'Đã có ảnh POV mô phỏng AI đường mưa tối đã kiểm duyệt + sơ đồ khoảng cách phanh Góc 4',
+    statusNote: 'Đã có ảnh góc nhìn ghế lái mô phỏng AI đường mưa tối đã kiểm duyệt + sơ đồ khoảng cách phanh Góc 4',
     topDownDiagramId: 'wetBrakingDistance',
     topDownCaption: 'Cùng tốc độ 60 km/h, mặt đường ướt khiến quãng đường phanh tăng gần 1,5–2 lần. Hãy giữ quy tắc 4 giây trở lên và hạ tốc độ ngay khi bắt đầu mưa.',
     frames: [

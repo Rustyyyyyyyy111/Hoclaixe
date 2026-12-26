@@ -17,7 +17,17 @@
     
 
       <!-- Lớp 2: Vật thể / tình huống giao thông -->
-      <circle cx="58" cy="47" r="15" fill="#FACC15" opacity="0.55"/><circle cx="58" cy="47" r="5" fill="#FFFFFF"/>
+      <circle cx="58" cy="47" r="15" fill="#FACC15" opacity="0.5"/><circle cx="58" cy="47" r="5" fill="#FFFFFF"/><g transform="translate(58,59) scale(0.72)">
+    <ellipse cx="0" cy="1" rx="20" ry="3.4" fill="#0F172A" opacity="0.42"/>
+    <rect x="-17" y="-5" width="6.2" height="5.5" rx="1.2" fill="#0F172A"/>
+    <rect x="10.8" y="-5" width="6.2" height="5.5" rx="1.2" fill="#0F172A"/>
+    <rect x="-18.5" y="-17.5" width="37" height="13.5" rx="3" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+    <path d="M-13.5,-17.5 L-9,-27 L9,-27 L13.5,-17.5 Z" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+    <path d="M-10.5,-18 L-7.2,-25 L7.2,-25 L10.5,-18 Z" fill="#CBD5E1" opacity="0.88"/>
+    <rect x="-16.5" y="-14" width="6" height="3.2" rx="1" fill="#FEF08A"/>
+    <rect x="10.5" y="-14" width="6" height="3.2" rx="1" fill="#FEF08A"/>
+    <rect x="-5" y="-11" width="10" height="3.5" rx="0.8" fill="#F8FAFC" opacity="0.9"/>
+  </g>
 
       <!-- Lớp 3: Cabin sedan thực tế (tách kính lái trung tâm & 2 kính cửa bên) -->
       <polygon points="0,0 29.4,6.6 20.0,81.4 0,72.6" fill="#0F172A" opacity="0.1"/>

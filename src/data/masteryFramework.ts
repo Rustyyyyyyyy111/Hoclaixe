@@ -63,7 +63,7 @@ export const LEARNING_LEVELS_8: LearningLevel[] = [
     ],
     linkedChapterIds: ['ch-1', 'ch-2', 'ch-3', 'ch-b1', 'ch-b3'],
     exercises: [
-      'Chỉnh ghế – vô lăng – 3 gương chuẩn dưới 60 giây.',
+      'Chỉnh ghế – vô lăng – 3 gương dưới 60 giây.',
       'Bài “côn không ga” nhích tiến – dừng êm trên sân bằng phẳng.',
       'Chu kỳ khởi hành có ga nhẹ → dừng êm → về N kéo phanh tay.',
     ],

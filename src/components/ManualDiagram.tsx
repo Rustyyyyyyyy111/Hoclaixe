@@ -139,7 +139,7 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
       <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
           <div className="text-sm font-semibold text-[#0F2942]">
-            Sơ đồ kỹ thuật vector · Vượt xe 5 giai đoạn (đường hai chiều)
+            Vượt xe 5 giai đoạn (đường hai chiều)
           </div>
           <span className={`text-xs font-semibold px-2 py-0.5 border rounded ${badgeColor}`}>
             {st.statusText}
@@ -281,7 +281,7 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
           </div>
         </div>
         <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200 bg-white">
-          Nguồn: <strong>Sơ đồ kỹ thuật vector</strong> · Hình minh họa nguyên lý chuyển động tương đối (không áp cứng số mét cho mọi tốc độ).
+          Hình minh họa nguyên lý chuyển động tương đối (không áp cứng số mét cho mọi tốc độ).
         </figcaption>
       </figure>
     );
@@ -293,15 +293,15 @@ export const ManualDiagram: React.FC<{ id: ManualDiagramId }> = ({ id }) => {
     <figure className="my-5 rounded-xl border border-slate-200 bg-white overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
         <span className="text-sm font-semibold text-[#0F2942]">
-          Sơ đồ trực quan vector · {DIAGRAM_TITLES[id]}
+          {DIAGRAM_TITLES[id]}
         </span>
         <span className="text-xs font-medium text-slate-500">
-          {extendedNode ? 'Split-view / Từng bước' : 'Minh họa chuẩn'}
+          {extendedNode ? 'Từng bước' : 'Hình minh họa'}
         </span>
       </div>
       <div className="p-4 bg-[#F8FAFC]">{extendedNode ?? renderStaticDiagram(id)}</div>
       <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200 bg-white">
-        Nguồn: <strong>Sơ đồ kỹ thuật vector</strong> · {DIAGRAM_CAPTIONS[id]}
+        {DIAGRAM_CAPTIONS[id]}
       </figcaption>
     </figure>
   );
@@ -342,10 +342,10 @@ const DIAGRAM_TITLES: Record<ManualDiagramId, string> = {
   'right-turn-offtrack': 'Độ cắt cua trong bánh sau & mốc vai/trụ B (3 khung)',
   'left-turn-center': 'Rẽ trái mở rộng ôm qua tâm giao lộ',
   'narrow-gate-turn-2step': 'Rẽ vào cổng/ngõ hẹp vuông góc (3 khung)',
-  'u-turn-3-point': 'Quay đầu thực chiến: 1 đỏ, 3 đỏ chữ K, phố đông & khuất tầm nhìn (5 khung)',
+  'u-turn-3-point': 'Quay đầu xe: 1 đỏ, 3 đỏ chữ K, phố đông & khuất tầm nhìn',
   'avoid-swerve-danger': 'Ưu tiên phanh thẳng thay vì giật lái gấp',
   // Group E (12)
-  'motorbike-sandwich-split': 'Đi giữa dòng xe máy (Split-view + vùng đệm 2 hông)',
+  'motorbike-sandwich-split': 'Đi giữa dòng xe máy (vùng đệm 2 hông)',
   'school-market-blindzone': 'Qua cổng trường / chợ đông: vùng khuất người lao ra',
   'unsigned-yield-right': 'Ngã tư không vòng xuyến — nhường xe bên PHẢI',
   'traffic-light-gridlock': 'Đèn vàng & quy tắc không khóa ngã tư khi đèn xanh',

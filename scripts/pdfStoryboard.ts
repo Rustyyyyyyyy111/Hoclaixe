@@ -160,7 +160,7 @@ function drawMiniCar(doc: PDFKit.PDFDocument, x: number, y: number, w: number, h
 }
 
 /** Vẽ sprite trực tiếp vào PDFKit trong hệ tọa độ ảo 160x120 */
-function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: number, w: number, h: number) {
+export function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: number, w: number, h: number) {
   doc.save();
   doc.translate(x, y);
   doc.scale(w / 160, h / 120);
@@ -327,11 +327,50 @@ function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: n
 
     /* ==================== POV & TOP-DOWN COMPACT VECTORS ==================== */
     default: {
-      // POV & Top-down đồng bộ cùng palette & hình dáng chuẩn
+      // POV & Top-down đồng bộ cùng palette & hình dáng chuẩn (không dùng hình vuông xám trơn)
       if (id.startsWith('pov_')) {
         const isNight = id === 'pov_night_glare';
         const isFog = id === 'pov_fog_rain';
         const isHill = id === 'pov_hill_tailgate';
+
+        const drawPovCarPdf = (
+          cx: number,
+          groundY: number,
+          s = 1,
+          body = '#64748B',
+          rear = true,
+          lightsOn = false,
+        ) => {
+          const lamp = rear ? (lightsOn ? '#EF4444' : '#B91C1C') : lightsOn ? '#FEF08A' : '#E2E8F0';
+          doc.save();
+          doc.translate(cx, groundY);
+          doc.scale(s);
+          doc.save().fillOpacity(0.42).ellipse(0, 1, 20, 3.4).fill(C.dark).restore();
+          doc.roundedRect(-17, -5, 6.2, 5.5, 1.2).fill(C.dark);
+          doc.roundedRect(10.8, -5, 6.2, 5.5, 1.2).fill(C.dark);
+          doc.lineWidth(0.9).roundedRect(-18.5, -17.5, 37, 13.5, 3).fillAndStroke(body, C.dark);
+          doc.lineWidth(0.9).polygon([-13.5, -17.5], [-9, -27], [9, -27], [13.5, -17.5]).fillAndStroke(body, C.dark);
+          doc.save().fillOpacity(0.88).polygon([-10.5, -18], [-7.2, -25], [7.2, -25], [10.5, -18]).fill('#CBD5E1').restore();
+          doc.roundedRect(-16.5, -14, 6, 3.2, 1).fill(lamp);
+          doc.roundedRect(10.5, -14, 6, 3.2, 1).fill(lamp);
+          doc.save().fillOpacity(0.9).roundedRect(-5, -11, 10, 3.5, 0.8).fill('#F8FAFC').restore();
+          doc.restore();
+        };
+
+        const drawPovVanPdf = (cx: number, groundY: number, s = 1, body = '#64748B') => {
+          doc.save();
+          doc.translate(cx, groundY);
+          doc.scale(s);
+          doc.save().fillOpacity(0.42).ellipse(0, 1, 22, 3.6).fill(C.dark).restore();
+          doc.roundedRect(-18, -5.5, 6.8, 6, 1.2).fill(C.dark);
+          doc.roundedRect(11.2, -5.5, 6.8, 6, 1.2).fill(C.dark);
+          doc.lineWidth(0.9).roundedRect(-19, -31, 38, 26.5, 3.5).fillAndStroke(body, C.dark);
+          doc.save().fillOpacity(0.88).roundedRect(-15.5, -27.5, 31, 10.5, 1.8).fill('#CBD5E1').restore();
+          doc.roundedRect(-16.5, -13, 6, 3.4, 1).fill('#B91C1C');
+          doc.roundedRect(10.5, -13, 6, 3.4, 1).fill('#B91C1C');
+          doc.save().fillOpacity(0.9).roundedRect(-5, -11, 10, 3.5, 0.8).fill('#F8FAFC').restore();
+          doc.restore();
+        };
 
         drawRealisticPovCabinPdf(
           doc,
@@ -342,37 +381,62 @@ function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: n
           () => {
             // Lớp 2: Vật thể mặt đường khớp 1–1 tọa độ SVG sprite (x=28..132, y=22..80)
             if (id === 'pov_front_stop_wheels') {
-              doc.ellipse(80, 64, 24, 3.5).fill(C.dark);
-              doc.rect(63, 56, 6.5, 8).fill(C.dark); doc.rect(90.5, 56, 6.5, 8).fill(C.dark);
-              doc.roundedRect(60, 38, 40, 19, 4).fill('#64748B');
-              doc.roundedRect(66, 28, 28, 11, 2.5).fill('#94A3B8');
+              drawPovCarPdf(80, 64, 1.05, '#64748B', true, true);
             } else if (id === 'pov_pothole_avoid') {
               doc.ellipse(60, 66, 13, 5).fillAndStroke(C.dark, C.red);
             } else if (id === 'pov_curb_diagonal') {
               doc.polygon([98, 43], [136, 43], [136, 82], [82, 82]).fill('#CBD5E1');
+              doc.lineWidth(1.6).strokeColor('#94A3B8').moveTo(98, 43).lineTo(82, 82).stroke();
             } else if (id === 'pov_narrow_gap') {
-              doc.roundedRect(30, 42, 26, 32, 4).fill('#64748B'); doc.roundedRect(104, 42, 26, 32, 4).fill('#64748B');
+              drawPovCarPdf(42, 74, 0.86, '#64748B', true, false);
+              drawPovCarPdf(118, 74, 0.86, '#64748B', true, false);
             } else if (id === 'pov_blind_spot_school') {
-              doc.roundedRect(98, 40, 32, 30, 4).fill('#64748B');
-              doc.circle(88, 56, 5).fill(C.red);
-              doc.roundedRect(84, 61, 8, 12, 2).fill(C.amber);
+              drawPovVanPdf(112, 73, 0.9, '#64748B');
+              doc.save().fillOpacity(0.4).ellipse(86, 73, 5.5, 1.8).fill(C.dark).restore();
+              doc.circle(86, 56, 4.5).fill(C.red);
+              doc.roundedRect(82.5, 60.5, 7, 12, 2).fill(C.amber);
             } else if (id === 'pov_pedestrian_stop') {
               for (let i = 0; i < 5; i++) doc.rect(34 + i * 20, 62, 14, 5).fill(C.white);
               doc.circle(76, 48, 4.5).fill(C.red);
               doc.roundedRect(72.5, 52.5, 7, 10, 2).fill(C.red);
             } else if (id === 'pov_night_glare') {
-              doc.circle(58, 47, 15).fill(C.yellow); doc.circle(58, 47, 5).fill(C.white);
+              doc.save().fillOpacity(0.48).circle(58, 47, 15).fill(C.yellow).restore();
+              doc.circle(58, 47, 5).fill(C.white);
+              drawPovCarPdf(58, 59, 0.72, '#334155', false, true);
             } else if (id === 'pov_fog_rain') {
-              doc.polygon([48, 80], [112, 80], [128, 43], [32, 43]).fill(C.yellow);
-              doc.roundedRect(65, 42, 30, 14, 3).fill('#64748B');
+              doc.save().fillOpacity(0.24).polygon([48, 80], [112, 80], [128, 43], [32, 43]).fill(C.yellow).restore();
+              drawPovCarPdf(80, 58, 0.78, '#64748B', true, true);
+              doc.save().fillOpacity(0.28).rect(20, 34, 120, 44).fill('#CBD5E1').restore();
             } else if (id === 'pov_flood_check') {
-              doc.rect(0, 54, 160, 30).fill('#38BDF8');
-              doc.lineWidth(2.2).strokeColor(C.red).moveTo(80, 36).lineTo(80, 54).stroke();
+              doc.save().fillOpacity(0.78).rect(0, 54, 160, 30).fill('#38BDF8').restore();
+              doc.lineWidth(1.2).strokeColor(C.white).dash(5, { space: 4 }).moveTo(28, 64).lineTo(132, 64).stroke(); doc.undash();
+              doc.lineWidth(2.4).strokeColor(C.red).moveTo(80, 36).lineTo(80, 54).stroke();
             } else if (id === 'pov_hill_tailgate') {
               doc.polygon([48, 30], [112, 30], [136, 82], [24, 82]).fill(C.roadLight);
-              doc.lineWidth(1.8).strokeColor(C.yellow).dash(5, { space: 4 }).moveTo(80, 30).lineTo(80, 82).stroke(); doc.undash();
-              doc.roundedRect(64, 38, 32, 14, 3.5).fill(C.blue);
-              doc.roundedRect(69, 30, 22, 9, 2.5).fill('#93C5FD');
+              doc.save().strokeOpacity(0.8).lineWidth(1.8).strokeColor(C.yellow).dash(5, { space: 4 }).moveTo(80, 30).lineTo(80, 82).stroke().restore(); doc.undash();
+              drawPovCarPdf(80, 56, 0.85, C.blue, true, true);
+            } else if (id === 'pov_truck_blindspot') {
+              doc.save().fillOpacity(0.24).polygon([88, 43], [134, 43], [128, 74], [80, 74]).fill(C.red).restore();
+              drawPovVanPdf(112, 71, 1.05, '#475569');
+            } else if (id === 'pov_oncoming_encroach') {
+              doc.save().fillOpacity(0.35).circle(70, 49, 10).fill(C.yellow).restore();
+              drawPovCarPdf(70, 62, 0.92, C.red, false, true);
+            } else if (id === 'pov_blocked_lane') {
+              drawPovCarPdf(92, 65, 0.92, '#64748B', true, true);
+              doc.polygon([74, 69], [78, 56], [82, 69]).fill(C.amber);
+            } else if (id === 'pov_motorbike_cutin') {
+              doc.save().fillOpacity(0.4).ellipse(96, 70, 8, 2.4).fill(C.dark).restore();
+              doc.roundedRect(93, 61, 6, 9, 2).fill(C.dark);
+              doc.roundedRect(90, 51, 12, 11, 3).fill(C.amber);
+              doc.circle(96, 46, 4.2).fill(C.navy);
+              drawArrow(doc, 112, 58, 80, 62, C.red, 2.8);
+            } else if (id === 'pov_parking_exit_blind') {
+              drawPovVanPdf(42, 73, 0.95, '#64748B');
+              drawPovVanPdf(118, 73, 0.95, '#475569');
+            } else if (id === 'pov_bridge_narrow') {
+              doc.lineWidth(3).strokeColor('#94A3B8').moveTo(36, 68).lineTo(62, 43).stroke();
+              doc.lineWidth(3).strokeColor('#94A3B8').moveTo(124, 68).lineTo(98, 43).stroke();
+              doc.ellipse(92, 65, 9, 3.5).fillAndStroke('#64748B', C.amber);
             }
           },
           {
@@ -388,17 +452,32 @@ function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: n
               } else if (id === 'pov_curb_diagonal') {
                 drawArrow(doc, 58, 76, 102, 54, C.green, 3.2);
               } else if (id === 'pov_blind_spot_school') {
-                doc.lineWidth(2.6).strokeColor(C.red).dash(4, { space: 3 }).moveTo(80, 78).lineTo(80, 52).stroke(); doc.undash();
+                doc.lineWidth(2.6).strokeColor(C.red).dash(4, { space: 3 }).moveTo(76, 78).lineTo(76, 52).stroke(); doc.undash();
               } else if (id === 'pov_pedestrian_stop') {
                 doc.lineWidth(2.4).strokeColor(C.red).moveTo(36, 74).lineTo(124, 74).stroke();
               } else if (id === 'pov_night_glare') {
                 drawArrow(doc, 84, 77, 122, 58, C.green, 3.2);
               } else if (id === 'pov_fog_rain') {
-                drawArrow(doc, 80, 77, 80, 56, C.yellow, 2.8);
+                drawArrow(doc, 80, 77, 80, 58, C.yellow, 2.8);
               } else if (id === 'pov_flood_check') {
                 doc.lineWidth(2.2).strokeColor(C.red).dash(4, { space: 3 }).moveTo(50, 54).lineTo(110, 54).stroke(); doc.undash();
               } else if (id === 'pov_hill_tailgate') {
-                drawArrow(doc, 80, 77, 80, 56, C.green, 3);
+                drawArrow(doc, 80, 77, 80, 58, C.green, 3);
+              } else if (id === 'pov_truck_blindspot') {
+                drawArrow(doc, 64, 76, 64, 48, C.green, 3);
+                doc.lineWidth(2.2).strokeColor(C.red).dash(4, { space: 3 }).moveTo(84, 74).lineTo(94, 48).stroke(); doc.undash();
+              } else if (id === 'pov_oncoming_encroach') {
+                drawArrow(doc, 90, 77, 118, 60, C.green, 3.2);
+              } else if (id === 'pov_blocked_lane') {
+                drawArrow(doc, 82, 76, 54, 48, C.amber, 3);
+              } else if (id === 'pov_motorbike_cutin') {
+                doc.lineWidth(2.4).strokeColor(C.red).moveTo(40, 74).lineTo(120, 74).stroke();
+              } else if (id === 'pov_parking_exit_blind') {
+                drawArrow(doc, 80, 77, 80, 48, C.amber, 3);
+                drawArrow(doc, 66, 62, 50, 58, C.red, 2.2);
+                drawArrow(doc, 94, 62, 110, 58, C.red, 2.2);
+              } else if (id === 'pov_bridge_narrow') {
+                drawArrow(doc, 72, 77, 74, 48, C.green, 3);
               } else {
                 drawArrow(doc, 80, 77, 80, 46, C.green, 3.2);
               }
@@ -482,6 +561,37 @@ function drawSpriteVector(doc: PDFKit.PDFDocument, id: SpriteId, x: number, y: n
           doc.rect(14, 26, 132, 16).fill('#64748B');
           doc.lineWidth(2.5).strokeColor(C.red).moveTo(28, 62).lineTo(132, 62).stroke();
           drawMiniCar(doc, 80, 86, 20, 32, C.green);
+        } else if (id === 'top_uturn_median') {
+          doc.rect(14, 56, 44, 8).fill('#CBD5E1'); doc.rect(102, 56, 44, 8).fill('#CBD5E1');
+          doc.lineWidth(3.5).strokeColor(C.green).moveTo(36, 80).lineTo(74, 80).quadraticCurveTo(96, 60, 74, 40).lineTo(34, 40).stroke();
+          drawMiniCar(doc, 46, 80, 16, 26, C.blue, 90); drawMiniCar(doc, 124, 36, 16, 26, C.red, -90);
+        } else if (id === 'top_oncoming_truck_wind') {
+          doc.lineWidth(2).strokeColor(C.yellow).dash(5, { space: 4 }).moveTo(80, 14).lineTo(80, 106).stroke(); doc.undash();
+          doc.roundedRect(34, 24, 28, 52, 4).fill('#475569');
+          drawMiniCar(doc, 108, 76, 18, 30, C.green);
+          doc.lineWidth(2).strokeColor('#38BDF8').dash(3, { space: 3 }).moveTo(68, 44).lineTo(94, 44).stroke(); doc.undash();
+          doc.lineWidth(2).strokeColor('#38BDF8').dash(3, { space: 3 }).moveTo(68, 64).lineTo(94, 64).stroke(); doc.undash();
+        } else if (id === 'top_lane_blocked_bypass') {
+          doc.lineWidth(2).strokeColor(C.yellow).dash(5, { space: 4 }).moveTo(80, 14).lineTo(80, 106).stroke(); doc.undash();
+          drawMiniCar(doc, 106, 56, 18, 30, '#64748B');
+          doc.polygon([90, 74], [96, 64], [102, 74]).fill(C.amber);
+          doc.lineWidth(3).strokeColor(C.green).dash(4, { space: 3 }).moveTo(106, 94).lineTo(66, 60).lineTo(102, 24).stroke(); doc.undash();
+          drawMiniCar(doc, 106, 92, 16, 26, C.blue);
+        } else if (id === 'top_motorbike_roundabout') {
+          doc.circle(80, 48, 22).fill(C.blue);
+          drawMiniCar(doc, 80, 92, 20, 32, C.green);
+          doc.circle(52, 86, 5.5).fill(C.amber); doc.circle(108, 86, 5.5).fill(C.amber);
+          drawArrow(doc, 52, 78, 60, 56, C.red, 2.5); drawArrow(doc, 108, 78, 100, 56, C.red, 2.5);
+        } else if (id === 'top_multilane_merge') {
+          doc.lineWidth(1.5).strokeColor(C.white).dash(5, { space: 4 }).moveTo(14, 46).lineTo(146, 46).stroke(); doc.undash();
+          doc.lineWidth(1.5).strokeColor(C.white).dash(5, { space: 4 }).moveTo(14, 74).lineTo(146, 74).stroke(); doc.undash();
+          doc.lineWidth(3).strokeColor(C.green).moveTo(24, 88).lineTo(56, 88).lineTo(76, 60).lineTo(98, 60).lineTo(120, 32).lineTo(142, 32).stroke();
+          drawMiniCar(doc, 36, 88, 15, 24, C.blue, 90); drawMiniCar(doc, 88, 60, 15, 24, C.amber, 90);
+        } else if (id === 'top_reverse_tight_moto') {
+          doc.rect(52, 18, 56, 52).lineWidth(2).dash(4, { space: 3 }).stroke(C.green); doc.undash();
+          doc.circle(114, 64, 6.5).fill(C.amber);
+          doc.lineWidth(3).strokeColor(C.amber).dash(4, { space: 3 }).moveTo(40, 92).quadraticCurveTo(78, 92, 80, 48).stroke(); doc.undash();
+          drawMiniCar(doc, 80, 46, 20, 32, C.blue);
         } else {
           drawMiniCar(doc, 80, 60, 22, 36, C.blue);
         }
@@ -518,7 +628,7 @@ export function drawStoryboardPdf(
   doc.roundedRect(mx, startY, cw, totalH, 6).fillAndStroke(C.white, C.border);
   doc.rect(mx, startY, cw, 22).fill(C.bg);
   doc.font('Bold').fontSize(9).fillColor(C.navy).text(
-    cleanText(`STORYBOARD THAO TÁC · ${n} khung hành động`),
+    cleanText(`CÁC BƯỚC THAO TÁC · ${n} bước`),
     mx + 10,
     startY + 6,
     { width: cw - 150, lineBreak: false },

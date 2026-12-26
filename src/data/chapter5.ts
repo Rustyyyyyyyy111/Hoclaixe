@@ -7,7 +7,7 @@ export const CHAPTER_5: Chapter = {
   shortTitle: 'Kỹ thuật căn xe',
   group: 'Căn xe',
   recommendedWeek: 'Tuần 3–4',
-  summary: '19 bài học thực chiến kèm bộ 7 ảnh chụp thực tế đã kiểm duyệt (Loại A, C, D — người lái nam cao 1,75 m ngồi xe số sàn đời cũ), ảnh mô phỏng AI & sơ đồ kỹ thuật đã kiểm duyệt, cẩm nang mẹo căn xe không cần thấy capo và 10 bài tập hiệu chuẩn khách quan trên sân tập.',
+  summary: '19 bài học kèm bộ 7 ảnh chụp thực tế đã kiểm duyệt (Loại A, C, D — người lái nam cao 1,75 m ngồi xe số sàn đời cũ), ảnh mô phỏng AI & sơ đồ kỹ thuật đã kiểm duyệt, cẩm nang mẹo căn xe không cần thấy capo và 10 bài tập hiệu chuẩn khách quan trên sân tập.',
   objectives: [
     'Hiểu chính xác tầm nhìn thực tế từ mắt người lái lệch trái (không mặc định phải thấy mép capo hay mép phải capo).',
     'Phân biệt rõ 4 loại hình: A (mắt người lái), B (vùng tầm nhìn & che khuất), C (qua gương chiếu hậu), D (chụp từ bên ngoài đối chiếu).',
@@ -78,7 +78,7 @@ export const CHAPTER_5: Chapter = {
       ],
       knowledge: [
         'Mỗi chiếc xe số sàn (kể cả cùng hãng nhưng khác năm sản xuất) đều có độ cao ghế, chiều dài mũi xe, độ nghiêng kính lái, vị trí cần gạt mưa và hình dạng gương chiếu hậu khác nhau.',
-        'Thay vì tin vào công thức truyền miệng cố định, quy trình chuẩn của người lái thực chiến là: Thiết lập ngồi chuẩn → Kiểm tra 3 gương → Thử với cọc mềm ở tốc độ bò côn → Xuống xe đo trực tiếp bằng centimet → Ghi nhớ cảm giác riêng cho chính chiếc xe đó.',
+        'Thay vì tin vào công thức truyền miệng cố định, quy trình chuẩn của người lái vững tay là: Thiết lập ngồi chuẩn → Kiểm tra 3 gương → Thử với cọc mềm ở tốc độ bò côn → Xuống xe đo trực tiếp bằng centimet → Ghi nhớ cảm giác riêng cho chính chiếc xe đó.',
         'Ngay cả khi không thấy mép capo, bạn vẫn định vị cực chuẩn qua 6 nguyên tắc: (1) căn theo vị trí xe trong làn, (2) quan sát 2 gương, (3) luyện bài tập thực tế, (4) dùng cọc mềm, (5) xuống xe kiểm tra sau mỗi lần tập và (6) tự lập mốc riêng theo từng xe/tư thế ngồi.',
       ],
       principle: '“Một lần bước xuống xe đo thật giá trị hơn mười mẹo dán băng keo trên kính lái.” Hiệu chuẩn trực tiếp giúp não hình thành bản đồ kích thước 3D thực tế quanh đúng chiếc xe bạn đang điều khiển.',
@@ -733,7 +733,7 @@ export const CHAPTER_5: Chapter = {
     criteriaNote: 'Chương trọng tâm — yêu cầu đạt tối thiểu 5/6 câu (≥80 điểm) và hoàn thành đủ thực hành xuống xe đo thật cho bài 5.1, 5.2, 5.3, 5.4 và 5.10.',
     remediationList: [
       'Xem lại bộ 7 ảnh chụp thực tế từ ghế lái ở trang Căn xe (tắt đường kẻ rồi tự đoán mốc trước khi bật lại để kiểm tra).',
-      'Đọc kỹ Cẩm nang 24 mẹo căn xe thực chiến theo từng tình huống đời thường tại Việt Nam.',
+      'Đọc kỹ Cẩm nang 24 mẹo căn xe theo từng tình huống đời thường tại Việt Nam.',
       'Ôn lại các ảnh thực tế Loại A–D đặc biệt là Ảnh 5.7 (bánh trước phải), Ảnh chờ 5.10 (lệch vết bánh sau) và Ảnh chờ 5.8 (điểm mù).',
       'Xuống xe kiểm chứng trực tiếp ít nhất 3 lần trên đúng chiếc xe bạn dùng tập lái.',
     ],

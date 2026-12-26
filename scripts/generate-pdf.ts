@@ -22,8 +22,14 @@ import {
   type PracticalLesson,
 } from '../src/types/manual';
 import { getLessonStoryboard } from '../src/data/storyboardManifest';
+import {
+  REAL_WORLD_CATEGORIES,
+  getRealWorldScenariosByCategory,
+  getRealWorldScenarioStats,
+} from '../src/data/realWorldScenarios';
+import type { RealWorldCategoryMeta, RealWorldScenario } from '../src/types/scenarios';
 import { drawExtendedDiagramPdf } from './pdfDiagrams';
-import { drawStoryboardPdf } from './pdfStoryboard';
+import { drawSpriteVector, drawStoryboardPdf } from './pdfStoryboard';
 
 const FONT_REGULAR = '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf';
 const FONT_BOLD = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf';
@@ -402,7 +408,7 @@ function drawVectorDiagramInPdf(
   let caption = '';
 
   if (id === 'mirror-setup') {
-    title = 'SƠ ĐỒ VECTOR: CHỈNH 3 GƯƠNG CHIẾU HẬU GIẢM ĐIỂM MÙ';
+    title = 'CHỈNH 3 GƯƠNG CHIẾU HẬU GIẢM ĐIỂM MÙ';
     caption = 'Chỉ thấy khoảng 1/5 hông xe mình để mở rộng tầm quan sát làn bên; nhớ kiểm điểm mù hai bên.';
     doc.save();
     doc.polygon([cx - 26, startY + 95], [cx - 165, startY + 34], [cx - 70, startY + 34]).fill('#E0F2FE');
@@ -419,7 +425,7 @@ function drawVectorDiagramInPdf(
     doc.font('Bold').fontSize(8.5).fillColor(C.danger).text('ĐIỂM MÙ', cx + 50, startY + 140, { width: 65, align: 'center' });
     doc.restore();
   } else if (id === 'steering-hands') {
-    title = 'SƠ ĐỒ VECTOR: VỊ TRÍ CẦM VÔ LĂNG CHUẨN 9–3';
+    title = 'VỊ TRÍ CẦM VÔ LĂNG CHUẨN 9–3';
     caption = 'Hai tay đối xứng 9 giờ – 3 giờ, ngón cái tỳ ngoài chấu; tuyệt đối không thò tay vào lòng vô lăng.';
     const wx = MARGIN_X + 125;
     const wy = startY + 95;
@@ -479,7 +485,7 @@ function drawVectorDiagramInPdf(
       doc.font('Regular').fontSize(9.5).fillColor(C.muted).text(String(desc), bx - 6, startY + 136, { width: 84, align: 'center' });
     });
   } else if (id === 'car-footprint-calibration') {
-    title = 'SƠ ĐỒ VECTOR: VÙNG KHUẤT MŨI XE NHÌN TỪ GHẾ LÁI';
+    title = 'VÙNG KHUẤT MŨI XE NHÌN TỪ GHẾ LÁI';
     caption = 'Vùng khuất thay đổi tùy xe và chiều cao ghế — phải đặt cọc tiêu mềm xuống kiểm tra thực tế.';
     doc.save();
     doc.rect(MARGIN_X + 25, startY + 128, CONTENT_W - 50, 5).fill('#94A3B8');
@@ -496,7 +502,7 @@ function drawVectorDiagramInPdf(
     doc.font('Bold').fontSize(9.5).fillColor(C.safety).text('Cọc tiêu', MARGIN_X + 365, startY + 80, { width: 60, align: 'center' });
     doc.restore();
   } else if (id === 'blind-spot-zones') {
-    title = 'SƠ ĐỒ VECTOR: 4 VÙNG ĐIỂM MÙ QUANH XE';
+    title = '4 VÙNG ĐIỂM MÙ QUANH XE';
     caption = 'Khi rẽ: nghiêng đầu qua trụ A. Khi chuyển làn: ngoái nhanh qua vai kiểm tra góc 4–5h và 7–8h.';
     doc.save();
     doc.polygon([cx - 22, startY + 64], [cx - 115, startY + 34], [cx - 65, startY + 34]).fillAndStroke('#FEE2E2', C.danger);
@@ -547,8 +553,8 @@ function drawVectorDiagramInPdf(
   } else if (id === 'steering-micro-adjust' || id === 'steering-turn-return') {
     title =
       id === 'steering-micro-adjust'
-        ? 'SƠ ĐỒ VECTOR: NHÌN XA GIỮ LÀN & CHỈNH LÁI NHỎ'
-        : 'SƠ ĐỒ VECTOR: ĐÁNH LÁI KÉO-ĐẨY & ĐỠ TRẢ THẲNG';
+        ? 'NHÌN XA GIỮ LÀN & CHỈNH LÁI NHỎ'
+        : 'ĐÁNH LÁI KÉO-ĐẨY & ĐỠ TRẢ THẲNG';
     caption =
       id === 'steering-micro-adjust'
         ? 'Đường xanh: nhìn xa + chỉnh nhỏ 5-10 độ. Đường đỏ: nhìn sát mũi nên xe lắc zig-zag.'
@@ -562,7 +568,7 @@ function drawVectorDiagramInPdf(
       doc.undash();
     }
   } else if (id === 'u-turn-3-point') {
-    title = 'SƠ ĐỒ VECTOR: QUAY ĐẦU XE 3 ĐỎ (CHỮ K)';
+    title = 'QUAY ĐẦU XE 3 ĐỎ (CHỮ K)';
     caption = 'Dừng hẳn xe trước mỗi lần đổi số 1 <-> R: (1) Tiến hết trái -> (2) Lùi hết phải -> (3) Tiến thoát làn.';
     doc.rect(MARGIN_X + 18, startY + 38, CONTENT_W - 36, 102).fill(C.road);
     doc.moveTo(MARGIN_X + 18, startY + 89).lineTo(MARGIN_X + CONTENT_W - 18, startY + 89).lineWidth(2).dash(12, { space: 8 }).stroke(C.yellow);
@@ -578,7 +584,7 @@ function drawVectorDiagramInPdf(
     doc.font('Bold').fontSize(9).fillColor(C.white).text('2', MARGIN_X + 215, startY + 52, { width: 10, align: 'center' });
     doc.font('Bold').fontSize(9).fillColor(C.white).text('3', MARGIN_X + 340, startY + 114, { width: 10, align: 'center' });
   } else if (id === 'highway-merge-exit') {
-    title = 'SƠ ĐỒ VECTOR: NHẬP LÀN & RA KHỎI CAO TỐC';
+    title = 'NHẬP LÀN & RA KHỎI CAO TỐC';
     caption = 'Dùng trọn làn tăng tốc khớp nhịp khi vào; tuyệt đối không dừng hay lùi khi lỡ lối ra cao tốc.';
     doc.rect(MARGIN_X + 18, startY + 42, CONTENT_W - 36, 70).fill(C.road);
     doc.moveTo(MARGIN_X + 18, startY + 77).lineTo(MARGIN_X + CONTENT_W - 18, startY + 77).lineWidth(1.5).dash(12, { space: 10 }).stroke(C.white);
@@ -587,7 +593,7 @@ function drawVectorDiagramInPdf(
     doc.moveTo(MARGIN_X + 290, startY + 90).lineTo(MARGIN_X + 375, startY + 104).lineTo(MARGIN_X + 490, startY + 136).lineWidth(3.5).stroke('#34D399');
     doc.font('Bold').fontSize(10).fillColor(C.white).text('CAO TỐC - CẤM DỪNG / LÙI / QUAY ĐẦU', MARGIN_X + 18, startY + 53, { width: CONTENT_W - 36, align: 'center' });
   } else if (id === 'reverse-curve-gate') {
-    title = 'SƠ ĐỒ VECTOR: LÙI CONG VÀO CỔNG NHÀ';
+    title = 'LÙI CONG VÀO CỔNG NHÀ';
     caption = 'Khi đánh lái lùi, đuôi xe tiến vào cổng còn mũi đầu xe văng rộng sang phía ngược lại.';
     doc.rect(MARGIN_X + 18, startY + 106, CONTENT_W - 36, 38).fill('#475569');
     doc.rect(cx - 56, startY + 34, 112, 72).fillAndStroke('#CBD5E1', C.navy);
@@ -598,7 +604,7 @@ function drawVectorDiagramInPdf(
     drawTopDownCar(doc, cx + 80, startY + 120, 48, 22, '#0284C7', 'LÙI R', 'right', 15);
     doc.font('Bold').fontSize(10).fillColor(C.danger).text('Canh mũi xe văng ngoài!', MARGIN_X + 26, startY + 72, { width: 155 });
   } else if (id === 'perp-park-steps') {
-    title = 'SƠ ĐỒ VECTOR: 4 BƯỚC GHÉP DỌC VÀO Ô VUÔNG GÓC';
+    title = '4 BƯỚC GHÉP DỌC VÀO Ô VUÔNG GÓC';
     caption = 'Mở mũi chéo ~45 độ trước ô -> lùi số R canh đều hai gương -> lệch thì tiến thẳng lên cân lại.';
     doc.rect(cx - 115, startY + 34, 72, 72).fillAndStroke('#E2E8F0', C.subtle);
     doc.rect(cx - 36, startY + 34, 72, 72).fillAndStroke(C.passBg, C.pass);
@@ -608,7 +614,7 @@ function drawVectorDiagramInPdf(
     doc.undash();
     doc.moveTo(cx + 95, startY + 114).quadraticCurveTo(cx + 22, startY + 114, cx, startY + 56).lineWidth(3.5).stroke('#0284C7');
   } else if (id === 'parallel-park-steps') {
-    title = 'SƠ ĐỒ VECTOR: 4 BƯỚC GHÉP NGANG SONG SONG LỀ';
+    title = '4 BƯỚC GHÉP NGANG SONG SONG LỀ';
     caption = 'Song song xe trước -> lùi phải nghiêng ~45 độ -> trả thẳng lùi sâu -> đánh trái song song lề.';
     doc.rect(MARGIN_X + 20, startY + 32, CONTENT_W - 40, 18).fill('#CBD5E1');
     doc.font('Bold').fontSize(8.5).fillColor(C.muted).text('VỈA HÈ / LỀ ĐƯỜNG', MARGIN_X + 20, startY + 36, { width: CONTENT_W - 40, align: 'center' });
@@ -618,7 +624,7 @@ function drawVectorDiagramInPdf(
     doc.moveTo(MARGIN_X + 375, startY + 116).quadraticCurveTo(MARGIN_X + 305, startY + 116, MARGIN_X + 255, startY + 72).lineWidth(3.5).stroke('#0284C7');
     drawTopDownCar(doc, MARGIN_X + 380, startY + 116, 62, 24, '#0284C7', 'VỊ TRÍ 1', 'right');
   } else if (id === 'clutch-travel-guide') {
-    title = 'SƠ ĐỒ VECTOR: 3 VÙNG HÀNH TRÌNH BÀN ĐẠP CÔN (CHÂN TRÁI)';
+    title = '3 VÙNG HÀNH TRÌNH BÀN ĐẠP CÔN (CHÂN TRÁI)';
     caption = 'Độ cao điểm bắt phụ thuộc từng xe và độ mòn lá côn; không gác chân lên côn khi chạy đều.';
     const zones = [
       { x: MARGIN_X + 14, label: '1. ĐẠP SÁT SÀN', sub: 'Ngắt hoàn toàn (vào số)', bg: C.guideBg, bd: C.guide, tx: C.guide },
@@ -635,7 +641,7 @@ function drawVectorDiagramInPdf(
     doc.roundedRect(MARGIN_X + 14, startY + 120, CONTENT_W - 28, 30, 5).fillAndStroke(C.dangerBg, C.dangerBorder);
     doc.font('Bold').fontSize(9.5).fillColor(C.danger).text('PHỤ THUỘC LOẠI XE: Cảm nhận xe rung nhẹ là chuẩn nhất — không rà côn giữ xe trên dốc lâu.', MARGIN_X + 20, startY + 130, { width: CONTENT_W - 40, align: 'center' });
   } else if (id === 'clutch-bite-stages') {
-    title = 'SƠ ĐỒ VECTOR: 4 NHỊP CHÂN TRÁI QUA ĐIỂM BẮT CÔN';
+    title = '4 NHỊP CHÂN TRÁI QUA ĐIỂM BẮT CÔN';
     caption = 'Đạp hết -> nâng tới điểm bắt -> giữ yên 2-3 giây -> nhả hết & cất chân sang bàn nghỉ trái.';
     const steps = [
       { n: 'NHỊP 1', t: 'Đạp sát sàn', d: 'Vào số 1 chắc', col: C.guide, bg: C.guideBg, py: 95 },
@@ -653,7 +659,7 @@ function drawVectorDiagramInPdf(
       doc.font('Regular').fontSize(9.5).fillColor(C.muted).text(s.d, bx, startY + 123, { width: 118, align: 'center' });
     });
   } else if (id === 'right-mirror-curb') {
-    title = 'SƠ ĐỒ VECTOR: ĐỌC ĐÚNG GƯƠNG PHẢI KHI CĂN BÓ VỈA';
+    title = 'ĐỌC ĐÚNG GƯƠNG PHẢI KHI CĂN BÓ VỈA';
     caption = 'Trong gương chiếu hậu bên PHẢI thật: thân xe luôn ở mép TRÁI, bó vỉa & vỉa hè luôn ở bên PHẢI.';
     // ĐÚNG (trái)
     const lx = MARGIN_X + 14;
@@ -676,7 +682,7 @@ function drawVectorDiagramInPdf(
     doc.polygon([rx + 172, startY + 84], [rx + 212, startY + 80], [rx + 212, startY + 120], [rx + 168, startY + 120]).fill(C.road);
     doc.font('Bold').fontSize(8.5).fillColor(C.danger).text('Dễ khiến người mới đánh nhầm lái', rx + 8, startY + 130, { width: 224, align: 'center' });
   } else if (id === 'front-stop-distance') {
-    title = 'SƠ ĐỒ VECTOR: KHOẢNG DỪNG SAU XE TRƯỚC (THẤY 2 BÁNH SAU)';
+    title = 'KHOẢNG DỪNG SAU XE TRƯỚC (THẤY 2 BÁNH SAU)';
     caption = 'Dừng thấy rõ 2 bánh sau + dải mặt đường để đủ góc lách ra nếu xe trước chết máy hoặc trôi dốc.';
     const lx = MARGIN_X + 14;
     const rx = MARGIN_X + 269;
@@ -701,7 +707,7 @@ function drawVectorDiagramInPdf(
     doc.rect(rx + 24, startY + 114, 192, 8).fill(C.navy);
     doc.font('Regular').fontSize(8.5).fillColor(C.danger).text('Dễ va khi xe trước tụt dốc/không thoát được', rx + 8, startY + 130, { width: 224, align: 'center' });
   } else if (id === 'roundabout-yield-vn') {
-    title = 'SƠ ĐỒ VECTOR: VÒNG XUYẾN (ĐIỀU 22 LUẬT 36/2024/QH15)';
+    title = 'VÒNG XUYẾN (ĐIỀU 22 LUẬT 36/2024/QH15)';
     caption = 'Có biển R.303 nhường TRÁI; không có biển nhường PHẢI; lỡ lối thoát cứ đi thêm 1 vòng.';
     doc.rect(cx - 106, startY + 32, 212, 118).fill('#475569');
     doc.circle(cx, startY + 91, 46).lineWidth(1.5).dash(5, { space: 4 }).stroke(C.white);
@@ -720,7 +726,7 @@ function drawVectorDiagramInPdf(
     doc.font('Bold').fontSize(9.5).fillColor(C.guide).text('QUY TẮC THOÁT', MARGIN_X + CONTENT_W - 136, startY + 42, { width: 116, align: 'center' });
     doc.font('Regular').fontSize(8.8).fillColor(C.text).text('- Chọn làn sớm\n- Xi nhan phải + điểm mù\n- Không cắt chéo làn\n- Lỡ lối đi thêm 1 vòng', MARGIN_X + CONTENT_W - 134, startY + 62, { width: 114, lineGap: 4 });
   } else if (id === 'emergency-brake-straight') {
-    title = 'SƠ ĐỒ VECTOR: PHANH KHẨN CẤP THẲNG LÁI VS GIẬT LÁI MÙ';
+    title = 'PHANH KHẨN CẤP THẲNG LÁI VS GIẬT LÁI MÙ';
     caption = 'Giữ thẳng lái, phanh dứt khoát và đạp thêm côn sát lúc dừng hẳn để không chết máy.';
     const lx = MARGIN_X + 14;
     const rx = MARGIN_X + 269;
@@ -756,7 +762,7 @@ function drawVectorDiagramInPdf(
     .font('Regular')
     .fontSize(F.caption - 0.5)
     .fillColor(C.muted)
-    .text(`Nguồn: Sơ đồ kỹ thuật vector - ${cleanText(caption)}`, MARGIN_X + 12, startY + boxH - 36, {
+    .text(`Hình minh họa - ${cleanText(caption)}`, MARGIN_X + 12, startY + boxH - 36, {
       width: CONTENT_W - 24,
       lineGap: 2,
     });
@@ -791,8 +797,8 @@ async function generate() {
     margins: { top: MARGIN_TOP, bottom: MARGIN_BOTTOM, left: MARGIN_X, right: MARGIN_X },
     bufferPages: true,
     info: {
-      Title: 'Cẩm Nang Lái Xe Số Sàn Thực Chiến (Bản Chữ Lớn 14–16 pt)',
-      Author: 'Cẩm Nang Thực Chiến Số Sàn',
+      Title: 'Cẩm Nang Lái Xe Số Sàn',
+      Author: 'Cẩm Nang Lái Xe Số Sàn',
       Subject: 'Hướng dẫn thực hành lái xe số sàn 8 nhóm A–H cho người mới bắt đầu tại Việt Nam',
     },
   });
@@ -835,7 +841,7 @@ async function generate() {
     .font('Bold')
     .fontSize(40)
     .fillColor(C.white)
-    .text('LÁI XE SỐ SÀN\nTHỰC CHIẾN', MARGIN_X + 10, 118, {
+    .text('LÁI XE SỐ SÀN', MARGIN_X + 10, 118, {
       width: CONTENT_W - 10,
       lineGap: 6,
     });
@@ -845,7 +851,7 @@ async function generate() {
     .fontSize(16)
     .fillColor('#E2E8F0')
     .text(
-      'Đọc ngắn, nói đúng giọng giáo viên hướng dẫn.\nBản chữ lớn 14–16 pt thoáng mắt, tối ưu đọc trên điện thoại và iPad.',
+      'Đọc ngắn, dễ nhớ, nói đúng giọng giáo viên hướng dẫn.\nDễ xem nhanh trên điện thoại và máy tính bảng.',
       MARGIN_X + 10,
       244,
       { width: CONTENT_W - 10, lineGap: 5 },
@@ -870,9 +876,9 @@ async function generate() {
 
   // 3 cam kết chất lượng ngắn ở đáy bìa
   const badges = [
-    [`${audit.diagramLessonCount}/${audit.totalLessons} sơ đồ`, 'Vector Split-view & từng bước'],
-    [`${audit.usedImagesCount} ảnh 1-1`, '0 ảnh lặp giữa các bài'],
-    ['14.5-15.5 pt', 'Chữ lớn đọc trên điện thoại'],
+    [`${audit.diagramLessonCount}/${audit.totalLessons} bài`, 'Có hình minh họa đi kèm'],
+    [`${audit.usedImagesCount} ảnh`, 'Mỗi bài một ảnh riêng'],
+    ['Dễ đọc', 'Xem rõ trên điện thoại'],
   ];
   badges.forEach(([big, sub], i) => {
     const bx = MARGIN_X + 10 + i * 172;
@@ -936,21 +942,37 @@ async function generate() {
   for (const g of MANUAL_GROUPS) {
     const lessons = getLessonsByGroup(g.id);
     tocLineY[g.id] = ty;
-    doc.roundedRect(MARGIN_X, ty, CONTENT_W, 52, 6).fillAndStroke(C.white, C.border);
-    doc.roundedRect(MARGIN_X, ty, 38, 52, 4).fill(C.navy);
-    doc.font('Bold').fontSize(20).fillColor(C.white).text(g.id, MARGIN_X, ty + 14, { width: 38, align: 'center' });
+    doc.roundedRect(MARGIN_X, ty, CONTENT_W, 48, 6).fillAndStroke(C.white, C.border);
+    doc.roundedRect(MARGIN_X, ty, 38, 48, 4).fill(C.navy);
+    doc.font('Bold').fontSize(19).fillColor(C.white).text(g.id, MARGIN_X, ty + 13, { width: 38, align: 'center' });
     doc
       .font('Bold')
-      .fontSize(14.5)
+      .fontSize(14)
       .fillColor(C.navy)
-      .text(cleanText(g.shortTitle), MARGIN_X + 50, ty + 9, { width: 350 });
+      .text(cleanText(g.shortTitle), MARGIN_X + 50, ty + 8, { width: 350 });
     doc
       .font('Regular')
-      .fontSize(11.5)
+      .fontSize(11)
       .fillColor(C.subtle)
-      .text(`${lessons.length} bài thực chiến`, MARGIN_X + 50, ty + 30, { width: 350 });
-    ty += 60;
+      .text(`${lessons.length} bài học`, MARGIN_X + 50, ty + 27, { width: 350 });
+    ty += 54;
   }
+  const rwStats = getRealWorldScenarioStats();
+  tocLineY['RW'] = ty;
+  doc.roundedRect(MARGIN_X, ty, CONTENT_W, 48, 6).fillAndStroke(C.safetyBg, C.safetyBorder);
+  doc.roundedRect(MARGIN_X, ty, 38, 48, 4).fill(C.safety);
+  doc.font('Bold').fontSize(15).fillColor(C.white).text('TH', MARGIN_X, ty + 15, { width: 38, align: 'center' });
+  doc
+    .font('Bold')
+    .fontSize(14)
+    .fillColor(C.navy)
+    .text('6 nhóm tình huống thực tế Việt Nam', MARGIN_X + 50, ty + 8, { width: 350 });
+  doc
+    .font('Regular')
+    .fontSize(11)
+    .fillColor(C.safety)
+    .text(`${rwStats.categories} chuyên mục · ${rwStats.scenarios} bài · ${rwStats.frames} khung`, MARGIN_X + 50, ty + 27, { width: 350 });
+  ty += 54;
 
   // ==================== NỘI DUNG 8 NHÓM A–H ====================
   for (const group of MANUAL_GROUPS) {
@@ -1017,6 +1039,67 @@ async function generate() {
     }
   }
 
+  // ==================== PHẦN MỞ RỘNG: 6 NHÓM TÌNH HUỐNG THỰC TẾ VIỆT NAM ====================
+  doc.addPage();
+  groupStartPage['RW'] = getCurrentPageIndex() + 1;
+  doc.rect(0, 0, PAGE_W, 270).fill(C.navy);
+  doc.rect(0, 270, PAGE_W, 6).fill('#D95F02');
+  doc
+    .font('Bold')
+    .fontSize(13.5)
+    .fillColor('#FDBA74')
+    .text('PHẦN MỞ RỘNG · 6 CHUYÊN MỤC · 18 TÌNH HUỐNG', MARGIN_X, 64, {
+      characterSpacing: 0.8,
+    });
+  doc
+    .font('Bold')
+    .fontSize(F.groupTitle - 2)
+    .fillColor(C.white)
+    .text('TÌNH HUỐNG LÁI XE\nTHỰC TẾ VIỆT NAM', MARGIN_X, 96, {
+      width: CONTENT_W,
+      lineGap: 5,
+    });
+  doc
+    .font('Regular')
+    .fontSize(14.5)
+    .fillColor('#E2E8F0')
+    .text(
+      'Góc nhìn ghế lái, hình nhìn từ trên xuống, việc cần chuẩn bị trước, các bước thao tác và lỗi hay gặp kèm cách sửa nhanh.',
+      MARGIN_X,
+      192,
+      { width: CONTENT_W, lineGap: 4 },
+    );
+
+  let rwMenuY = 304;
+  for (const cat of REAL_WORLD_CATEGORIES) {
+    const items = getRealWorldScenariosByCategory(cat.id);
+    doc.roundedRect(MARGIN_X, rwMenuY, CONTENT_W, 70, 6).fillAndStroke(C.lightBg, C.border);
+    doc.rect(MARGIN_X, rwMenuY, 5, 70).fill(C.safety);
+    doc
+      .font('Bold')
+      .fontSize(12.5)
+      .fillColor(C.navy)
+      .text(`${cat.code}: ${cleanText(cat.title)}`, MARGIN_X + 14, rwMenuY + 10, {
+        width: CONTENT_W - 28,
+      });
+    doc
+      .font('Regular')
+      .fontSize(10.5)
+      .fillColor(C.muted)
+      .text(cleanText(items.map((it) => `${cat.code}.${it.order} ${it.title}`).join('   |   ')), MARGIN_X + 14, rwMenuY + 30, {
+        width: CONTENT_W - 28,
+        lineGap: 2,
+      });
+    rwMenuY += 78;
+  }
+
+  for (const cat of REAL_WORLD_CATEGORIES) {
+    const items = getRealWorldScenariosByCategory(cat.id);
+    for (const sc of items) {
+      renderRealWorldScenarioPage(doc, cat, sc, ensureSpace);
+    }
+  }
+
   // ==================== PHỤ LỤC KIỂM ĐỊNH & NGUỒN PHÁP LUẬT 2025 ====================
   doc.addPage();
   const appState = { y: MARGIN_TOP };
@@ -1031,7 +1114,7 @@ async function generate() {
 
   appState.y = drawBoxSection(doc, appState.y, (n) => ensureSpace(n, appState), {
     label: `PHẠM VI & KẾT QUẢ KIỂM ĐỊNH (NGÀY ${AUDIT_METADATA.checkedDate})`,
-    body: `Tổng ${AUDIT_METADATA.totalLessons} bài học (${AUDIT_METADATA.lessonsWithLegalBasis} bài có hộp căn cứ luật chính thức; ${AUDIT_METADATA.vectorDiagramsTotal}/${AUDIT_METADATA.totalLessons} bài có sơ đồ vector trực quan). Tổng kho ${AUDIT_METADATA.totalImages} ảnh: ${AUDIT_METADATA.approvedImages} ảnh đang sử dụng (${AUDIT_METADATA.aiSimulatedActive} mô phỏng AI + ${AUDIT_METADATA.unverifiedPhotoActive} ảnh minh họa chưa xác minh chụp thật) và ${AUDIT_METADATA.heldOutImages} ảnh tạm loại đã thay bằng sơ đồ vector. Đã mở kiểm tra trực quan ${AUDIT_METADATA.visuallyInspectedImages}/${AUDIT_METADATA.totalImages} ảnh (${AUDIT_METADATA.notIndividuallyInspectedImages} ảnh còn lại chưa mở xem lẻ từng tấm trong đợt này).`,
+    body: `Tổng ${AUDIT_METADATA.totalLessons} bài học (${AUDIT_METADATA.lessonsWithLegalBasis} bài có hộp căn cứ luật chính thức; ${AUDIT_METADATA.vectorDiagramsTotal}/${AUDIT_METADATA.totalLessons} bài có hình minh họa). Tổng kho ${AUDIT_METADATA.totalImages} ảnh: ${AUDIT_METADATA.approvedImages} ảnh đang sử dụng (${AUDIT_METADATA.aiSimulatedActive} mô phỏng AI + ${AUDIT_METADATA.unverifiedPhotoActive} ảnh minh họa chưa xác minh chụp thật) và ${AUDIT_METADATA.heldOutImages} ảnh tạm loại đã thay bằng hình minh họa. Đã mở kiểm tra trực quan ${AUDIT_METADATA.visuallyInspectedImages}/${AUDIT_METADATA.totalImages} ảnh (${AUDIT_METADATA.notIndividuallyInspectedImages} ảnh còn lại chưa mở xem lẻ từng tấm trong đợt này).`,
     bg: C.safetyBg,
     border: C.safetyBorder,
     accent: C.safety,
@@ -1075,14 +1158,25 @@ async function generate() {
     if (pg !== undefined && rowY !== undefined) {
       doc
         .font('Bold')
-        .fontSize(14)
+        .fontSize(13.5)
         .fillColor(C.guide)
-        .text(`Trang ${pg}`, MARGIN_X + CONTENT_W - 108, rowY + 17, {
+        .text(`Trang ${pg}`, MARGIN_X + CONTENT_W - 108, rowY + 15, {
           width: 96,
           align: 'right',
           lineBreak: false,
         });
     }
+  }
+  if (groupStartPage['RW'] !== undefined && tocLineY['RW'] !== undefined) {
+    doc
+      .font('Bold')
+      .fontSize(13.5)
+      .fillColor(C.safety)
+      .text(`Trang ${groupStartPage['RW']}`, MARGIN_X + CONTENT_W - 108, tocLineY['RW'] + 15, {
+        width: 96,
+        align: 'right',
+        lineBreak: false,
+      });
   }
 
   // ==================== ĐÁNH SỐ TRANG & HEADER/FOOTER (BỎ TRANG BÌA) ====================
@@ -1100,7 +1194,7 @@ async function generate() {
       .font('Regular')
       .fontSize(F.headerFooter)
       .fillColor(C.subtle)
-      .text('Cẩm Nang Lái Xe Số Sàn Thực Chiến', MARGIN_X, 20, {
+      .text('Cẩm Nang Lái Xe Số Sàn', MARGIN_X, 20, {
         width: 320,
         lineBreak: false,
       });
@@ -1108,7 +1202,7 @@ async function generate() {
       .font('Regular')
       .fontSize(F.headerFooter)
       .fillColor(C.subtle)
-      .text('Bản chữ lớn 14-16 pt', PAGE_W - MARGIN_X - 150, 20, {
+      .text('Tài liệu học lái xe', PAGE_W - MARGIN_X - 150, 20, {
         width: 150,
         align: 'right',
         lineBreak: false,
@@ -1460,6 +1554,197 @@ function renderLessonPage(
     bg: C.lightBg,
     border: C.border,
     accent: C.navy,
+  });
+}
+
+function renderRealWorldScenarioPage(
+  doc: PDFKit.PDFDocument,
+  cat: RealWorldCategoryMeta,
+  sc: RealWorldScenario,
+  ensureSpace: (needed: number, ref: { y: number }) => number,
+) {
+  doc.addPage();
+  const state = { y: MARGIN_TOP };
+
+  // Header chuyên mục + độ khó
+  doc
+    .font('Bold')
+    .fontSize(11.5)
+    .fillColor(C.guide)
+    .text(`${cat.code} · ${cleanText(cat.shortTitle.toUpperCase())} · BÀI ${cat.code}.${sc.order}`, MARGIN_X, state.y, {
+      width: 340,
+    });
+  const diffCol =
+    sc.difficulty === 'cơ bản'
+      ? C.pass
+      : sc.difficulty === 'trung bình'
+        ? C.guide
+        : C.danger;
+  doc
+    .font('Bold')
+    .fontSize(11.5)
+    .fillColor(diffCol)
+    .text(`[${sc.difficulty.toUpperCase()}]`, PAGE_W - MARGIN_X - 150, state.y, {
+      width: 150,
+      align: 'right',
+    });
+  state.y += 20;
+
+  // Tiêu đề tình huống
+  doc
+    .font('Bold')
+    .fontSize(20)
+    .fillColor(C.navy)
+    .text(cleanText(sc.title), MARGIN_X, state.y, {
+      width: CONTENT_W,
+      lineGap: 3,
+    });
+  state.y = doc.y + 8;
+  doc
+    .moveTo(MARGIN_X, state.y)
+    .lineTo(PAGE_W - MARGIN_X, state.y)
+    .lineWidth(2)
+    .stroke(C.navy);
+  state.y += 12;
+
+  if (sc.safetyNote) {
+    state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+      label: 'CẢNH BÁO AN TOÀN',
+      body: sc.safetyNote,
+      bg: C.dangerBg,
+      border: C.dangerBorder,
+      accent: C.danger,
+      fontSize: 11.5,
+    });
+  }
+
+  // Split-view POV 3 gương + Top-down vector lớn
+  const panelGap = 10;
+  const panelW = (CONTENT_W - panelGap) / 2;
+  const artW = panelW - 16;
+  const artH = Math.round(artW * 0.72); // ~4:3 giữ đúng tỷ lệ gốc povCabinGeometry
+  const splitBoxH = 22 + artH + 40;
+  state.y = ensureSpace(splitBoxH + 10, state);
+
+  // Trái: POV 3 gương
+  doc.roundedRect(MARGIN_X, state.y, panelW, splitBoxH, 6).fillAndStroke(C.white, C.border);
+  doc.rect(MARGIN_X, state.y, panelW, 20).fill(C.navyBg);
+  doc.font('Bold').fontSize(9.5).fillColor(C.navy).text('GÓC NHÌN GHẾ LÁI', MARGIN_X + 8, state.y + 5.5, { width: panelW - 16, lineBreak: false });
+  drawSpriteVector(doc, sc.mainPovSprite, MARGIN_X + 8, state.y + 24, artW, artH);
+  doc.font('Regular').fontSize(8.8).fillColor(C.muted).text(cleanText(sc.povSummary), MARGIN_X + 8, state.y + 27 + artH, { width: artW, lineGap: 1.5 });
+
+  // Phải: nhìn từ trên xuống
+  const rx = MARGIN_X + panelW + panelGap;
+  doc.roundedRect(rx, state.y, panelW, splitBoxH, 6).fillAndStroke(C.white, C.border);
+  doc.rect(rx, state.y, panelW, 20).fill(C.navyBg);
+  doc.font('Bold').fontSize(9.5).fillColor(C.navy).text('NHÌN TỪ TRÊN XUỐNG', rx + 8, state.y + 5.5, { width: panelW - 16, lineBreak: false });
+  drawSpriteVector(doc, sc.mainTopSprite, rx + 8, state.y + 24, artW, artH);
+  doc.font('Regular').fontSize(8.8).fillColor(C.muted).text(cleanText(sc.topDownSummary), rx + 8, state.y + 27 + artH, { width: artW, lineGap: 1.5 });
+
+  state.y += splitBoxH + 10;
+
+  // Bối cảnh & rủi ro chính
+  state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+    label: 'BỐI CẢNH & RỦI RO CHÍNH',
+    body: `Loại đường: ${sc.contextAndRisks.roadType} Mật độ: ${sc.contextAndRisks.trafficDensity} Điểm mù: ${sc.contextAndRisks.blindSpots} Bẫy hay gặp: ${sc.contextAndRisks.commonTrap}`,
+    bg: C.lightBg,
+    border: C.border,
+    accent: C.safety,
+    fontSize: 11.5,
+  });
+
+  // Checklist
+  state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+    label: 'CHECKLIST TRƯỚC KHI VÀO TÌNH HUỐNG',
+    body: `Tốc độ: ${sc.checklist.speed} | Cấp số: ${sc.checklist.gear} | Chân chờ: ${sc.checklist.footPosition} | Tín hiệu: ${sc.checklist.signal}`,
+    bg: C.guideBg,
+    border: C.guideBorder,
+    accent: C.guide,
+    fontSize: 11.5,
+  });
+
+  // Storyboard 5 khung (tái sử dụng 100% drawStoryboardPdf)
+  state.y = drawStoryboardPdf(
+    doc,
+    {
+      batch: 3,
+      lessonId: sc.id,
+      frames: sc.frames.map((f) => ({
+        spriteId: f.spriteId,
+        label: f.label,
+        role: f.role,
+        tone: f.tone,
+      })),
+    },
+    {
+      marginX: MARGIN_X,
+      contentW: CONTENT_W,
+      cleanText,
+      ensureSpace: (n) => ensureSpace(n, state),
+    },
+  );
+
+  // Tóm tắt đặc tả chân/số trong Storyboard (nếu có)
+  const specLines = sc.frames
+    .map((f, idx) => {
+      const parts: string[] = [];
+      if (f.leftFoot) parts.push(`Chân trái: ${f.leftFoot}`);
+      if (f.rightFoot) parts.push(`Chân phải: ${f.rightFoot}`);
+      if (f.shifter) parts.push(`Số: ${f.shifter}`);
+      if (f.povSpec) parts.push(`Ghế lái: ${f.povSpec}`);
+      if (f.topDownSpec) parts.push(`Từ trên xuống: ${f.topDownSpec}`);
+      return parts.length > 0 ? `Khung ${idx + 1} (${f.label}): ${parts.join(', ')}` : null;
+    })
+    .filter((v): v is string => v !== null);
+  if (specLines.length > 0) {
+    state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+      label: 'CHI TIẾT QUAN SÁT, CHÂN & TAY SỐ',
+      body: specLines.join(' | '),
+      bg: C.white,
+      border: C.border,
+      accent: C.navy,
+      fontSize: 10.5,
+    });
+  }
+
+  // Cách làm từng bước
+  state.y = ensureSpace(48, state);
+  doc
+    .font('Bold')
+    .fontSize(F.label)
+    .fillColor(C.navy)
+    .text('CÁCH LÀM TỪNG BƯỚC', MARGIN_X, state.y);
+  state.y += 18;
+  for (let i = 0; i < sc.steps.length; i++) {
+    const h = measureRichHeight(doc, sc.steps[i], CONTENT_W - 34, 12.5, 3.5) + 6;
+    state.y = ensureSpace(h + 2, state);
+    doc.roundedRect(MARGIN_X, state.y + 1, 20, 20, 4).fill(C.navy);
+    doc.font('Bold').fontSize(11).fillColor(C.white).text(String(i + 1), MARGIN_X, state.y + 4, { width: 20, align: 'center' });
+    const endY = renderActionRichText(doc, sc.steps[i], MARGIN_X + 28, state.y, CONTENT_W - 28, 12.5, C.text, 3.5);
+    state.y = Math.max(state.y + 24, endY + 6);
+  }
+  state.y += 4;
+
+  state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+    label: 'LƯU Ý THEO DÒNG XE & ĐỊA HÌNH',
+    body: sc.vehicleTerrainNote,
+    bg: C.safetyBg,
+    border: C.safetyBorder,
+    accent: C.safety,
+    fontSize: 11.5,
+  });
+
+  // Lỗi sai phổ biến & cách sửa nhanh
+  const pairText = sc.mistakesAndFixes
+    .map((p, idx) => `(${idx + 1}) Lỗi: ${p.mistake} -> Sửa nhanh: ${p.quickFix}`)
+    .join(' ');
+  state.y = drawBoxSection(doc, state.y, (n) => ensureSpace(n, state), {
+    label: 'LỖI SAI PHỔ BIẾN & CÁCH SỬA NHANH',
+    body: pairText,
+    bg: C.dangerBg,
+    border: C.dangerBorder,
+    accent: C.danger,
+    fontSize: 11.5,
   });
 }
 

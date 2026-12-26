@@ -225,7 +225,7 @@ export const SituationsHubView: React.FC<SituationsHubViewProps> = ({
       <div className="pb-4 border-b border-slate-200 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs text-slate-500 mb-1">
-            Phần G · Phần H · Phần I — Luyện phản xạ thực chiến Việt Nam
+            Phần G · Phần H · Phần I — Luyện phản xạ đường Việt Nam
           </p>
           <h1 className="text-3xl font-bold text-navy-900">Trung tâm Tình huống & Mẹo lái xe</h1>
           <p className="text-sm text-slate-600 mt-1.5 max-w-3xl leading-relaxed">

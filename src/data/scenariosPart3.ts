@@ -1266,7 +1266,7 @@ export const SCENARIOS_PART_3: InteractiveScenario[] = [
     difficulty: 'Cơ bản',
     title: 'Tâm lý tốt nhất khi sắp phải xử lý một tình huống nguy hiểm bất ngờ',
     shotBrief: 'Đúc kết cốt lõi của giáo trình lái xe phòng thủ.',
-    egoPosition: 'Bạn đã hoàn tất cả 150 tình huống luyện tập thực chiến.',
+    egoPosition: 'Bạn đã hoàn tất cả 150 tình huống luyện tập.',
     surroundings: 'Giao thông Việt Nam luôn biến động và khó lường.',
     question: 'Nguyên tắc cao nhất của người lái xe an toàn cả đời là gì?',
     options: [

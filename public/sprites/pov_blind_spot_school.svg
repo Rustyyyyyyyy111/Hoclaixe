@@ -17,7 +17,16 @@
     
 
       <!-- Lớp 2: Vật thể / tình huống giao thông -->
-      <rect x="98" y="40" width="32" height="30" rx="4" fill="#64748B"/><circle cx="88" cy="56" r="5" fill="#B91C1C"/><rect x="84" y="61" width="8" height="12" rx="2" fill="#D95F02"/>
+      <g transform="translate(112,73) scale(0.9)">
+    <ellipse cx="0" cy="1" rx="22" ry="3.6" fill="#0F172A" opacity="0.42"/>
+    <rect x="-18" y="-5.5" width="6.8" height="6" rx="1.2" fill="#0F172A"/>
+    <rect x="11.2" y="-5.5" width="6.8" height="6" rx="1.2" fill="#0F172A"/>
+    <rect x="-19" y="-31" width="38" height="26.5" rx="3.5" fill="#64748B" stroke="#0F172A" stroke-width="0.9"/>
+    <rect x="-15.5" y="-27.5" width="31" height="10.5" rx="1.8" fill="#CBD5E1" opacity="0.88"/>
+    <rect x="-16.5" y="-13" width="6" height="3.4" rx="1" fill="#B91C1C"/>
+    <rect x="10.5" y="-13" width="6" height="3.4" rx="1" fill="#B91C1C"/>
+    <rect x="-5" y="-11" width="10" height="3.5" rx="0.8" fill="#F8FAFC" opacity="0.9"/>
+  </g><ellipse cx="86" cy="73" rx="5.5" ry="1.8" fill="#0F172A" opacity="0.4"/><circle cx="86" cy="56" r="4.5" fill="#B91C1C"/><rect x="82.5" y="60.5" width="7" height="12" rx="2" fill="#D95F02"/>
 
       <!-- Lớp 3: Cabin sedan thực tế (tách kính lái trung tâm & 2 kính cửa bên) -->
       <polygon points="0,0 29.4,6.6 20.0,81.4 0,72.6" fill="#0F172A" opacity="0.1"/>
@@ -104,7 +113,7 @@
   </g>
 
       <!-- Lớp 5: Mũi tên & vạch dẫn hướng luôn nằm TRÊN CÙNG -->
-      <line x1="80" y1="78" x2="80" y2="52" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="4 3"/>
+      <line x1="76" y1="78" x2="76" y2="52" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="4 3"/>
     </g>
     <rect width="160" height="120" rx="10" fill="none" stroke="#0F2942" stroke-width="1.2" opacity="0.25"/>
   
